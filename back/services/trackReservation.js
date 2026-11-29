@@ -185,7 +185,17 @@ const service = {
         .then(rows => rows.flat());
     }
 
-    if (set.track_section_id) await sectionOf(set.track_section_id);
+    // A booking may move between the sections of its track, not to another
+    // track (johvii, review of #496).
+    if (set.track_section_id && set.track_section_id !== current.track_section_id) {
+      const [from, to] = await Promise.all([
+        sectionOf(current.track_section_id),
+        sectionOf(set.track_section_id)
+      ]);
+      if (from.track_id !== to.track_id) {
+        throw clientError(400, 'A booking cannot move to another track');
+      }
+    }
     if (set.association_id) await assertAssociation(set.association_id);
     const write = () => models.trackReservation.update(ids, set);
     return official ? officialWrite(write) : write();

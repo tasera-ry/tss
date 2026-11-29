@@ -272,6 +272,20 @@ describe(`${endpoint} writes`, () => {
       expect(res.body).toEqual([expect.objectContaining({ id: 7, end_time: '15:00:00', lanes_used: 12 })]);
     });
 
+    it('moves a private event to another section of its track, but not to another track', async () => {
+      trackReservationModel.seed([{ id: 7, ...privateEvent, start_time: '12:00:00', end_time: '14:00:00' }]);
+
+      const within = await request.put(`${endpoint}/7`).set('Cookie', admin).send({ track_section_id: 2 });
+      expect(within.status).toBe(200);
+      expect(within.body).toEqual([expect.objectContaining({ id: 7, track_section_id: 2 })]);
+
+      const across = await request.put(`${endpoint}/7`).set('Cookie', admin).send({ track_section_id: 4 });
+      expect(across.status).toBe(400);
+      expect(across.body.message).toBe('A booking cannot move to another track');
+      const [stored] = await trackReservationModel.readRows({ id: 7 });
+      expect(stored.track_section_id).toBe(2);
+    });
+
     it('moves the whole official booking, every section together', async () => {
       const official = { date: FUTURE, start_time: '15:00:00', end_time: '17:00:00', type: 'official', association_id: null, lanes_used: 20 };
       trackReservationModel.seed([

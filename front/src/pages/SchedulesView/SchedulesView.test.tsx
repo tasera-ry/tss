@@ -353,6 +353,24 @@ describe('SchedulesView', () => {
     });
   });
 
+  it('shows an error, not an empty day, when the bookings fail to load', async () => {
+    // PAST: the test providers share one query cache, and other tests have
+    // cached bookings for FUTURE.
+    vi.mocked(useParams).mockReturnValue({ date: PAST });
+    vi.mocked(api.validateLogin).mockResolvedValue({} as never);
+    vi.mocked(api.getSchedulingDate).mockResolvedValue({ ...day, date: PAST });
+    vi.mocked(api.getTrackSections).mockResolvedValue(sections);
+    vi.mocked(api.getAssociations).mockResolvedValue([]);
+    vi.mocked(api.getTrackReservations).mockRejectedValue(new Error('network'));
+    render(<SchedulesView />, { wrapper: TestProviders });
+
+    // React Query retries three times (about 7 s) before it reports the error.
+    expect(
+      await screen.findByRole('alert', {}, { timeout: 12000 }),
+    ).toHaveTextContent('The day could not be loaded.');
+    expect(screen.queryByText('No bookings')).not.toBeInTheDocument();
+  }, 20000);
+
   it('marks a past day read-only, and only a past day', async () => {
     const { unmount } = await renderPage(PAST);
     expect(screen.getByTestId('past-day')).toBeInTheDocument();

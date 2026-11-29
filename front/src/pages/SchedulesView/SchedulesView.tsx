@@ -147,7 +147,9 @@ export function SchedulesView() {
         <div className="flex justify-center p-6">
           <CircularProgress disableShrink />
         </div>
-      ) : day.isError || !day.data ? (
+      ) : // Without the bookings or sections the day would look free and
+      // bookable (johvii, review of #496): show the error instead.
+      day.isError || sections.isError || reservations.isError || !day.data ? (
         <p role="alert">{t`The day could not be loaded.`}</p>
       ) : (
         <>
