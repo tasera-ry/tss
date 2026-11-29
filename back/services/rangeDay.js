@@ -27,7 +27,8 @@ const service = {
    * Write the range's settings (open or closed, hours, range officer shift)
    * to one or more days, all or nothing (#463).
    *
-   * @param {object} data - { dates, available?, open?, close?, association_id? }
+   * @param {object} data - { dates, available?, open?, close?, association_id?,
+   *   range_supervisor?: 'confirmed' | 'not confirmed', arriving_at? }
    * @return {Promise<object[]>} Per day: { date, scheduleId, from, to, changed }
    */
   write: async function writeRangeDays(data) {
@@ -38,6 +39,19 @@ const service = {
     }
 
     const changes = _.pick(data, 'available', 'association_id');
+    // An admin may confirm a shift, or set it back to predefined, on the
+    // association's behalf (Pasi Autio, 29.11.2026): one day at a time, so a
+    // copy never confirms days the association has not agreed to.
+    if ('arriving_at' in data && data.range_supervisor !== 'confirmed') {
+      throw clientError(400, 'An arrival time goes with a confirmed shift');
+    }
+    if (data.range_supervisor) {
+      if (dates.length !== 1) {
+        throw clientError(400, 'A status is set for one day at a time');
+      }
+      changes.range_supervisor = data.range_supervisor;
+      if (data.arriving_at) changes.arriving_at = normaliseTime(data.arriving_at);
+    }
     if (('open' in data) !== ('close' in data)) {
       throw clientError(400, 'Opening hours need both open and close');
     }

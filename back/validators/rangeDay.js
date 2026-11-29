@@ -18,6 +18,7 @@ function storeBody(request, response, next) {
   const data = matchedData(request, { locations: ['body'] });
   // matchedData drops an explicit null, which is how a client clears the shift.
   if (request.body && request.body.association_id === null) data.association_id = null;
+  if (request.body && request.body.arriving_at === null) data.arriving_at = null;
   response.locals.body = data;
   return next();
 }
@@ -33,6 +34,11 @@ module.exports = {
     body('available').optional().isBoolean({ strict: true }).withMessage('must be true or false'),
     time(body('open').optional()),
     time(body('close').optional()),
+    body('range_supervisor')
+      .optional()
+      .isIn(['confirmed', 'not confirmed'])
+      .withMessage('must be \'confirmed\' or \'not confirmed\'; \'present\' is the tablet\'s'),
+    time(body('arriving_at').optional({ nullable: true })),
     body('association_id')
       .optional({ nullable: true })
       .isInt({ min: 1, max: INT4 })

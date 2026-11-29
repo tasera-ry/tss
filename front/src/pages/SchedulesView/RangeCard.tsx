@@ -16,6 +16,9 @@ export interface RangeSettings {
   open: string;
   close: string;
   associationId: number | null;
+  /** Confirmed on the association's behalf, with an optional arrival time. */
+  confirmed: boolean;
+  arrival: string;
 }
 
 /** The day as stored; a day without rows reads as closed, 17–20. */
@@ -25,6 +28,11 @@ function storedSettings(day: ApiScheduleDay): RangeSettings {
     open: day.open?.slice(0, 5) ?? '17:00',
     close: day.close?.slice(0, 5) ?? '20:00',
     associationId: day.rangeSupervisorId ?? null,
+    confirmed: day.rangeSupervision === 'confirmed',
+    arrival:
+      day.rangeSupervision === 'confirmed'
+        ? (day.arrivingAt?.slice(0, 5) ?? '')
+        : '',
   };
 }
 
@@ -32,7 +40,9 @@ const same = (a: RangeSettings, b: RangeSettings) =>
   a.available === b.available &&
   a.open === b.open &&
   a.close === b.close &&
-  a.associationId === b.associationId;
+  a.associationId === b.associationId &&
+  a.confirmed === b.confirmed &&
+  a.arrival === b.arrival;
 
 // A chip's keyboard focus is drawn on its label: the radio itself is hidden.
 const chip =
@@ -40,9 +50,11 @@ const chip =
 
 /**
  * The range for one day (#463): open or closed, opening hours and the range
- * officer's association. The admin chooses only the association; its status
- * follows on the server (a new holder is asked to confirm by email). Read-only
- * on a past day.
+ * officer's association. The status follows on the server (a new holder is
+ * asked to confirm by email), but an admin may also confirm a held shift, or
+ * set it back to predefined, on the association's behalf (Pasi Autio,
+ * 29.11.2026); the tablet's "present" is never overwritten. Read-only on a
+ * past day.
  */
 export function RangeCard({
   day,
@@ -97,6 +109,14 @@ export function RangeCard({
   const arriving =
     day.rangeSupervision === 'confirmed' ? toMinutes(day.arrivingAt) : null;
   const holderChanged = draft.associationId !== stored.associationId;
+  // The status can be set for the shift as saved, unless the tablet already
+  // marked the officer present.
+  const statusEditable =
+    !holderChanged &&
+    stored.associationId !== null &&
+    day.rangeSupervision !== 'present';
+  const statusChanged =
+    draft.confirmed !== stored.confirmed || draft.arrival !== stored.arrival;
 
   async function save() {
     setSaving(true);
@@ -113,6 +133,14 @@ export function RangeCard({
           ? { open: draft.open, close: draft.close }
           : {}),
         ...(holderChanged ? { association_id: draft.associationId } : {}),
+        ...(statusEditable && statusChanged
+          ? draft.confirmed
+            ? {
+                range_supervisor: 'confirmed',
+                arriving_at: draft.arrival || null,
+              }
+            : { range_supervisor: 'not confirmed' }
+          : {}),
       });
       setAnnouncement(t`Saved`);
       heading.current?.focus();
@@ -273,6 +301,9 @@ export function RangeCard({
                       ...draft,
                       associationId:
                         e.target.value === '' ? null : Number(e.target.value),
+                      // A new holder starts predefined on the server.
+                      confirmed: stored.confirmed,
+                      arrival: stored.arrival,
                     })
                   }
                 >
@@ -294,10 +325,65 @@ export function RangeCard({
                     t`${nameOf(stored.associationId)} is told of the change.`}
                 </p>
               )}
-              {officerStatus && (
-                <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
-                  {officerStatus}
-                </dl>
+              {statusEditable ? (
+                <fieldset className="mt-3">
+                  <legend className="mb-1 text-grey">
+                    {t`Range officer status`}
+                  </legend>
+                  <div className="flex flex-wrap items-end gap-3">
+                    <div className="flex gap-1">
+                      {[false, true].map((confirmed) => (
+                        <label key={String(confirmed)} className={chip}>
+                          <input
+                            type="radio"
+                            name="range-confirmed"
+                            checked={draft.confirmed === confirmed}
+                            onChange={() =>
+                              setDraft({
+                                ...draft,
+                                confirmed,
+                                arrival: confirmed ? draft.arrival : '',
+                              })
+                            }
+                            className="sr-only"
+                          />
+                          {confirmed ? t`Confirmed` : t`Predefined`}
+                        </label>
+                      ))}
+                    </div>
+                    {draft.confirmed && (
+                      <label className="flex flex-col gap-1">
+                        {t`Estimated arrival`}
+                        <input
+                          type="time"
+                          className="rounded-md border border-black-tint-50 px-2 py-1.5 tabular-nums"
+                          value={draft.arrival}
+                          onChange={(e) =>
+                            setDraft({ ...draft, arrival: e.target.value })
+                          }
+                        />
+                      </label>
+                    )}
+                  </div>
+                  {day.rangeSupervision === 'absent' && (
+                    <p className="mt-1 text-grey">
+                      {t`${nameOf(stored.associationId)} has declined the shift.`}
+                    </p>
+                  )}
+                  {draft.confirmed !== stored.confirmed && (
+                    <p className="mt-1 text-grey">
+                      {draft.confirmed
+                        ? t`Saving confirms the shift on behalf of ${nameOf(stored.associationId)}, who is told by email.`
+                        : t`Saving sets the shift back to predefined and asks ${nameOf(stored.associationId)} to confirm it.`}
+                    </p>
+                  )}
+                </fieldset>
+              ) : (
+                officerStatus && (
+                  <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
+                    {officerStatus}
+                  </dl>
+                )
               )}
             </div>
           </>

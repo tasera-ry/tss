@@ -156,8 +156,8 @@ describe('SchedulesView', () => {
       expect(range().getByLabelText('Opens')).toHaveValue('10:00');
       expect(range().getByLabelText('Closes')).toHaveValue('19:00');
       expect(range().getByLabelText('Range officer shift')).toHaveValue('5');
-      expect(range().getByText('Range officer confirmed')).toBeInTheDocument();
-      expect(range().getByText('09.45')).toBeInTheDocument();
+      expect(range().getByRole('radio', { name: 'Confirmed' })).toBeChecked();
+      expect(range().getByLabelText('Estimated arrival')).toHaveValue('09:45');
       expect(
         range().queryByRole('button', { name: 'Save' }),
       ).not.toBeInTheDocument();
@@ -342,6 +342,70 @@ describe('SchedulesView', () => {
         }),
       );
       expect(await range().findByText('Copied to 2 days.')).toBeInTheDocument();
+    });
+
+    it("confirms a predefined shift on the association's behalf, with an arrival time", async () => {
+      vi.mocked(api.putRangeDay).mockResolvedValue({} as never);
+      await renderPage(FUTURE, {
+        rangeSupervision: 'not confirmed',
+        arrivingAt: null,
+      });
+      expect(range().getByRole('radio', { name: 'Predefined' })).toBeChecked();
+
+      fireEvent.click(range().getByRole('radio', { name: 'Confirmed' }));
+      expect(
+        range().getByText(
+          'Saving confirms the shift on behalf of Hirviseura, who is told by email.',
+        ),
+      ).toBeInTheDocument();
+      fireEvent.change(range().getByLabelText('Estimated arrival'), {
+        target: { value: '17:30' },
+      });
+      save();
+      await vi.waitFor(() =>
+        expect(api.putRangeDay).toHaveBeenCalledWith({
+          dates: [FUTURE],
+          range_supervisor: 'confirmed',
+          arriving_at: '17:30',
+        }),
+      );
+    });
+
+    it('sets a confirmed shift back to predefined', async () => {
+      vi.mocked(api.putRangeDay).mockResolvedValue({} as never);
+      await renderPage();
+      fireEvent.click(range().getByRole('radio', { name: 'Predefined' }));
+      expect(
+        range().queryByLabelText('Estimated arrival'),
+      ).not.toBeInTheDocument();
+      save();
+      await vi.waitFor(() =>
+        expect(api.putRangeDay).toHaveBeenCalledWith({
+          dates: [FUTURE],
+          range_supervisor: 'not confirmed',
+        }),
+      );
+    });
+
+    it("leaves the tablet's present alone: no status to choose", async () => {
+      await renderPage(FUTURE, { rangeSupervision: 'present' });
+      expect(
+        range().queryByRole('radio', { name: 'Confirmed' }),
+      ).not.toBeInTheDocument();
+      expect(range().getByText('Range officer present')).toBeInTheDocument();
+    });
+
+    it('says when the association has declined, and lets the admin confirm anyway', async () => {
+      await renderPage(FUTURE, {
+        rangeSupervision: 'absent',
+        arrivingAt: null,
+      });
+      expect(
+        range().getByText('Hirviseura has declined the shift.'),
+      ).toBeInTheDocument();
+      expect(
+        range().getByRole('radio', { name: 'Confirmed' }),
+      ).not.toBeChecked();
     });
 
     it('copies only what is saved: no copying while there are edits', async () => {

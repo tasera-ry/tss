@@ -12,9 +12,14 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {1}: nameOf(stored.associationId)
-#: src/pages/SchedulesView/RangeCard.tsx:294
+#: src/pages/SchedulesView/RangeCard.tsx:325
 msgid "{1} is told of the change."
 msgstr "{1} meddelas om ändringen."
+
+#. placeholder {2}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:370
+msgid "{2} has declined the shift."
+msgstr "{2} har tackat nej till passet."
 
 #: src/trackview/Trackview.tsx:662
 msgid "{booked, plural, one {# lane booked} other {# lanes booked}}"
@@ -26,7 +31,7 @@ msgid "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
 msgstr "{chosen, plural, one {Kopiera till # dag} other {Kopiera till # dagar}}"
 
 #: src/pages/SchedulesView/TrackCard.tsx:192
-#: src/pages/SchedulesView/RangeCard.tsx:132
+#: src/pages/SchedulesView/RangeCard.tsx:160
 msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 msgstr "{copiedTo, plural, one {Kopierat till # dag.} other {Kopierat till # dagar.}}"
 
@@ -278,7 +283,7 @@ msgstr "Välj \"Ja\" för att använda SSL/TLS-kryptering från början av anslu
 
 #: src/scheduling/Scheduling.jsx:1048
 #: src/pages/StatisticsView/StatisticsView.tsx:77
-#: src/pages/SchedulesView/SchedulesView.tsx:248
+#: src/pages/SchedulesView/SchedulesView.tsx:250
 msgid "Choose date"
 msgstr "Välj datum"
 
@@ -307,15 +312,15 @@ msgstr "Stäng alla"
 #: src/pages/SchedulesView/TrackCard.tsx:125
 #: src/pages/SchedulesView/TrackCard.tsx:438
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:169
-#: src/pages/SchedulesView/RangeCard.tsx:216
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/SchedulesView/CopyPanel.tsx:87
 #: src/pages/SchedulesView/CopyPanel.tsx:191
 #: src/pages/DayView/DayView.tsx:220
 msgid "Closed"
 msgstr "Stängd"
 
-#: src/pages/SchedulesView/RangeCard.tsx:243
+#: src/pages/SchedulesView/RangeCard.tsx:271
 msgid "Closes"
 msgstr "Stänger"
 
@@ -363,8 +368,9 @@ msgstr "Bekräftelsen matchar inte det nya lösenordet"
 #: src/upcomingsupervisions/LoggedIn.jsx:218
 #: src/scheduling/Scheduling.jsx:1169
 #: src/profile/profilepages/supervisions.tsx:260
+#: src/pages/SchedulesView/RangeCard.tsx:350
 msgid "Confirmed"
-msgstr "bekräftat"
+msgstr "Bekräftat"
 
 #: src/EmailSettings/EmailSettings.tsx:186
 msgid "Connection failed. Please check the server, port, and SSL settings."
@@ -381,7 +387,7 @@ msgstr "Kopiera"
 
 #: src/pages/SchedulesView/TrackCard.tsx:363
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:87
-#: src/pages/SchedulesView/RangeCard.tsx:328
+#: src/pages/SchedulesView/RangeCard.tsx:414
 #: src/pages/SchedulesView/CopyPanel.tsx:178
 msgid "Copy to other days"
 msgstr "Kopiera till andra dagar"
@@ -608,7 +614,8 @@ msgid "Estimate {time}"
 msgstr "Beräknad {time}"
 
 #: src/trackview/Trackview.tsx:371
-#: src/pages/SchedulesView/RangeCard.tsx:149
+#: src/pages/SchedulesView/RangeCard.tsx:177
+#: src/pages/SchedulesView/RangeCard.tsx:356
 msgid "Estimated arrival"
 msgstr "Beräknad ankomst"
 
@@ -914,8 +921,8 @@ msgid "No pending messages to send."
 msgstr "Inga väntande e-postmeddelanden att skicka."
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:115
-#: src/pages/SchedulesView/RangeCard.tsx:179
-#: src/pages/SchedulesView/RangeCard.tsx:279
+#: src/pages/SchedulesView/RangeCard.tsx:207
+#: src/pages/SchedulesView/RangeCard.tsx:310
 msgid "No range officer"
 msgstr "Ingen banofficer"
 
@@ -1022,8 +1029,8 @@ msgstr "Endast {free}/{total} skjutplatser är lediga vid den tiden."
 #: src/scheduling/Scheduling.jsx:1073
 #: src/pages/TabletView/components/OpenHoursSection.tsx:101
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:169
-#: src/pages/SchedulesView/RangeCard.tsx:216
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/DayView/DayView.tsx:213
 msgid "Open"
 msgstr "Öppet"
@@ -1038,8 +1045,8 @@ msgstr "Öppna dagsvy"
 
 #: src/scheduling/Scheduling.jsx:1083
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:106
-#: src/pages/SchedulesView/RangeCard.tsx:172
-#: src/pages/SchedulesView/RangeCard.tsx:225
+#: src/pages/SchedulesView/RangeCard.tsx:200
+#: src/pages/SchedulesView/RangeCard.tsx:253
 msgid "Opening hours"
 msgstr "Öppettider"
 
@@ -1047,7 +1054,7 @@ msgstr "Öppettider"
 msgid "OPENING HOURS"
 msgstr "ÖPPETTIDER"
 
-#: src/pages/SchedulesView/RangeCard.tsx:228
+#: src/pages/SchedulesView/RangeCard.tsx:256
 msgid "Opens"
 msgstr "Öppnar"
 
@@ -1120,6 +1127,10 @@ msgstr "Väntande meddelanden har skickats!"
 msgid "Please give your new email address"
 msgstr "Lägg till din nya e-postadress"
 
+#: src/pages/SchedulesView/RangeCard.tsx:350
+msgid "Predefined"
+msgstr "Inte bekräftat"
+
 #: src/scheduling/Scheduling.jsx:1177
 #: src/profile/profilepages/supervisions.tsx:261
 #: src/pages/TabletView/components/TrackCard.tsx:16
@@ -1160,8 +1171,8 @@ msgstr "Tombola resultat"
 msgid "Raffle supervisors"
 msgstr "Värdera handledare"
 
-#: src/pages/SchedulesView/RangeCard.tsx:165
-#: src/pages/SchedulesView/RangeCard.tsx:200
+#: src/pages/SchedulesView/RangeCard.tsx:193
+#: src/pages/SchedulesView/RangeCard.tsx:228
 msgid "Range"
 msgstr "Skjutbaneområde"
 
@@ -1205,7 +1216,7 @@ msgstr "Banofficeren anländer kl. {0}"
 #: src/scheduling/Scheduling.jsx:983
 #: src/pages/WeekView/WeekView.tsx:59
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
-#: src/pages/SchedulesView/RangeCard.tsx:94
+#: src/pages/SchedulesView/RangeCard.tsx:106
 #: src/pages/MonthView/MonthView.tsx:60
 #: src/pages/DayView/DayView.tsx:310
 msgid "Range officer confirmed"
@@ -1238,7 +1249,7 @@ msgstr "Banofficerhantering"
 #: src/scheduling/Scheduling.jsx:374
 #: src/scheduling/Scheduling.jsx:986
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
-#: src/pages/SchedulesView/RangeCard.tsx:95
+#: src/pages/SchedulesView/RangeCard.tsx:107
 #: src/pages/DayView/DayView.tsx:312
 msgid "Range officer predefined"
 msgstr "Banofficer inte bekräftat"
@@ -1256,7 +1267,7 @@ msgstr "Banofficer fördefinierad, men inte bekräftat"
 #: src/scheduling/Scheduling.jsx:974
 #: src/pages/WeekView/WeekView.tsx:53
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:118
-#: src/pages/SchedulesView/RangeCard.tsx:93
+#: src/pages/SchedulesView/RangeCard.tsx:105
 #: src/pages/MonthView/MonthView.tsx:54
 #: src/pages/MonthView/MonthView.tsx:55
 #: src/pages/DayView/DayView.tsx:307
@@ -1265,12 +1276,13 @@ msgid "Range officer present"
 msgstr "Banofficer närvarande"
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:115
-#: src/pages/SchedulesView/RangeCard.tsx:178
-#: src/pages/SchedulesView/RangeCard.tsx:267
+#: src/pages/SchedulesView/RangeCard.tsx:206
+#: src/pages/SchedulesView/RangeCard.tsx:295
 msgid "Range officer shift"
 msgstr "Banofficerns pass"
 
-#: src/pages/SchedulesView/RangeCard.tsx:145
+#: src/pages/SchedulesView/RangeCard.tsx:173
+#: src/pages/SchedulesView/RangeCard.tsx:331
 msgid "Range officer status"
 msgstr "Banofficerns status"
 
@@ -1289,8 +1301,8 @@ msgid "Range officers"
 msgstr "Banofficer"
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:168
-#: src/pages/SchedulesView/RangeCard.tsx:205
+#: src/pages/SchedulesView/RangeCard.tsx:196
+#: src/pages/SchedulesView/RangeCard.tsx:233
 msgid "Range today"
 msgstr "Skjutbaneområdet i dag"
 
@@ -1378,7 +1390,7 @@ msgstr "lördag"
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
 #: src/pages/SchedulesView/TrackCard.tsx:390
-#: src/pages/SchedulesView/RangeCard.tsx:354
+#: src/pages/SchedulesView/RangeCard.tsx:440
 msgid "Save"
 msgstr "Spara"
 
@@ -1402,14 +1414,24 @@ msgid "Save settings"
 msgstr "Spara inställningar"
 
 #: src/pages/SchedulesView/TrackCard.tsx:161
-#: src/pages/SchedulesView/RangeCard.tsx:117
+#: src/pages/SchedulesView/RangeCard.tsx:145
 msgid "Saved"
 msgstr "Sparat"
 
 #. placeholder {0}: nameOf(draft.associationId)
-#: src/pages/SchedulesView/RangeCard.tsx:292
+#: src/pages/SchedulesView/RangeCard.tsx:323
 msgid "Saving asks {0} by email to confirm the shift."
 msgstr "När du sparar ombeds {0} per e-post att bekräfta passet."
+
+#. placeholder {3}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:376
+msgid "Saving confirms the shift on behalf of {3}, who is told by email."
+msgstr "När du sparar bekräftas passet för föreningen {3}, som får besked per e-post."
+
+#. placeholder {4}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:377
+msgid "Saving sets the shift back to predefined and asks {4} to confirm it."
+msgstr "När du sparar blir passet obekräftat igen och föreningen {4} ombeds bekräfta det."
 
 #: src/scheduling/Scheduling.jsx:1026
 #: src/pages/SchedulesView/SchedulesView.tsx:92
@@ -1612,7 +1634,7 @@ msgstr "Bokningen har tagits bort."
 msgid "The booking must end after it starts."
 msgstr "Bokningen måste sluta efter att den börjar."
 
-#: src/pages/SchedulesView/SchedulesView.tsx:151
+#: src/pages/SchedulesView/SchedulesView.tsx:153
 msgid "The day could not be loaded."
 msgstr "Dagens uppgifter kunde inte laddas."
 
@@ -1632,11 +1654,11 @@ msgstr "Länken är felaktig eller så har den gått ut. Skicka en ny återstäl
 msgid "The page has unsaved changes. Leave without saving?"
 msgstr "Sidan har osparade ändringar. Lämna utan att spara?"
 
-#: src/pages/SchedulesView/RangeCard.tsx:120
+#: src/pages/SchedulesView/RangeCard.tsx:148
 msgid "The range could not be saved."
 msgstr "Skjutbaneområdet kunde inte sparas."
 
-#: src/pages/SchedulesView/RangeCard.tsx:260
+#: src/pages/SchedulesView/RangeCard.tsx:288
 msgid "The range must close after it opens."
 msgstr "Stängningstiden måste vara efter öppningstiden."
 
@@ -1721,7 +1743,7 @@ msgstr "Banan hittades inte"
 msgid "Track officer present"
 msgstr "Banhandledare närvarande"
 
-#: src/pages/SchedulesView/SchedulesView.tsx:163
+#: src/pages/SchedulesView/SchedulesView.tsx:165
 msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 msgstr "Banhandledarnas närvaro markeras på surfplattan. Här ställer du in banans status, dagens meddelande och bokningar."
 
@@ -1735,7 +1757,7 @@ msgid "Track updated successfully"
 msgstr "Bana uppdaterad"
 
 #: src/trackview/Trackview.tsx:297
-#: src/pages/SchedulesView/SchedulesView.tsx:161
+#: src/pages/SchedulesView/SchedulesView.tsx:163
 #: src/pages/EditTracksView/EditTracksView.tsx:64
 #: src/pages/DayView/DayView.tsx:116
 msgid "Tracks"
@@ -1771,7 +1793,7 @@ msgid "Unconfirmed shift reminder"
 msgstr "Påminnelse om obekräftat skift"
 
 #: src/pages/SchedulesView/TrackCard.tsx:382
-#: src/pages/SchedulesView/RangeCard.tsx:346
+#: src/pages/SchedulesView/RangeCard.tsx:432
 msgid "Undo"
 msgstr "Ångra"
 
@@ -1780,7 +1802,7 @@ msgid "Unmarked lanes"
 msgstr "Omarkerade platser"
 
 #: src/pages/SchedulesView/TrackCard.tsx:370
-#: src/pages/SchedulesView/RangeCard.tsx:335
+#: src/pages/SchedulesView/RangeCard.tsx:421
 msgid "Unsaved changes"
 msgstr "Osparade ändringar"
 

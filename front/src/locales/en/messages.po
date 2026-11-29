@@ -14,9 +14,14 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. placeholder {1}: nameOf(stored.associationId)
-#: src/pages/SchedulesView/RangeCard.tsx:294
+#: src/pages/SchedulesView/RangeCard.tsx:325
 msgid "{1} is told of the change."
 msgstr "{1} is told of the change."
+
+#. placeholder {2}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:370
+msgid "{2} has declined the shift."
+msgstr "{2} has declined the shift."
 
 #: src/trackview/Trackview.tsx:662
 msgid "{booked, plural, one {# lane booked} other {# lanes booked}}"
@@ -28,7 +33,7 @@ msgid "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
 msgstr "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
 
 #: src/pages/SchedulesView/TrackCard.tsx:192
-#: src/pages/SchedulesView/RangeCard.tsx:132
+#: src/pages/SchedulesView/RangeCard.tsx:160
 msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 msgstr "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 
@@ -280,7 +285,7 @@ msgstr "Choose \"Yes\" to use SSL/TLS encryption from the start of the connectio
 
 #: src/scheduling/Scheduling.jsx:1048
 #: src/pages/StatisticsView/StatisticsView.tsx:77
-#: src/pages/SchedulesView/SchedulesView.tsx:248
+#: src/pages/SchedulesView/SchedulesView.tsx:250
 msgid "Choose date"
 msgstr "Choose date"
 
@@ -309,15 +314,15 @@ msgstr "Close All"
 #: src/pages/SchedulesView/TrackCard.tsx:125
 #: src/pages/SchedulesView/TrackCard.tsx:438
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:169
-#: src/pages/SchedulesView/RangeCard.tsx:216
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/SchedulesView/CopyPanel.tsx:87
 #: src/pages/SchedulesView/CopyPanel.tsx:191
 #: src/pages/DayView/DayView.tsx:220
 msgid "Closed"
 msgstr "Closed"
 
-#: src/pages/SchedulesView/RangeCard.tsx:243
+#: src/pages/SchedulesView/RangeCard.tsx:271
 msgid "Closes"
 msgstr "Closes"
 
@@ -365,6 +370,7 @@ msgstr "Confirmation doesn't match the new password"
 #: src/upcomingsupervisions/LoggedIn.jsx:218
 #: src/scheduling/Scheduling.jsx:1169
 #: src/profile/profilepages/supervisions.tsx:260
+#: src/pages/SchedulesView/RangeCard.tsx:350
 msgid "Confirmed"
 msgstr "Confirmed"
 
@@ -383,7 +389,7 @@ msgstr "Copy"
 
 #: src/pages/SchedulesView/TrackCard.tsx:363
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:87
-#: src/pages/SchedulesView/RangeCard.tsx:328
+#: src/pages/SchedulesView/RangeCard.tsx:414
 #: src/pages/SchedulesView/CopyPanel.tsx:178
 msgid "Copy to other days"
 msgstr "Copy to other days"
@@ -610,7 +616,8 @@ msgid "Estimate {time}"
 msgstr "Estimate {time}"
 
 #: src/trackview/Trackview.tsx:371
-#: src/pages/SchedulesView/RangeCard.tsx:149
+#: src/pages/SchedulesView/RangeCard.tsx:177
+#: src/pages/SchedulesView/RangeCard.tsx:356
 msgid "Estimated arrival"
 msgstr "Estimated arrival"
 
@@ -916,8 +923,8 @@ msgid "No pending messages to send."
 msgstr "No pending messages to send."
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:115
-#: src/pages/SchedulesView/RangeCard.tsx:179
-#: src/pages/SchedulesView/RangeCard.tsx:279
+#: src/pages/SchedulesView/RangeCard.tsx:207
+#: src/pages/SchedulesView/RangeCard.tsx:310
 msgid "No range officer"
 msgstr "No range officer"
 
@@ -1024,8 +1031,8 @@ msgstr "Only {free}/{total} lanes are free at that time."
 #: src/scheduling/Scheduling.jsx:1073
 #: src/pages/TabletView/components/OpenHoursSection.tsx:101
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:169
-#: src/pages/SchedulesView/RangeCard.tsx:216
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/DayView/DayView.tsx:213
 msgid "Open"
 msgstr "Open"
@@ -1040,8 +1047,8 @@ msgstr "Open day view"
 
 #: src/scheduling/Scheduling.jsx:1083
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:106
-#: src/pages/SchedulesView/RangeCard.tsx:172
-#: src/pages/SchedulesView/RangeCard.tsx:225
+#: src/pages/SchedulesView/RangeCard.tsx:200
+#: src/pages/SchedulesView/RangeCard.tsx:253
 msgid "Opening hours"
 msgstr "Opening hours"
 
@@ -1049,7 +1056,7 @@ msgstr "Opening hours"
 msgid "OPENING HOURS"
 msgstr "OPENING HOURS"
 
-#: src/pages/SchedulesView/RangeCard.tsx:228
+#: src/pages/SchedulesView/RangeCard.tsx:256
 msgid "Opens"
 msgstr "Opens"
 
@@ -1122,6 +1129,10 @@ msgstr "Pending messages sent successfully!"
 msgid "Please give your new email address"
 msgstr "Please give your new email address"
 
+#: src/pages/SchedulesView/RangeCard.tsx:350
+msgid "Predefined"
+msgstr "Predefined"
+
 #: src/scheduling/Scheduling.jsx:1177
 #: src/profile/profilepages/supervisions.tsx:261
 #: src/pages/TabletView/components/TrackCard.tsx:16
@@ -1162,8 +1173,8 @@ msgstr "Raffle results"
 msgid "Raffle supervisors"
 msgstr "Raffle supervisors"
 
-#: src/pages/SchedulesView/RangeCard.tsx:165
-#: src/pages/SchedulesView/RangeCard.tsx:200
+#: src/pages/SchedulesView/RangeCard.tsx:193
+#: src/pages/SchedulesView/RangeCard.tsx:228
 msgid "Range"
 msgstr "Range"
 
@@ -1207,7 +1218,7 @@ msgstr "Range officer arriving at {0}"
 #: src/scheduling/Scheduling.jsx:983
 #: src/pages/WeekView/WeekView.tsx:59
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
-#: src/pages/SchedulesView/RangeCard.tsx:94
+#: src/pages/SchedulesView/RangeCard.tsx:106
 #: src/pages/MonthView/MonthView.tsx:60
 #: src/pages/DayView/DayView.tsx:310
 msgid "Range officer confirmed"
@@ -1240,7 +1251,7 @@ msgstr "Range officer management"
 #: src/scheduling/Scheduling.jsx:374
 #: src/scheduling/Scheduling.jsx:986
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
-#: src/pages/SchedulesView/RangeCard.tsx:95
+#: src/pages/SchedulesView/RangeCard.tsx:107
 #: src/pages/DayView/DayView.tsx:312
 msgid "Range officer predefined"
 msgstr "Range officer predefined"
@@ -1258,7 +1269,7 @@ msgstr "Range officer predefined, not confirmed"
 #: src/scheduling/Scheduling.jsx:974
 #: src/pages/WeekView/WeekView.tsx:53
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:118
-#: src/pages/SchedulesView/RangeCard.tsx:93
+#: src/pages/SchedulesView/RangeCard.tsx:105
 #: src/pages/MonthView/MonthView.tsx:54
 #: src/pages/MonthView/MonthView.tsx:55
 #: src/pages/DayView/DayView.tsx:307
@@ -1267,12 +1278,13 @@ msgid "Range officer present"
 msgstr "Range officer present"
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:115
-#: src/pages/SchedulesView/RangeCard.tsx:178
-#: src/pages/SchedulesView/RangeCard.tsx:267
+#: src/pages/SchedulesView/RangeCard.tsx:206
+#: src/pages/SchedulesView/RangeCard.tsx:295
 msgid "Range officer shift"
 msgstr "Range officer shift"
 
-#: src/pages/SchedulesView/RangeCard.tsx:145
+#: src/pages/SchedulesView/RangeCard.tsx:173
+#: src/pages/SchedulesView/RangeCard.tsx:331
 msgid "Range officer status"
 msgstr "Range officer status"
 
@@ -1291,8 +1303,8 @@ msgid "Range officers"
 msgstr "Range officers"
 
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
-#: src/pages/SchedulesView/RangeCard.tsx:168
-#: src/pages/SchedulesView/RangeCard.tsx:205
+#: src/pages/SchedulesView/RangeCard.tsx:196
+#: src/pages/SchedulesView/RangeCard.tsx:233
 msgid "Range today"
 msgstr "Range today"
 
@@ -1380,7 +1392,7 @@ msgstr "Saturday"
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
 #: src/pages/SchedulesView/TrackCard.tsx:390
-#: src/pages/SchedulesView/RangeCard.tsx:354
+#: src/pages/SchedulesView/RangeCard.tsx:440
 msgid "Save"
 msgstr "Save"
 
@@ -1404,14 +1416,24 @@ msgid "Save settings"
 msgstr "Save settings"
 
 #: src/pages/SchedulesView/TrackCard.tsx:161
-#: src/pages/SchedulesView/RangeCard.tsx:117
+#: src/pages/SchedulesView/RangeCard.tsx:145
 msgid "Saved"
 msgstr "Saved"
 
 #. placeholder {0}: nameOf(draft.associationId)
-#: src/pages/SchedulesView/RangeCard.tsx:292
+#: src/pages/SchedulesView/RangeCard.tsx:323
 msgid "Saving asks {0} by email to confirm the shift."
 msgstr "Saving asks {0} by email to confirm the shift."
+
+#. placeholder {3}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:376
+msgid "Saving confirms the shift on behalf of {3}, who is told by email."
+msgstr "Saving confirms the shift on behalf of {3}, who is told by email."
+
+#. placeholder {4}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:377
+msgid "Saving sets the shift back to predefined and asks {4} to confirm it."
+msgstr "Saving sets the shift back to predefined and asks {4} to confirm it."
 
 #: src/scheduling/Scheduling.jsx:1026
 #: src/pages/SchedulesView/SchedulesView.tsx:92
@@ -1614,7 +1636,7 @@ msgstr "The booking has been deleted."
 msgid "The booking must end after it starts."
 msgstr "The booking must end after it starts."
 
-#: src/pages/SchedulesView/SchedulesView.tsx:151
+#: src/pages/SchedulesView/SchedulesView.tsx:153
 msgid "The day could not be loaded."
 msgstr "The day could not be loaded."
 
@@ -1634,11 +1656,11 @@ msgstr "The link is incorrect or it has expired. Please send a new reset link!"
 msgid "The page has unsaved changes. Leave without saving?"
 msgstr "The page has unsaved changes. Leave without saving?"
 
-#: src/pages/SchedulesView/RangeCard.tsx:120
+#: src/pages/SchedulesView/RangeCard.tsx:148
 msgid "The range could not be saved."
 msgstr "The range could not be saved."
 
-#: src/pages/SchedulesView/RangeCard.tsx:260
+#: src/pages/SchedulesView/RangeCard.tsx:288
 msgid "The range must close after it opens."
 msgstr "The range must close after it opens."
 
@@ -1723,7 +1745,7 @@ msgstr "Track not found"
 msgid "Track officer present"
 msgstr "Track officer present"
 
-#: src/pages/SchedulesView/SchedulesView.tsx:163
+#: src/pages/SchedulesView/SchedulesView.tsx:165
 msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 msgstr "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 
@@ -1737,7 +1759,7 @@ msgid "Track updated successfully"
 msgstr "Track updated successfully"
 
 #: src/trackview/Trackview.tsx:297
-#: src/pages/SchedulesView/SchedulesView.tsx:161
+#: src/pages/SchedulesView/SchedulesView.tsx:163
 #: src/pages/EditTracksView/EditTracksView.tsx:64
 #: src/pages/DayView/DayView.tsx:116
 msgid "Tracks"
@@ -1773,7 +1795,7 @@ msgid "Unconfirmed shift reminder"
 msgstr "Unconfirmed shift reminder"
 
 #: src/pages/SchedulesView/TrackCard.tsx:382
-#: src/pages/SchedulesView/RangeCard.tsx:346
+#: src/pages/SchedulesView/RangeCard.tsx:432
 msgid "Undo"
 msgstr "Undo"
 
@@ -1782,7 +1804,7 @@ msgid "Unmarked lanes"
 msgstr "Unmarked lanes"
 
 #: src/pages/SchedulesView/TrackCard.tsx:370
-#: src/pages/SchedulesView/RangeCard.tsx:335
+#: src/pages/SchedulesView/RangeCard.tsx:421
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 

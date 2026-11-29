@@ -137,6 +137,52 @@ describe('PUT /api/range-day', () => {
     expect(rangeDayModel.writes()).toEqual([]);
   });
 
+  describe('the shift\'s status, set on the association\'s behalf', () => {
+    it('confirms one day with an estimated arrival', async () => {
+      const res = await write({ dates: [FUTURE], range_supervisor: 'confirmed', arriving_at: '17:30' });
+
+      expect(res.status).toBe(200);
+      expect(rangeDayModel.writes()).toEqual([{
+        dates: [FUTURE],
+        changes: { range_supervisor: 'confirmed', arriving_at: '17:30:00' },
+      }]);
+    });
+
+    it('sets a shift back to predefined', async () => {
+      expect((await write({ dates: [FUTURE], range_supervisor: 'not confirmed' })).status).toBe(200);
+      expect(rangeDayModel.writes()[0].changes).toEqual({ range_supervisor: 'not confirmed' });
+    });
+
+    it('refuses \'present\', several days at once, and an arrival time without confirming', async () => {
+      const refused = [
+        [{ dates: [FUTURE], range_supervisor: 'present' }, null],
+        [{ dates: [FUTURE, LATER], range_supervisor: 'confirmed' }, 'A status is set for one day at a time'],
+        [{ dates: [FUTURE], range_supervisor: 'not confirmed', arriving_at: '17:30' }, 'An arrival time goes with a confirmed shift'],
+      ];
+      for (const [body, message] of refused) {
+        const res = await write(body);
+        expect(res.status).toBe(400);
+        if (message) expect(res.body.message).toBe(message);
+      }
+      expect(rangeDayModel.writes()).toEqual([]);
+    });
+
+    it('passes on the model\'s refusals: no holder, or the tablet\'s present', async () => {
+      rangeDayModel.refuseNextWrite(409, 'The range officer is already present');
+      const res = await write({ dates: [FUTURE], range_supervisor: 'confirmed' });
+
+      expect(res.status).toBe(409);
+      expect(res.body.message).toBe('The range officer is already present');
+    });
+
+    it('tells the association its shift was confirmed', async () => {
+      rangeDayModel.answerNextWrite([{ date: FUTURE, scheduleId: 7, from: 12, to: 12, changed: true, assigned: false }]);
+      await write({ dates: [FUTURE], range_supervisor: 'confirmed' });
+
+      expect(email.mock.calls).toEqual([['update', 12, { scheduleIds: [7] }]]);
+    });
+  });
+
   describe('emails to the associations', () => {
     const day = changes => ({ date: FUTURE, scheduleId: 7, from: null, to: null,
       changed: true, assigned: false, ...changes });
