@@ -36,8 +36,10 @@ function DeviceLabel({ device }: { device: any }) {
         backgroundColor: isReserved
           ? 'var(--color-status-closed, #c97b76)'
           : 'var(--color-status-free, #b2d9ad)',
-        // Black on both: 6.6:1 on red, 13:1 on light green.
-        color: 'var(--color-black, #000000)',
+        // White on the closed red (9.3:1), black on the free green (15:1).
+        color: isReserved
+          ? 'var(--color-white, #ffffff)'
+          : 'var(--color-black, #000000)',
       }}
       className={classNames(
         'rounded-xl flex flex-col text-left w-full min-w-0 font-medium py-1 px-2 transition-colors',

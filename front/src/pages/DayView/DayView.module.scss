@@ -158,7 +158,7 @@
 
 .greenB {
   background-color: var(--color-status-present) !important;
-  color: var(--color-black, #000000) !important; // 5.7:1; white would be 3.7:1
+  color: var(--color-black, #000000) !important; // 6.7:1; white would be 3.1:1
 }
 
 .lightGreenB {
@@ -167,13 +167,19 @@
 }
 
 .blueB {
-  background-color: $COLOR_TURQUOISE !important;
-  color: $COLOR_BLACK !important;
+  background-color: var(--color-status-predefined) !important;
+  color: var(--color-black, #000000) !important;
+}
+
+// Range officer confirmed, on the way (the range-officer banner).
+.confirmedB {
+  background-color: var(--color-status-confirmed) !important;
+  color: var(--color-black, #000000) !important;
 }
 
 .redB {
   background-color: var(--color-status-closed) !important;
-  color: var(--color-black, #000000) !important; // 6.6:1; white would be 3.2:1
+  color: var(--color-white, #ffffff) !important; // 9.3:1
 }
 
 // Private event (#451). Black text, 13:1.
@@ -182,10 +188,10 @@
   color: var(--color-black, #000000) !important;
 }
 
-// Waiting or unsupervised: neutral, so green stays for open and free.
+// Waiting or unsupervised: nobody can shoot yet, so the "no shooting" grey.
 .whiteB {
-  background-color: var(--color-black-tint-10, #e5e5e5) !important;
-  color: var(--color-black-tint-70, #4d4d4d) !important;
+  background-color: var(--color-status-absent) !important;
+  color: var(--color-black, #000000) !important; // 9.2:1
 }
 
 .greenBorder {
