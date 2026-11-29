@@ -37,25 +37,26 @@
  */
 @theme static {
   /*
-   * Status palette (#432). For now the new views use the colours the rest of
-   * TSS already uses (colors.module.scss), so all four views look alike; the
-   * palette is to be reviewed once the month, week, day and track views are
-   * all redesigned (decided 16.11.2026). Defined here only and read with
-   * var(--color-status-*).
+   * Status palette (#432), chosen 29.11.2026 in the palette review once the
+   * month, week, day and track views were all redesigned: the old TSS hues,
+   * re-tuned. Defined here only and read with var(--color-status-*).
    *
    * Every status is written as text in these views, so colour is never the
-   * only signal (WCAG 1.4.1). All text on the fills is black, at least 5.6:1,
-   * except official, which takes white at 5.3:1 (WCAG 1.4.3).
+   * only signal (WCAG 1.4.1). Text on the fills is black, at least 6.7:1,
+   * except closed and official, which take white (9.3:1 and 5.3:1).
    *
-   * Known limit, for the review: present green and closed red are 1.16:1
-   * apart and look alike with deuteranopia; the text and the icons carry the
-   * difference. Official and blocked have no colour in the old palette: official
-   * takes the old red (military use was shown as closed), blocked a grey.
+   * Present and closed now differ in lightness too (2.97:1), so they stay
+   * apart with deuteranopia (CIEDE2000 24.6, was 6.6). "No range officer" is
+   * the "no shooting" grey, darker than the tints so it stays apart from them
+   * (14.2 or more). Official keeps the old red for now.
    */
-  --color-status-free: #b2d9ad;
+  --color-status-present: #46a457;
+  --color-status-confirmed: #cfe8cf;
+  --color-status-predefined: #bfe3ea;
+  --color-status-absent: #a9ada8;
+  --color-status-closed: #8a1c18;
+  --color-status-free: #cfe8cf;
   --color-status-blocked: #a9ada8;
-  --color-status-private: #f2c66d;
+  --color-status-private: #f2a33a;
   --color-status-official: #c23a3a;
-  --color-status-closed: #c97b76;
-  --color-status-present: #658f60;
 }

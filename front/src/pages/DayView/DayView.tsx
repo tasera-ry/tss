@@ -307,7 +307,7 @@ function OfficerBanner({
         return { text: t`Range officer present`, colorClass: css.lightGreenB };
       case 'confirmed':
         // Booked but not on site yet: green is kept for present.
-        return { text: t`Range officer confirmed`, colorClass: css.whiteB };
+        return { text: t`Range officer confirmed`, colorClass: css.confirmedB };
       case 'not confirmed':
         return { text: t`Range officer predefined`, colorClass: css.blueB };
       case 'absent':
