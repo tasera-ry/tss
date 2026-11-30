@@ -13,9 +13,6 @@
  * replace the tagged code with the real field and delete the tag; when all
  * have landed, delete this file.
  *
- *   B7  `track.requires_range_officer` (boolean, default true). False only for
- *       track 6, which may open without a range officer (Pasi Autio,
- *       12.10.2026). Faked by list position in NO_RANGE_OFFICER_NEEDED.
  *   B10 The supervisor rule enforced on write: "track officer present" must
  *       not be settable while the range officer is away, except on tracks
  *       with requires_range_officer = false. Today nothing stops the
@@ -83,6 +80,7 @@ interface ApiTrack {
   trackSupervision: string | null;
   only_22lr?: boolean;
   daylight_only?: boolean;
+  requires_range_officer?: boolean;
 }
 
 interface ApiDay {
@@ -111,17 +109,6 @@ export function formatTime(minutes: number): string {
   const m = minutes % 60;
   return `${String(h).padStart(2, '0')}.${String(m).padStart(2, '0')}`;
 }
-
-/**
- * PLACEHOLDER. Which tracks may be used without a range officer on site.
- *
- * Only track 6, the 50 m .22LR range, by position in the list. Pasi Autio,
- * 12.10.2026. The backend should carry this as a column on the track, because
- * keying it to a position breaks the moment tracks are reordered.
- *
- * BACKEND(B7): track.requires_range_officer.
- */
-const NO_RANGE_OFFICER_NEEDED = new Set([5]);
 
 /** The existing `track_supervisor` enum maps straight onto the new type. */
 function toTrackOfficer(value: string | null): TrackOfficerState {
@@ -277,7 +264,6 @@ function buildSections(
  * Map the live payloads into what the redesigned view needs, filling the gaps.
  * Real: name, description, notice, both supervisor statuses, opening hours,
  * sections, lane counts, reservations, sunset.
- * Placeholder: the range officer exception.
  */
 export function toTrackViewDay(
   api: ApiDay | undefined,
@@ -298,7 +284,8 @@ export function toTrackViewDay(
     shortDescription: track.short_description ?? '',
     notice: track.notice ?? null,
     officer: toTrackOfficer(track.trackSupervision),
-    requiresRangeOfficer: !NO_RANGE_OFFICER_NEEDED.has(index),
+    // B7 (#464): false only for track 6; missing counts as required.
+    requiresRangeOfficer: track.requires_range_officer !== false,
     daylightOnly: track.daylight_only ?? false,
     sections: buildSections(
       track,

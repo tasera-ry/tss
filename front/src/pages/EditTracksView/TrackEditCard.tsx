@@ -147,16 +147,18 @@ export function TrackEditCard({
     kept.length === 0 ||
     kept.some((row) => row.name.trim() === '' || !validLanes(row.lanes));
 
-  // Follow the server (a refetch, another admin) while the card has no edits
-  // of its own; never overwrite edits in progress. A save sets the drafts
+  // Follow the server (a refetch, another admin, the sections of a new track
+  // arriving after the track) while the drafts still match what the server
+  // had before; never overwrite edits in progress. A save sets the drafts
   // itself, from the reloaded data.
   const signature = JSON.stringify([storedTrack, storedSections]);
   const previous = useRef(signature);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the signature stands for the stored data
   useEffect(() => {
     if (previous.current === signature) return;
+    const unedited = JSON.stringify([draft, rows]) === previous.current;
     previous.current = signature;
-    if (!dirty) {
+    if (unedited) {
       setDraft(storedTrack);
       setRows(storedSections);
     }
@@ -491,8 +493,8 @@ export function TrackEditCard({
         + {t`Add section`}
       </button>
 
-      {/* Only a track never used can be deleted: the database refuses the rest
-          (its schedule history refers to it). */}
+      {/* Deleting cascades to the track's sections, bookings and schedule
+          history (#462: archiving instead is a follow-up). */}
       <div className="mt-4 flex flex-wrap items-center justify-end gap-2 text-sm">
         {confirmingDelete ? (
           <fieldset
@@ -500,7 +502,7 @@ export function TrackEditCard({
             aria-labelledby={`delete-${track.id}`}
           >
             <span id={`delete-${track.id}`}>
-              {t`Delete ${track.name}? Only a track that has never been in use can be deleted.`}
+              {t`Delete ${track.name}? This also deletes its sections, its bookings and its schedule history, and cannot be undone.`}
             </span>
             <button
               type="button"
@@ -515,14 +517,9 @@ export function TrackEditCard({
                     queryClient.invalidateQueries(['tracks']),
                     queryClient.invalidateQueries(['trackSections']),
                   ]);
-                } catch (e) {
+                } catch {
                   setConfirmingDelete(false);
-                  setError(
-                    (e as { response?: { status: number } }).response
-                      ?.status === 409
-                      ? t`Not deleted: a track that has been in use cannot be deleted.`
-                      : t`The track could not be deleted.`,
-                  );
+                  setError(t`The track could not be deleted.`);
                 } finally {
                   setDeleting(false);
                 }

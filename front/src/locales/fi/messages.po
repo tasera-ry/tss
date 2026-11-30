@@ -11,11 +11,11 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:286
+#: src/pages/EditTracksView/TrackEditCard.tsx:288
 msgid ".22LR only"
 msgstr "Vain .22LR"
 
-#: src/trackview/Trackview.tsx:434
+#: src/trackview/Trackview.tsx:436
 msgid ".22LR only."
 msgstr "Vain .22LR."
 
@@ -29,7 +29,7 @@ msgstr "{1} saa tiedon muutoksesta."
 msgid "{2} has declined the shift."
 msgstr "{2} on perunut vuoron."
 
-#: src/trackview/Trackview.tsx:674
+#: src/trackview/Trackview.tsx:723
 msgid "{booked, plural, one {# lane booked} other {# lanes booked}}"
 msgstr "{booked, plural, one {# ampumapaikka varattu} other {# ampumapaikkaa varattu}}"
 
@@ -63,7 +63,7 @@ msgstr "{weekCount} viikkoa · valitse päivä nähdäksesi radat"
 msgid "7 days · select a day to see the tracks"
 msgstr "7 päivää · valitse päivä nähdäksesi radat"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:428
+#: src/pages/EditTracksView/TrackEditCard.tsx:430
 msgid "A track needs at least one section."
 msgstr "Radalla on oltava vähintään yksi lohko."
 
@@ -111,7 +111,7 @@ msgstr "Lisää uusi valvoja"
 msgid "Add range officer"
 msgstr "Lisää valvoja"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:491
+#: src/pages/EditTracksView/TrackEditCard.tsx:493
 msgid "Add section"
 msgstr "Lisää lohko"
 
@@ -123,6 +123,10 @@ msgstr "Lisää rata"
 #: src/scheduling/Scheduling.jsx:1245
 msgid "Advanced options"
 msgstr "Lisäasetukset"
+
+#: src/trackview/Trackview.tsx:626
+msgid "After sunset"
+msgstr "Auringonlaskun jälkeen"
 
 #: src/pages/SchedulesView/TrackCard.tsx:479
 msgid "All lanes"
@@ -234,7 +238,7 @@ msgstr "Odottaa päävalvojaa"
 msgid "Back"
 msgstr "Takaisin"
 
-#: src/trackview/Trackview.tsx:217
+#: src/trackview/Trackview.tsx:219
 msgid "Back to day view"
 msgstr "Takaisin päivänäkymään"
 
@@ -257,7 +261,7 @@ msgstr "Varaukset"
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:165
 #: src/pages/SchedulesView/CopyPanel.tsx:272
 #: src/pages/SchedulesView/BookingForm.tsx:321
-#: src/pages/EditTracksView/TrackEditCard.tsx:538
+#: src/pages/EditTracksView/TrackEditCard.tsx:535
 #: src/pages/EditTracksView/EditTracksView.tsx:229
 #: src/lib/components/Navbar/FeedbackWindow.tsx:45
 msgid "Cancel"
@@ -322,7 +326,7 @@ msgstr "Sulje"
 msgid "Close All"
 msgstr "Sulje kaikki"
 
-#: src/trackview/Trackview.tsx:478
+#: src/trackview/Trackview.tsx:480
 #: src/scheduling/Scheduling.jsx:980
 #: src/pages/TabletView/components/TrackCard.tsx:21
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:109
@@ -437,7 +441,7 @@ msgstr "Nykyinen salasana"
 msgid "Date"
 msgstr "Päivämäärä"
 
-#: src/trackview/Trackview.tsx:239
+#: src/trackview/Trackview.tsx:241
 #: src/pages/StatisticsView/StatisticsView.tsx:89
 #: src/lib/components/ViewChanger.jsx:49
 msgid "Day"
@@ -460,14 +464,14 @@ msgstr "Valitse päävalvojan status napauttamalla väriä alta"
 #: src/profile/profilepages/officerform.jsx:92
 #: src/pages/SchedulesView/TrackCard.tsx:498
 #: src/pages/SchedulesView/TrackCard.tsx:533
-#: src/pages/EditTracksView/TrackEditCard.tsx:531
+#: src/pages/EditTracksView/TrackEditCard.tsx:528
 msgid "Delete"
 msgstr "Poista"
 
 #. placeholder {2}: track.name
-#: src/pages/EditTracksView/TrackEditCard.tsx:503
-msgid "Delete {2}? Only a track that has never been in use can be deleted."
-msgstr "Poistetaanko {2}? Vain rata, jota ei ole koskaan käytetty, voidaan poistaa."
+#: src/pages/EditTracksView/TrackEditCard.tsx:505
+msgid "Delete {2}? This also deletes its sections, its bookings and its schedule history, and cannot be undone."
+msgstr "Poistetaanko {2}? Samalla poistuvat radan lohkot, varaukset ja aikatauluhistoria, eikä poistoa voi perua."
 
 #: src/profile/profilepages/officerform.jsx:81
 msgid "Delete range officer"
@@ -477,7 +481,7 @@ msgstr "Poista valvoja"
 msgid "Delete this booking?"
 msgstr "Poistetaanko varaus?"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:547
+#: src/pages/EditTracksView/TrackEditCard.tsx:544
 msgid "Delete track"
 msgstr "Poista rata"
 
@@ -485,8 +489,8 @@ msgstr "Poista rata"
 msgid "Delete user"
 msgstr "Poista käyttäjä"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:338
-#: src/pages/EditTracksView/TrackEditCard.tsx:443
+#: src/pages/EditTracksView/TrackEditCard.tsx:340
+#: src/pages/EditTracksView/TrackEditCard.tsx:445
 #: src/pages/EditTracksView/EditTracksView.tsx:193
 msgid "Description"
 msgstr "Kuvaus"
@@ -629,7 +633,7 @@ msgstr "Ongelma tokenin varmennuksessa!"
 msgid "Estimate {time}"
 msgstr "Arvio {time}"
 
-#: src/trackview/Trackview.tsx:372
+#: src/trackview/Trackview.tsx:374
 #: src/pages/SchedulesView/RangeCard.tsx:177
 #: src/pages/SchedulesView/RangeCard.tsx:356
 msgid "Estimated arrival"
@@ -677,11 +681,11 @@ msgstr "Pakota kaikki odottavat sähköpostit lähetettäväksi välittömästi.
 msgid "Forgot password?"
 msgstr "Unohtuiko salasana?"
 
-#: src/trackview/Trackview.tsx:718
+#: src/trackview/Trackview.tsx:768
 msgid "free"
 msgstr "vapaana"
 
-#: src/trackview/Trackview.tsx:472
+#: src/trackview/Trackview.tsx:474
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusCard.tsx:11
 #: src/DeviceStatusList/DeviceStatusList.tsx:52
 msgid "Free"
@@ -743,14 +747,14 @@ msgstr "Virheellinen aika valittu."
 msgid "It is shown read-only; past days cannot be changed."
 msgstr "Tiedot näytetään vain luku -tilassa; menneitä päiviä ei voi muuttaa."
 
-#: src/trackview/Trackview.tsx:398
-#: src/trackview/Trackview.tsx:756
+#: src/trackview/Trackview.tsx:400
+#: src/trackview/Trackview.tsx:806
 #: src/pages/SchedulesView/TrackCard.tsx:221
 msgid "lanes"
 msgstr "ampumapaikkaa"
 
 #: src/pages/SchedulesView/BookingForm.tsx:253
-#: src/pages/EditTracksView/TrackEditCard.tsx:411
+#: src/pages/EditTracksView/TrackEditCard.tsx:413
 #: src/pages/EditTracksView/EditTracksView.tsx:182
 msgid "Lanes"
 msgstr "Ampumapaikat"
@@ -791,7 +795,7 @@ msgstr "Hallitse ratoja"
 msgid "Marked lanes"
 msgstr "Merkityt paikat"
 
-#: src/trackview/Trackview.tsx:420
+#: src/trackview/Trackview.tsx:422
 msgid "Members may not enter a track without a track officer."
 msgstr "Radalle ei saa mennä ilman ratavalvojaa."
 
@@ -858,7 +862,7 @@ msgstr "Ma"
 msgid "Monday"
 msgstr "maanantai"
 
-#: src/trackview/Trackview.tsx:237
+#: src/trackview/Trackview.tsx:239
 #: src/pages/StatisticsView/StatisticsView.tsx:99
 #: src/lib/components/ViewChanger.jsx:35
 msgid "Month"
@@ -870,7 +874,7 @@ msgid "Monthly visitors per track"
 msgstr "Kuukauden kävijät radoittain"
 
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:160
-#: src/pages/EditTracksView/TrackEditCard.tsx:309
+#: src/pages/EditTracksView/TrackEditCard.tsx:311
 #: src/pages/EditTracksView/EditTracksView.tsx:160
 msgid "Name"
 msgstr "Nimi"
@@ -902,7 +906,7 @@ msgstr "Uusi salasana on pakollinen"
 msgid "Next"
 msgstr "Seuraava"
 
-#: src/trackview/Trackview.tsx:276
+#: src/trackview/Trackview.tsx:278
 #: src/pages/SchedulesView/SchedulesView.tsx:117
 msgid "Next day"
 msgstr "Seuraava päivä"
@@ -944,8 +948,8 @@ msgstr "Ei lähetettäviä viestejä jonossa."
 msgid "No range officer"
 msgstr "Ei päävalvojaa"
 
-#: src/trackview/Trackview.tsx:335
-#: src/trackview/Trackview.tsx:643
+#: src/trackview/Trackview.tsx:337
+#: src/trackview/Trackview.tsx:692
 #: src/pages/DayView/DayView.tsx:252
 #: src/pages/DayView/DayView.tsx:326
 msgid "No range officer present"
@@ -956,23 +960,23 @@ msgstr "Ei päävalvojaa paikalla"
 msgid "No selection"
 msgstr "Ei valintaa"
 
-#: src/trackview/Trackview.tsx:480
+#: src/trackview/Trackview.tsx:482
 msgid "No shooting"
 msgstr "Ei ammuntaa"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:287
+#: src/pages/EditTracksView/TrackEditCard.tsx:289
 msgid "No shooting in the dark"
 msgstr "Ei ammuntaa pimeällä"
 
-#: src/trackview/Trackview.tsx:435
+#: src/trackview/Trackview.tsx:437
 msgid "No shooting in the dark. In winter the track is open only while it is light."
 msgstr "Ei ammuntaa pimeällä. Talvikaudella rata on käytössä vain valoisaan aikaan."
 
-#: src/trackview/Trackview.tsx:364
+#: src/trackview/Trackview.tsx:366
 msgid "No track can be used on this day."
 msgstr "Ratoja ei voi käyttää tänä päivänä."
 
-#: src/trackview/Trackview.tsx:368
+#: src/trackview/Trackview.tsx:370
 msgid "No track can be used until the range officer arrives."
 msgstr "Ratoja ei voi käyttää ennen kuin päävalvoja saapuu."
 
@@ -980,8 +984,8 @@ msgstr "Ratoja ei voi käyttää ennen kuin päävalvoja saapuu."
 msgid "No track officer"
 msgstr "Ei valvojaa"
 
-#: src/trackview/Trackview.tsx:417
-#: src/trackview/Trackview.tsx:642
+#: src/trackview/Trackview.tsx:419
+#: src/trackview/Trackview.tsx:691
 #: src/pages/DayView/DayView.tsx:259
 msgid "No track officer present"
 msgstr "Ei ratavalvojaa paikalla"
@@ -996,17 +1000,13 @@ msgstr "Normaali"
 msgid "Not confirmed"
 msgstr "Ei varmistettu"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:523
-msgid "Not deleted: a track that has been in use cannot be deleted."
-msgstr "Ei poistettu: käytössä ollutta rataa ei voi poistaa."
-
 #. placeholder {0}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:237
+#: src/pages/EditTracksView/TrackEditCard.tsx:239
 msgid "Not removed: the section has bookings on {0}."
 msgstr "Ei poistettu: lohkolla on varauksia {0}."
 
 #. placeholder {1}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:241
+#: src/pages/EditTracksView/TrackEditCard.tsx:243
 msgid "Not saved: the bookings need more lanes at once on {1}."
 msgstr "Ei tallennettu: varaukset tarvitsevat samanaikaisesti enemmän ampumapaikkoja {1}."
 
@@ -1027,7 +1027,7 @@ msgstr "Mitään ei kopioitu: varaukset eivät mahdu päiville {days}. Poista n�
 msgid "Nothing was copied: the copy could not be saved."
 msgstr "Mitään ei kopioitu: kopiota ei voitu tallentaa."
 
-#: src/trackview/Trackview.tsx:426
+#: src/trackview/Trackview.tsx:428
 #: src/pages/SchedulesView/TrackCard.tsx:256
 #: src/pages/SchedulesView/TrackCard.tsx:263
 #: src/pages/SchedulesView/CopyPanel.tsx:213
@@ -1106,8 +1106,8 @@ msgstr "Avautuu klo {time}"
 msgid "Organization updated"
 msgstr "Yhteisö päivitetty"
 
-#: src/trackview/Trackview.tsx:591
-#: src/trackview/Trackview.tsx:711
+#: src/trackview/Trackview.tsx:601
+#: src/trackview/Trackview.tsx:761
 msgid "Partially available"
 msgstr "Käytettävissä osittain"
 
@@ -1182,7 +1182,7 @@ msgstr "Paikalla"
 msgid "Previous"
 msgstr "Edellinen"
 
-#: src/trackview/Trackview.tsx:272
+#: src/trackview/Trackview.tsx:274
 #: src/pages/SchedulesView/SchedulesView.tsx:103
 msgid "Previous day"
 msgstr "Edellinen päivä"
@@ -1191,7 +1191,7 @@ msgstr "Edellinen päivä"
 msgid "Previous month"
 msgstr "Edellinen kuukausi"
 
-#: src/trackview/Trackview.tsx:474
+#: src/trackview/Trackview.tsx:476
 #: src/scheduling/Scheduling.jsx:614
 #: src/pages/SchedulesView/TrackCard.tsx:126
 #: src/pages/SchedulesView/TrackCard.tsx:436
@@ -1216,7 +1216,7 @@ msgstr "Arvo valvojat"
 msgid "Range"
 msgstr "Rata-alue"
 
-#: src/trackview/Trackview.tsx:336
+#: src/trackview/Trackview.tsx:338
 #: src/pages/WeekView/WeekView.tsx:77
 #: src/pages/MonthView/MonthView.tsx:78
 #: src/pages/MonthView/MonthView.tsx:79
@@ -1244,13 +1244,13 @@ msgid "Range officer addition failed"
 msgstr "Valvojan lisäys epäonnistui"
 
 #. placeholder {0}: formatTime(arrivingAt)
-#: src/trackview/Trackview.tsx:636
+#: src/trackview/Trackview.tsx:685
 #: src/pages/DayView/DayView.tsx:340
 msgid "Range officer arriving at {0}"
 msgstr "Päävalvoja saapuu klo {0}"
 
-#: src/trackview/Trackview.tsx:338
-#: src/trackview/Trackview.tsx:649
+#: src/trackview/Trackview.tsx:340
+#: src/trackview/Trackview.tsx:698
 #: src/scheduling/Scheduling.jsx:384
 #: src/scheduling/Scheduling.jsx:389
 #: src/scheduling/Scheduling.jsx:983
@@ -1283,8 +1283,8 @@ msgstr "Valvojan poisto epäonnistui"
 msgid "Range officer management"
 msgstr "Valvojien hallinta"
 
-#: src/trackview/Trackview.tsx:340
-#: src/trackview/Trackview.tsx:651
+#: src/trackview/Trackview.tsx:342
+#: src/trackview/Trackview.tsx:700
 #: src/scheduling/Scheduling.jsx:369
 #: src/scheduling/Scheduling.jsx:374
 #: src/scheduling/Scheduling.jsx:986
@@ -1301,7 +1301,7 @@ msgstr "Päävalvoja ei varmistettu"
 msgid "Range officer predefined, not confirmed"
 msgstr "Päävalvoja määritetty, mutta ei varmistettu"
 
-#: src/trackview/Trackview.tsx:337
+#: src/trackview/Trackview.tsx:339
 #: src/scheduling/Scheduling.jsx:399
 #: src/scheduling/Scheduling.jsx:401
 #: src/scheduling/Scheduling.jsx:974
@@ -1358,11 +1358,11 @@ msgstr "Valvojat"
 msgid "Recipients"
 msgstr "Vastaanottajat"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:439
+#: src/pages/EditTracksView/TrackEditCard.tsx:441
 msgid "Remove"
 msgstr "Poista"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:386
+#: src/pages/EditTracksView/TrackEditCard.tsx:388
 msgid "Removed on save, with its past bookings."
 msgstr "Poistetaan tallennettaessa, menneine varauksineen."
 
@@ -1386,7 +1386,7 @@ msgstr "Toista kuukausittain"
 msgid "Repeat weekly"
 msgstr "Toista viikoittain"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:285
+#: src/pages/EditTracksView/TrackEditCard.tsx:287
 msgid "Requires a range officer on site"
 msgstr "Vaatii päävalvojan paikalle"
 
@@ -1395,7 +1395,7 @@ msgstr "Vaatii päävalvojan paikalle"
 msgid "Reserved"
 msgstr "Varattu"
 
-#: src/trackview/Trackview.tsx:476
+#: src/trackview/Trackview.tsx:478
 #: src/pages/SchedulesView/TrackCard.tsx:437
 #: src/pages/SchedulesView/CopyPanel.tsx:190
 #: src/pages/SchedulesView/BookingForm.tsx:221
@@ -1429,7 +1429,7 @@ msgstr "Rooli"
 msgid "Role is required"
 msgstr "Rooli on pakollinen"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:352
+#: src/pages/EditTracksView/TrackEditCard.tsx:354
 msgid "Rules"
 msgstr "Säännöt"
 
@@ -1447,7 +1447,7 @@ msgstr "lauantai"
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
 #: src/pages/SchedulesView/TrackCard.tsx:390
 #: src/pages/SchedulesView/RangeCard.tsx:440
-#: src/pages/EditTracksView/TrackEditCard.tsx:575
+#: src/pages/EditTracksView/TrackEditCard.tsx:572
 msgid "Save"
 msgstr "Tallenna"
 
@@ -1472,7 +1472,7 @@ msgstr "Tallenna asetukset"
 
 #: src/pages/SchedulesView/TrackCard.tsx:161
 #: src/pages/SchedulesView/RangeCard.tsx:145
-#: src/pages/EditTracksView/TrackEditCard.tsx:276
+#: src/pages/EditTracksView/TrackEditCard.tsx:278
 msgid "Saved"
 msgstr "Tallennettu"
 
@@ -1501,19 +1501,19 @@ msgstr "Aikataulut"
 msgid "Section"
 msgstr "Lohko"
 
-#: src/trackview/Trackview.tsx:448
+#: src/trackview/Trackview.tsx:450
 msgid "Section {number}"
 msgstr "Lohko {number}"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:400
+#: src/pages/EditTracksView/TrackEditCard.tsx:402
 msgid "Section name"
 msgstr "Lohkon nimi"
 
-#: src/trackview/Trackview.tsx:402
+#: src/trackview/Trackview.tsx:404
 msgid "sections"
 msgstr "lohkoa"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:370
+#: src/pages/EditTracksView/TrackEditCard.tsx:372
 msgid "Sections"
 msgstr "Lohkot"
 
@@ -1586,7 +1586,7 @@ msgstr "Vuoro hylätty"
 msgid "Shift updated"
 msgstr "Vuoro päivitetty"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:321
+#: src/pages/EditTracksView/TrackEditCard.tsx:323
 #: src/pages/EditTracksView/EditTracksView.tsx:170
 msgid "Short description"
 msgstr "Lyhyt kuvaus"
@@ -1656,6 +1656,7 @@ msgid "Sunday"
 msgstr "sunnuntai"
 
 #: src/trackview/Trackview.tsx:136
+#: src/trackview/Trackview.tsx:741
 msgid "Sunset"
 msgstr "Auringonlasku"
 
@@ -1737,7 +1738,7 @@ msgstr "Sulkemisajan on oltava aukeamisajan jälkeen."
 msgid "The saving of the results failed"
 msgstr "Tuloksien tallennus epäonnistui"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:244
+#: src/pages/EditTracksView/TrackEditCard.tsx:246
 msgid "The section could not be saved."
 msgstr "Lohkoa ei voitu tallentaa."
 
@@ -1753,12 +1754,12 @@ msgstr "Aurinko laskee klo {time}, ennen kuin rata aukeaa."
 msgid "The track could not be added."
 msgstr "Rataa ei voitu lisätä."
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:524
+#: src/pages/EditTracksView/TrackEditCard.tsx:522
 msgid "The track could not be deleted."
 msgstr "Rataa ei voitu poistaa."
 
 #: src/pages/SchedulesView/TrackCard.tsx:164
-#: src/pages/EditTracksView/TrackEditCard.tsx:274
+#: src/pages/EditTracksView/TrackEditCard.tsx:276
 msgid "The track could not be saved."
 msgstr "Rataa ei voitu tallentaa."
 
@@ -1800,7 +1801,7 @@ msgstr "Tänään"
 msgid "TODAY"
 msgstr "TÄNÄÄN"
 
-#: src/trackview/Trackview.tsx:244
+#: src/trackview/Trackview.tsx:246
 msgid "Track"
 msgstr "Rata"
 
@@ -1822,7 +1823,7 @@ msgstr "Radalla lisätietoja"
 msgid "Track not found"
 msgstr "Rataa ei löytynyt"
 
-#: src/trackview/Trackview.tsx:416
+#: src/trackview/Trackview.tsx:418
 #: src/pages/SchedulesView/TrackCard.tsx:223
 msgid "Track officer present"
 msgstr "Valvoja paikalla"
@@ -1831,26 +1832,22 @@ msgstr "Valvoja paikalla"
 msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 msgstr "Ratavalvojien paikallaolo merkitään tabletilta. Täällä asetetaan radan tila, päivän huomautus ja varaukset."
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:66
-msgid "Track updated successfully"
-msgstr "Rata päivitetty"
-
 #: src/pages/SchedulesView/TrackCard.tsx:233
 #: src/pages/SchedulesView/CopyPanel.tsx:205
 msgid "Track status"
 msgstr "Radan tila"
 
-#: src/trackview/Trackview.tsx:298
+#: src/trackview/Trackview.tsx:300
 #: src/pages/SchedulesView/SchedulesView.tsx:163
 #: src/pages/DayView/DayView.tsx:117
 msgid "Tracks"
 msgstr "Radat"
 
-#: src/trackview/Trackview.tsx:362
+#: src/trackview/Trackview.tsx:364
 msgid "Tracks can be used during opening hours."
 msgstr "Radat ovat käytettävissä aukioloaikana."
 
-#: src/trackview/Trackview.tsx:363
+#: src/trackview/Trackview.tsx:365
 msgid "Tracks can be used once the range officer arrives."
 msgstr "Radat ovat käytettävissä, kun päävalvoja saapuu."
 
@@ -1877,8 +1874,8 @@ msgstr "Muistutus vahvistamattomasta vuorosta"
 
 #: src/pages/SchedulesView/TrackCard.tsx:382
 #: src/pages/SchedulesView/RangeCard.tsx:432
-#: src/pages/EditTracksView/TrackEditCard.tsx:394
-#: src/pages/EditTracksView/TrackEditCard.tsx:567
+#: src/pages/EditTracksView/TrackEditCard.tsx:396
+#: src/pages/EditTracksView/TrackEditCard.tsx:564
 msgid "Undo"
 msgstr "Peru"
 
@@ -1888,7 +1885,7 @@ msgstr "Merkitsemättömät paikat"
 
 #: src/pages/SchedulesView/TrackCard.tsx:370
 #: src/pages/SchedulesView/RangeCard.tsx:421
-#: src/pages/EditTracksView/TrackEditCard.tsx:554
+#: src/pages/EditTracksView/TrackEditCard.tsx:551
 msgid "Unsaved changes"
 msgstr "Tallentamattomia muutoksia"
 
@@ -1931,7 +1928,7 @@ msgstr "Käyttäjiä ei tule vähentää. Haluatko todella vähentää käyttäj
 msgid "Values cannot be negative"
 msgstr "Arvot eivät saa olla negatiivisia"
 
-#: src/trackview/Trackview.tsx:236
+#: src/trackview/Trackview.tsx:238
 #: src/lib/components/ViewChanger.jsx:29
 msgid "Views"
 msgstr "Näkymät"
@@ -1968,7 +1965,7 @@ msgstr "Ke"
 msgid "Wednesday"
 msgstr "keskiviikko"
 
-#: src/trackview/Trackview.tsx:238
+#: src/trackview/Trackview.tsx:240
 #: src/pages/MonthView/MonthView.tsx:359
 #: src/lib/components/ViewChanger.jsx:42
 msgid "Week"

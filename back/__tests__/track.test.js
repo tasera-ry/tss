@@ -65,13 +65,6 @@ describe('/api/track writes (#462)', () => {
       expect(res.status).toBe(204);
     });
 
-    it('explains why a track in use cannot be deleted', async () => {
-      trackModel.delete.mockRejectedValue(Object.assign(new Error('fk'), { code: '23503' }));
-      const res = await request.delete('/api/track/1').set('Cookie', admin);
-
-      expect(res.status).toBe(409);
-      expect(res.body.message).toBe('A track that has been in use cannot be deleted');
-    });
 
     it('is for admins only', async () => {
       const res = await request.delete('/api/track/8').set('Cookie', as('club'));

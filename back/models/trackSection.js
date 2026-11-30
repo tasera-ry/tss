@@ -31,6 +31,8 @@ const model = {
    */
   create: async function createSection(section) {
     return knex.transaction(async trx => {
+      // Lock the track so two sections added at once get different positions.
+      await trx('track').where({ id: section.track_id }).forUpdate().first('id');
       const { last } = await trx('track_section')
         .where({ track_id: section.track_id })
         .max('position as last')

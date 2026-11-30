@@ -12,8 +12,8 @@ import { type ApiTrack, TrackEditCard } from './TrackEditCard';
 
 /**
  * Edit tracks (#462): one card per track for its details, standing rules and
- * sections, and adding a track. A track can be deleted only if it was never
- * used (the database keeps its schedule history).
+ * sections, and adding a track. Deleting a track also deletes its sections,
+ * bookings and schedule history (cascade); archiving instead is a follow-up.
  */
 export function EditTracksView() {
   const { t } = useLingui();

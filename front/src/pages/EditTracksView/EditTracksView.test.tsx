@@ -277,25 +277,18 @@ describe('EditTracksView', () => {
     );
   });
 
-  it('deletes a track after asking, and explains when it has been in use', async () => {
+  it('deletes a track after warning what goes with it', async () => {
     await renderPage();
     fireEvent.click(
       card('Rata 2').getByRole('button', { name: 'Delete track' }),
     );
     expect(
       card('Rata 2').getByText(
-        'Delete Rata 2? Only a track that has never been in use can be deleted.',
+        'Delete Rata 2? This also deletes its sections, its bookings and its schedule history, and cannot be undone.',
       ),
     ).toBeInTheDocument();
-    vi.mocked(api.deleteTrack).mockRejectedValueOnce({
-      response: { status: 409 },
-    });
     fireEvent.click(card('Rata 2').getByRole('button', { name: 'Delete' }));
-
-    expect(await card('Rata 2').findByRole('alert')).toHaveTextContent(
-      'Not deleted: a track that has been in use cannot be deleted.',
-    );
-    expect(api.deleteTrack).toHaveBeenCalledWith(2);
+    await vi.waitFor(() => expect(api.deleteTrack).toHaveBeenCalledWith(2));
   });
 
   it("keeps a track's last section", async () => {
