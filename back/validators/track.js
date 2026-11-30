@@ -101,6 +101,16 @@ const fields = {
   , short_description_sv: translation('short_description_sv', 25)
   , short_description_en: translation('short_description_en', 25)
 
+  // Lanes of a new track's first section (#462): every track has one.
+  , lane_count: function laneCountValidation(requestObject, ...opts) {
+    const validator = requestObject('lane_count')
+      .isInt({ min: 1, max: 1000 })
+      .withMessage('must be a whole number of lanes, 1 to 1000')
+      .toInt();
+
+    return validatorAdditions(validator, opts);
+  }
+
   // Standing rules (B8, #455).
   , only_22lr: function only22lrValidation(requestObject, ...opts) {
     const validator = requestObject('only_22lr')
@@ -156,6 +166,7 @@ module.exports = {
     fields.description(body, 'exists'),
     fields.short_description(body, 'exists'),
     fields.range_id(body, 'exists'),
+    fields.lane_count(body, 'exists'),
     fields.requires_range_officer(body, 'optional'),
     fields.only_22lr(body, 'optional'),
     fields.daylight_only(body, 'optional'),

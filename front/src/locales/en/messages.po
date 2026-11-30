@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:283
+#: src/pages/EditTracksView/TrackEditCard.tsx:286
 msgid ".22LR only"
 msgstr ".22LR only"
 
@@ -41,7 +41,7 @@ msgstr "{weekCount} weeks · select a day to see the tracks"
 msgid "7 days · select a day to see the tracks"
 msgstr "7 days · select a day to see the tracks"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:425
+#: src/pages/EditTracksView/TrackEditCard.tsx:428
 msgid "A track needs at least one section."
 msgstr "A track needs at least one section."
 
@@ -60,6 +60,10 @@ msgstr "Account dashboard"
 #: src/profile/profilepages/officerform.jsx:53
 msgid "Actions"
 msgstr "Actions"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:218
+msgid "Add"
+msgstr "Add"
 
 #: src/scheduling/Scheduling.jsx:1182
 msgid "Add estimated time of arrival"
@@ -81,9 +85,14 @@ msgstr "Add new range officer"
 msgid "Add range officer"
 msgstr "Add range officer"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:488
+#: src/pages/EditTracksView/TrackEditCard.tsx:491
 msgid "Add section"
 msgstr "Add section"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:156
+msgid "Add track"
+msgstr "Add track"
 
 #: src/scheduling/Scheduling.jsx:1245
 msgid "Advanced options"
@@ -201,6 +210,8 @@ msgstr "Back to day view"
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:92
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:167
 #: src/pages/TabletView/components/OpenHoursSection.tsx:145
+#: src/pages/EditTracksView/TrackEditCard.tsx:538
+#: src/pages/EditTracksView/EditTracksView.tsx:229
 #: src/lib/components/Navbar/FeedbackWindow.tsx:45
 msgid "Cancel"
 msgstr "Cancel"
@@ -360,19 +371,30 @@ msgstr "Define range officer status by choosing color"
 
 #: src/profile/profilepages/officerform.jsx:69
 #: src/profile/profilepages/officerform.jsx:92
+#: src/pages/EditTracksView/TrackEditCard.tsx:531
 msgid "Delete"
 msgstr "Delete"
+
+#. placeholder {2}: track.name
+#: src/pages/EditTracksView/TrackEditCard.tsx:503
+msgid "Delete {2}? Only a track that has never been in use can be deleted."
+msgstr "Delete {2}? Only a track that has never been in use can be deleted."
 
 #: src/profile/profilepages/officerform.jsx:81
 msgid "Delete range officer"
 msgstr "Delete range officer"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:547
+msgid "Delete track"
+msgstr "Delete track"
+
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:181
 msgid "Delete user"
 msgstr "Delete user"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:335
-#: src/pages/EditTracksView/TrackEditCard.tsx:440
+#: src/pages/EditTracksView/TrackEditCard.tsx:338
+#: src/pages/EditTracksView/TrackEditCard.tsx:443
+#: src/pages/EditTracksView/EditTracksView.tsx:193
 msgid "Description"
 msgstr "Description"
 
@@ -618,7 +640,8 @@ msgstr "Invalid time selected."
 msgid "lanes"
 msgstr "lanes"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:408
+#: src/pages/EditTracksView/TrackEditCard.tsx:411
+#: src/pages/EditTracksView/EditTracksView.tsx:182
 msgid "Lanes"
 msgstr "Lanes"
 
@@ -737,7 +760,8 @@ msgid "Monthly visitors per track"
 msgstr "Monthly visitors per track"
 
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:160
-#: src/pages/EditTracksView/TrackEditCard.tsx:306
+#: src/pages/EditTracksView/TrackEditCard.tsx:309
+#: src/pages/EditTracksView/EditTracksView.tsx:160
 msgid "Name"
 msgstr "Name"
 
@@ -797,7 +821,7 @@ msgstr "No selection"
 msgid "No shooting"
 msgstr "No shooting"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:284
+#: src/pages/EditTracksView/TrackEditCard.tsx:287
 msgid "No shooting in the dark"
 msgstr "No shooting in the dark"
 
@@ -828,13 +852,17 @@ msgstr "No track officer present"
 msgid "Not confirmed"
 msgstr "Not confirmed"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:523
+msgid "Not deleted: a track that has been in use cannot be deleted."
+msgstr "Not deleted: a track that has been in use cannot be deleted."
+
 #. placeholder {0}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:234
+#: src/pages/EditTracksView/TrackEditCard.tsx:237
 msgid "Not removed: the section has bookings on {0}."
 msgstr "Not removed: the section has bookings on {0}."
 
 #. placeholder {1}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:238
+#: src/pages/EditTracksView/TrackEditCard.tsx:241
 msgid "Not saved: the bookings need more lanes at once on {1}."
 msgstr "Not saved: the bookings need more lanes at once on {1}."
 
@@ -1113,11 +1141,11 @@ msgstr "Rangeofficers"
 msgid "Recipients"
 msgstr "Recipients"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:436
+#: src/pages/EditTracksView/TrackEditCard.tsx:439
 msgid "Remove"
 msgstr "Remove"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:383
+#: src/pages/EditTracksView/TrackEditCard.tsx:386
 msgid "Removed on save, with its past bookings."
 msgstr "Removed on save, with its past bookings."
 
@@ -1133,7 +1161,7 @@ msgstr "Repeat monthly"
 msgid "Repeat weekly"
 msgstr "Repeat weekly"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:282
+#: src/pages/EditTracksView/TrackEditCard.tsx:285
 msgid "Requires a range officer on site"
 msgstr "Requires a range officer on site"
 
@@ -1173,7 +1201,7 @@ msgstr "Role"
 msgid "Role is required"
 msgstr "Role is required"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:349
+#: src/pages/EditTracksView/TrackEditCard.tsx:352
 msgid "Rules"
 msgstr "Rules"
 
@@ -1189,7 +1217,7 @@ msgstr "Saturday"
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
-#: src/pages/EditTracksView/TrackEditCard.tsx:514
+#: src/pages/EditTracksView/TrackEditCard.tsx:575
 msgid "Save"
 msgstr "Save"
 
@@ -1208,7 +1236,7 @@ msgstr "Save results"
 msgid "Save settings"
 msgstr "Save settings"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:273
+#: src/pages/EditTracksView/TrackEditCard.tsx:276
 msgid "Saved"
 msgstr "Saved"
 
@@ -1221,7 +1249,7 @@ msgstr "Schedules"
 msgid "Section {number}"
 msgstr "Section {number}"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:397
+#: src/pages/EditTracksView/TrackEditCard.tsx:400
 msgid "Section name"
 msgstr "Section name"
 
@@ -1229,7 +1257,7 @@ msgstr "Section name"
 msgid "sections"
 msgstr "sections"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:367
+#: src/pages/EditTracksView/TrackEditCard.tsx:370
 msgid "Sections"
 msgstr "Sections"
 
@@ -1302,7 +1330,8 @@ msgstr "Shift declined"
 msgid "Shift updated"
 msgstr "Shift updated"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:318
+#: src/pages/EditTracksView/TrackEditCard.tsx:321
+#: src/pages/EditTracksView/EditTracksView.tsx:170
 msgid "Short description"
 msgstr "Short description"
 
@@ -1418,13 +1447,25 @@ msgstr "The page has unsaved changes. Leave without saving?"
 msgid "The saving of the results failed"
 msgstr "The saving of the results failed"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:241
+#: src/pages/EditTracksView/TrackEditCard.tsx:244
 msgid "The section could not be saved."
 msgstr "The section could not be saved."
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:271
+#: src/pages/EditTracksView/EditTracksView.tsx:144
+msgid "The track could not be added."
+msgstr "The track could not be added."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:524
+msgid "The track could not be deleted."
+msgstr "The track could not be deleted."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:274
 msgid "The track could not be saved."
 msgstr "The track could not be saved."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:204
+msgid "The track gets one section with these lanes; add rules, translations and more sections on its card."
+msgstr "The track gets one section with these lanes; add rules, translations and more sections on its card."
 
 #: src/trackview/Trackview.tsx:114
 msgid "This track has no schedule for the selected day."
@@ -1511,8 +1552,8 @@ msgstr "Tuesday"
 msgid "Unconfirmed shift reminder"
 msgstr "Unconfirmed shift reminder"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:391
-#: src/pages/EditTracksView/TrackEditCard.tsx:506
+#: src/pages/EditTracksView/TrackEditCard.tsx:394
+#: src/pages/EditTracksView/TrackEditCard.tsx:567
 msgid "Undo"
 msgstr "Undo"
 
@@ -1520,7 +1561,7 @@ msgstr "Undo"
 msgid "Unmarked lanes"
 msgstr "Unmarked lanes"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:493
+#: src/pages/EditTracksView/TrackEditCard.tsx:554
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 

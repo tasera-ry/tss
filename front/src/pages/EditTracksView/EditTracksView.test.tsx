@@ -74,6 +74,8 @@ async function renderPage() {
   vi.mocked(axios.get).mockResolvedValue({ data: tracks });
   vi.mocked(api.getTrackSections).mockResolvedValue(sections);
   for (const write of [
+    api.createTrack,
+    api.deleteTrack,
     api.updateTrack,
     api.createTrackSection,
     api.updateTrackSection,
@@ -99,7 +101,7 @@ describe('EditTracksView', () => {
     vi.clearAllMocks();
   });
 
-  it('shows each track in order with its details, rules and sections, and no way to add or delete tracks', async () => {
+  it('shows each track in order with its details, rules and sections', async () => {
     await renderPage();
     const regions = screen.getAllByRole('region');
     expect(regions.map((r) => r.getAttribute('aria-labelledby'))).toEqual([
@@ -119,9 +121,6 @@ describe('EditTracksView', () => {
         .getAllByLabelText('Section name')
         .map((i) => (i as HTMLInputElement).value),
     ).toEqual(['Vasen', 'Oikea']);
-    expect(
-      screen.queryByRole('button', { name: /Delete|Add$/ }),
-    ).not.toBeInTheDocument();
     expect(
       rata1.queryByRole('button', { name: 'Save' }),
     ).not.toBeInTheDocument();
@@ -248,6 +247,55 @@ describe('EditTracksView', () => {
     await vi.waitFor(() =>
       expect(api.deleteTrackSection).toHaveBeenCalledWith(11),
     );
+  });
+
+  it('adds a track with the lanes of its first section', async () => {
+    await renderPage();
+    fireEvent.click(screen.getByRole('button', { name: '+ Add track' }));
+    const form = within(screen.getByRole('region', { name: 'Add track' }));
+    expect(form.getByRole('button', { name: 'Add' })).toBeDisabled();
+    fireEvent.change(form.getByLabelText('Name'), {
+      target: { value: 'Rata 8' },
+    });
+    fireEvent.change(form.getByLabelText('Short description'), {
+      target: { value: '10m ilma' },
+    });
+    fireEvent.change(form.getByLabelText('Description'), {
+      target: { value: 'Ilma-aserata' },
+    });
+    fireEvent.change(form.getByLabelText('Lanes'), { target: { value: '12' } });
+    fireEvent.click(form.getByRole('button', { name: 'Add' }));
+
+    await vi.waitFor(() =>
+      expect(api.createTrack).toHaveBeenCalledWith({
+        range_id: 1,
+        name: 'Rata 8',
+        short_description: '10m ilma',
+        description: 'Ilma-aserata',
+        lane_count: 12,
+      }),
+    );
+  });
+
+  it('deletes a track after asking, and explains when it has been in use', async () => {
+    await renderPage();
+    fireEvent.click(
+      card('Rata 2').getByRole('button', { name: 'Delete track' }),
+    );
+    expect(
+      card('Rata 2').getByText(
+        'Delete Rata 2? Only a track that has never been in use can be deleted.',
+      ),
+    ).toBeInTheDocument();
+    vi.mocked(api.deleteTrack).mockRejectedValueOnce({
+      response: { status: 409 },
+    });
+    fireEvent.click(card('Rata 2').getByRole('button', { name: 'Delete' }));
+
+    expect(await card('Rata 2').findByRole('alert')).toHaveTextContent(
+      'Not deleted: a track that has been in use cannot be deleted.',
+    );
+    expect(api.deleteTrack).toHaveBeenCalledWith(2);
   });
 
   it("keeps a track's last section", async () => {

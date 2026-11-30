@@ -64,6 +64,14 @@ const serviceCalls = {
     try {
       response.locals.queryResult = await services.track.delete(query);
     } catch(e) {
+      // Its schedule history refers to it (track_supervision, no cascade):
+      // only a track never used can go (#462).
+      if (e.code === '23503') {
+        return response.status(409).send({
+          success: false,
+          message: 'A track that has been in use cannot be deleted'
+        });
+      }
       return next(e);
     }
 

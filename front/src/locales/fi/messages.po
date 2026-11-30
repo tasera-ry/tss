@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:283
+#: src/pages/EditTracksView/TrackEditCard.tsx:286
 msgid ".22LR only"
 msgstr "Vain .22LR"
 
@@ -39,7 +39,7 @@ msgstr "{weekCount} viikkoa · valitse päivä nähdäksesi radat"
 msgid "7 days · select a day to see the tracks"
 msgstr "7 päivää · valitse päivä nähdäksesi radat"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:425
+#: src/pages/EditTracksView/TrackEditCard.tsx:428
 msgid "A track needs at least one section."
 msgstr "Radalla on oltava vähintään yksi lohko."
 
@@ -58,6 +58,10 @@ msgstr "Tilin hallinta"
 #: src/profile/profilepages/officerform.jsx:53
 msgid "Actions"
 msgstr "Toiminnot"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:218
+msgid "Add"
+msgstr "Lisää"
 
 #: src/scheduling/Scheduling.jsx:1182
 msgid "Add estimated time of arrival"
@@ -79,9 +83,14 @@ msgstr "Lisää uusi valvoja"
 msgid "Add range officer"
 msgstr "Lisää valvoja"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:488
+#: src/pages/EditTracksView/TrackEditCard.tsx:491
 msgid "Add section"
 msgstr "Lisää lohko"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:156
+msgid "Add track"
+msgstr "Lisää rata"
 
 #: src/scheduling/Scheduling.jsx:1245
 msgid "Advanced options"
@@ -199,6 +208,8 @@ msgstr "Takaisin päivänäkymään"
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:92
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:167
 #: src/pages/TabletView/components/OpenHoursSection.tsx:145
+#: src/pages/EditTracksView/TrackEditCard.tsx:538
+#: src/pages/EditTracksView/EditTracksView.tsx:229
 #: src/lib/components/Navbar/FeedbackWindow.tsx:45
 msgid "Cancel"
 msgstr "Peruuta"
@@ -358,19 +369,30 @@ msgstr "Valitse päävalvojan status napauttamalla väriä alta"
 
 #: src/profile/profilepages/officerform.jsx:69
 #: src/profile/profilepages/officerform.jsx:92
+#: src/pages/EditTracksView/TrackEditCard.tsx:531
 msgid "Delete"
 msgstr "Poista"
+
+#. placeholder {2}: track.name
+#: src/pages/EditTracksView/TrackEditCard.tsx:503
+msgid "Delete {2}? Only a track that has never been in use can be deleted."
+msgstr "Poistetaanko {2}? Vain rata, jota ei ole koskaan käytetty, voidaan poistaa."
 
 #: src/profile/profilepages/officerform.jsx:81
 msgid "Delete range officer"
 msgstr "Poista valvoja"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:547
+msgid "Delete track"
+msgstr "Poista rata"
+
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:181
 msgid "Delete user"
 msgstr "Poista käyttäjä"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:335
-#: src/pages/EditTracksView/TrackEditCard.tsx:440
+#: src/pages/EditTracksView/TrackEditCard.tsx:338
+#: src/pages/EditTracksView/TrackEditCard.tsx:443
+#: src/pages/EditTracksView/EditTracksView.tsx:193
 msgid "Description"
 msgstr "Kuvaus"
 
@@ -616,7 +638,8 @@ msgstr "Virheellinen aika valittu."
 msgid "lanes"
 msgstr "ampumapaikkaa"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:408
+#: src/pages/EditTracksView/TrackEditCard.tsx:411
+#: src/pages/EditTracksView/EditTracksView.tsx:182
 msgid "Lanes"
 msgstr "Ampumapaikat"
 
@@ -735,7 +758,8 @@ msgid "Monthly visitors per track"
 msgstr "Kuukauden kävijät radoittain"
 
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:160
-#: src/pages/EditTracksView/TrackEditCard.tsx:306
+#: src/pages/EditTracksView/TrackEditCard.tsx:309
+#: src/pages/EditTracksView/EditTracksView.tsx:160
 msgid "Name"
 msgstr "Nimi"
 
@@ -795,7 +819,7 @@ msgstr "Ei valintaa"
 msgid "No shooting"
 msgstr "Ei ammuntaa"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:284
+#: src/pages/EditTracksView/TrackEditCard.tsx:287
 msgid "No shooting in the dark"
 msgstr "Ei ammuntaa pimeällä"
 
@@ -826,13 +850,17 @@ msgstr "Ei ratavalvojaa paikalla"
 msgid "Not confirmed"
 msgstr "Ei varmistettu"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:523
+msgid "Not deleted: a track that has been in use cannot be deleted."
+msgstr "Ei poistettu: käytössä ollutta rataa ei voi poistaa."
+
 #. placeholder {0}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:234
+#: src/pages/EditTracksView/TrackEditCard.tsx:237
 msgid "Not removed: the section has bookings on {0}."
 msgstr "Ei poistettu: lohkolla on varauksia {0}."
 
 #. placeholder {1}: formatDays(days)
-#: src/pages/EditTracksView/TrackEditCard.tsx:238
+#: src/pages/EditTracksView/TrackEditCard.tsx:241
 msgid "Not saved: the bookings need more lanes at once on {1}."
 msgstr "Ei tallennettu: varaukset tarvitsevat samanaikaisesti enemmän ampumapaikkoja {1}."
 
@@ -1111,11 +1139,11 @@ msgstr "Valvojat"
 msgid "Recipients"
 msgstr "Vastaanottajat"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:436
+#: src/pages/EditTracksView/TrackEditCard.tsx:439
 msgid "Remove"
 msgstr "Poista"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:383
+#: src/pages/EditTracksView/TrackEditCard.tsx:386
 msgid "Removed on save, with its past bookings."
 msgstr "Poistetaan tallennettaessa, menneine varauksineen."
 
@@ -1131,7 +1159,7 @@ msgstr "Toista kuukausittain"
 msgid "Repeat weekly"
 msgstr "Toista viikoittain"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:282
+#: src/pages/EditTracksView/TrackEditCard.tsx:285
 msgid "Requires a range officer on site"
 msgstr "Vaatii päävalvojan paikalle"
 
@@ -1171,7 +1199,7 @@ msgstr "Rooli"
 msgid "Role is required"
 msgstr "Rooli on pakollinen"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:349
+#: src/pages/EditTracksView/TrackEditCard.tsx:352
 msgid "Rules"
 msgstr "Säännöt"
 
@@ -1187,7 +1215,7 @@ msgstr "lauantai"
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
-#: src/pages/EditTracksView/TrackEditCard.tsx:514
+#: src/pages/EditTracksView/TrackEditCard.tsx:575
 msgid "Save"
 msgstr "Tallenna"
 
@@ -1206,7 +1234,7 @@ msgstr "Tallenna tulokset"
 msgid "Save settings"
 msgstr "Tallenna asetukset"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:273
+#: src/pages/EditTracksView/TrackEditCard.tsx:276
 msgid "Saved"
 msgstr "Tallennettu"
 
@@ -1219,7 +1247,7 @@ msgstr "Aikataulut"
 msgid "Section {number}"
 msgstr "Lohko {number}"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:397
+#: src/pages/EditTracksView/TrackEditCard.tsx:400
 msgid "Section name"
 msgstr "Lohkon nimi"
 
@@ -1227,7 +1255,7 @@ msgstr "Lohkon nimi"
 msgid "sections"
 msgstr "lohkoa"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:367
+#: src/pages/EditTracksView/TrackEditCard.tsx:370
 msgid "Sections"
 msgstr "Lohkot"
 
@@ -1300,7 +1328,8 @@ msgstr "Vuoro hylätty"
 msgid "Shift updated"
 msgstr "Vuoro päivitetty"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:318
+#: src/pages/EditTracksView/TrackEditCard.tsx:321
+#: src/pages/EditTracksView/EditTracksView.tsx:170
 msgid "Short description"
 msgstr "Lyhyt kuvaus"
 
@@ -1416,13 +1445,25 @@ msgstr "Sivulla on tallentamattomia muutoksia. Poistutaanko tallentamatta?"
 msgid "The saving of the results failed"
 msgstr "Tuloksien tallennus epäonnistui"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:241
+#: src/pages/EditTracksView/TrackEditCard.tsx:244
 msgid "The section could not be saved."
 msgstr "Lohkoa ei voitu tallentaa."
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:271
+#: src/pages/EditTracksView/EditTracksView.tsx:144
+msgid "The track could not be added."
+msgstr "Rataa ei voitu lisätä."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:524
+msgid "The track could not be deleted."
+msgstr "Rataa ei voitu poistaa."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:274
 msgid "The track could not be saved."
 msgstr "Rataa ei voitu tallentaa."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:204
+msgid "The track gets one section with these lanes; add rules, translations and more sections on its card."
+msgstr "Radalle tulee yksi lohko näillä ampumapaikoilla. Säännöt, käännökset ja lisää lohkoja lisätään radan kortilla."
 
 #: src/trackview/Trackview.tsx:114
 msgid "This track has no schedule for the selected day."
@@ -1509,8 +1550,8 @@ msgstr "tiistai"
 msgid "Unconfirmed shift reminder"
 msgstr "Muistutus vahvistamattomasta vuorosta"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:391
-#: src/pages/EditTracksView/TrackEditCard.tsx:506
+#: src/pages/EditTracksView/TrackEditCard.tsx:394
+#: src/pages/EditTracksView/TrackEditCard.tsx:567
 msgid "Undo"
 msgstr "Peru"
 
@@ -1518,7 +1559,7 @@ msgstr "Peru"
 msgid "Unmarked lanes"
 msgstr "Merkitsemättömät paikat"
 
-#: src/pages/EditTracksView/TrackEditCard.tsx:493
+#: src/pages/EditTracksView/TrackEditCard.tsx:554
 msgid "Unsaved changes"
 msgstr "Tallentamattomia muutoksia"
 

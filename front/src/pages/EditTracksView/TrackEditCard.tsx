@@ -10,6 +10,7 @@ import type { ApiSection } from '@/trackview/trackViewPlaceholder';
 /** A track as GET /api/track returns it, as far as this page edits it. */
 export interface ApiTrack {
   id: number;
+  range_id?: number;
   name: string;
   short_description: string;
   description: string;
@@ -119,6 +120,8 @@ export function TrackEditCard({
   const [draft, setDraft] = useState(storedTrack);
   const [rows, setRows] = useState(storedSections);
   const [saving, setSaving] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const [announcement, setAnnouncement] = useState('');
@@ -487,6 +490,64 @@ export function TrackEditCard({
       >
         + {t`Add section`}
       </button>
+
+      {/* Only a track never used can be deleted: the database refuses the rest
+          (its schedule history refers to it). */}
+      <div className="mt-4 flex flex-wrap items-center justify-end gap-2 text-sm">
+        {confirmingDelete ? (
+          <fieldset
+            className="flex flex-wrap items-center gap-2"
+            aria-labelledby={`delete-${track.id}`}
+          >
+            <span id={`delete-${track.id}`}>
+              {t`Delete ${track.name}? Only a track that has never been in use can be deleted.`}
+            </span>
+            <button
+              type="button"
+              className="rounded-md border border-black-tint-70 px-3 py-1 disabled:opacity-60"
+              disabled={deleting}
+              onClick={async () => {
+                setDeleting(true);
+                setError(null);
+                try {
+                  await api.deleteTrack(track.id);
+                  await Promise.all([
+                    queryClient.invalidateQueries(['tracks']),
+                    queryClient.invalidateQueries(['trackSections']),
+                  ]);
+                } catch (e) {
+                  setConfirmingDelete(false);
+                  setError(
+                    (e as { response?: { status: number } }).response
+                      ?.status === 409
+                      ? t`Not deleted: a track that has been in use cannot be deleted.`
+                      : t`The track could not be deleted.`,
+                  );
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+            >
+              {t`Delete`}
+            </button>
+            <button
+              type="button"
+              className="px-2 py-1 text-grey"
+              onClick={() => setConfirmingDelete(false)}
+            >
+              {t`Cancel`}
+            </button>
+          </fieldset>
+        ) : (
+          <button
+            type="button"
+            className="px-2 py-1 text-grey hover:text-black"
+            onClick={() => setConfirmingDelete(true)}
+          >
+            {t`Delete track`}
+          </button>
+        )}
+      </div>
 
       {dirty && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-black-tint-05 px-3 py-2">
