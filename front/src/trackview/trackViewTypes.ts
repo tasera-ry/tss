@@ -106,6 +106,8 @@ export interface TrackDetail {
    * set in trackViewPlaceholder.ts.
    */
   requiresRangeOfficer: boolean;
+  /** Whether the track is daylight-only; controls sunset shading. */
+  daylightOnly: boolean;
   sections: LaneSection[];
   /** Standing rules (B8, #455), set on the Edit tracks page. */
   rules: TrackRule[];

@@ -1745,6 +1745,10 @@ msgstr "Sektionen kunde inte sparas."
 msgid "The section or the association no longer exists. Reload the page."
 msgstr "Sektionen eller föreningen finns inte längre. Ladda om sidan."
 
+#: src/trackview/Trackview.tsx:678
+msgid "The sun sets at {time}, before the track opens."
+msgstr "Solen går ner kl. {time}, innan banan öppnar."
+
 #: src/pages/EditTracksView/EditTracksView.tsx:144
 msgid "The track could not be added."
 msgstr "Banan kunde inte läggas till."
@@ -1826,6 +1830,10 @@ msgstr "Banhandledare närvarande"
 #: src/pages/SchedulesView/SchedulesView.tsx:165
 msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 msgstr "Banhandledarnas närvaro markeras på surfplattan. Här ställer du in banans status, dagens meddelande och bokningar."
+
+#: src/pages/EditTracksView/components/TrackRow.tsx:66
+msgid "Track updated successfully"
+msgstr "Bana uppdaterad"
 
 #: src/pages/SchedulesView/TrackCard.tsx:233
 #: src/pages/SchedulesView/CopyPanel.tsx:205

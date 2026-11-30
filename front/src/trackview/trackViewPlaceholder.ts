@@ -299,6 +299,7 @@ export function toTrackViewDay(
     notice: track.notice ?? null,
     officer: toTrackOfficer(track.trackSupervision),
     requiresRangeOfficer: !NO_RANGE_OFFICER_NEEDED.has(index),
+    daylightOnly: track.daylight_only ?? false,
     sections: buildSections(
       track,
       sections,

@@ -1747,6 +1747,10 @@ msgstr "The section could not be saved."
 msgid "The section or the association no longer exists. Reload the page."
 msgstr "The section or the association no longer exists. Reload the page."
 
+#: src/trackview/Trackview.tsx:678
+msgid "The sun sets at {time}, before the track opens."
+msgstr "The sun sets at {time}, before the track opens."
+
 #: src/pages/EditTracksView/EditTracksView.tsx:144
 msgid "The track could not be added."
 msgstr "The track could not be added."
@@ -1828,6 +1832,10 @@ msgstr "Track officer present"
 #: src/pages/SchedulesView/SchedulesView.tsx:165
 msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 msgstr "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
+
+#: src/pages/EditTracksView/components/TrackRow.tsx:66
+msgid "Track updated successfully"
+msgstr "Track updated successfully"
 
 #: src/pages/SchedulesView/TrackCard.tsx:233
 #: src/pages/SchedulesView/CopyPanel.tsx:205
