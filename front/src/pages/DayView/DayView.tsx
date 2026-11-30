@@ -277,15 +277,16 @@ function TrackBox({
           )}
         </div>
         <div className={classes(css.trackDesc)}>
+          {/* The card is compact: the short description, as in the old day view. */}
           {localized(
-            track.description,
-            track.description_sv,
-            track.description_en,
+            track.short_description,
+            track.short_description_sv,
+            track.short_description_en,
           ) ||
             localized(
-              track.short_description,
-              track.short_description_sv,
-              track.short_description_en,
+              track.description,
+              track.description_sv,
+              track.description_en,
             )}
         </div>
       </div>
