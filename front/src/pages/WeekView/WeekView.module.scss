@@ -405,28 +405,30 @@ $wide: 922px;
 }
 
 .statusPresent {
-  background-color: var(--color-green);
+  background-color: var(--color-status-present);
   color: var(--color-black);
 }
 
 .statusConfirmed {
-  background-color: var(--color-green-light);
+  background-color: var(--color-status-confirmed);
   color: var(--color-black);
 }
 
 .statusNotConfirmed {
-  background-color: var(--color-turquoise);
+  background-color: var(--color-status-predefined);
   color: var(--color-black);
 }
 
+// Members cannot enter without a range officer: the "no shooting" grey,
+// not white, the calmest cell (00-global.md, the inverted-status finding).
 .statusAbsent {
-  background-color: var(--color-white);
-  color: var(--color-black-tint-70);
+  background-color: var(--color-status-absent);
+  color: var(--color-black);
 }
 
 .statusClosed {
-  background-color: var(--color-red-light);
-  color: var(--color-black);
+  background-color: var(--color-status-closed);
+  color: var(--color-white);
 }
 
 .loading {
