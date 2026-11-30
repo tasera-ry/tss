@@ -378,11 +378,19 @@ describe('testing Trackview', () => {
   });
 
   describe('after sunset', () => {
-    // The fixture opens 03.11–06.08. Tracks 5 and 6 (list positions 4 and 5)
-    // have no shooting after dark.
+    // Keep only tracks 5 and 6 daylight-only, and reverse the list to verify
+    // the rule follows the field rather than the track's position.
     const withSunset = (sunset: string) => ({
       ...testUtils.schedule,
       sunset,
+      tracks: testUtils.schedule.tracks
+        .map((track) => ({
+          ...track,
+          daylight_only:
+            track.name === 'Shooting Track 4' ||
+            track.name === 'Shooting Track 5',
+        }))
+        .reverse(),
     });
     async function showTrack(track: string, sunset: string) {
       vi.mocked(useParams).mockReturnValue({ date: '2020-02-20', track });

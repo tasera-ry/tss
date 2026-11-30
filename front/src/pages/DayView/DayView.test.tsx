@@ -60,6 +60,8 @@ function dayWith(
     ...extra,
     tracks: schedule.tracks.map((track, i) => ({
       ...track,
+      // As in the data: only track 6 needs no range officer (B7, #464).
+      requires_range_officer: i !== 5,
       trackSupervision: trackSupervision[i] ?? 'absent',
     })),
   };
@@ -106,7 +108,7 @@ describe('testing Dayview component', () => {
     });
 
     it('keep the track 6 exception: it opens with its own officer alone', async () => {
-      // Pasi Autio, 12.10.2026. The sixth track in the list, as in the track view.
+      // Pasi Autio, 12.10.2026: track 6, flagged requires_range_officer = false.
       await renderDayview(
         dayWith('absent', [
           'absent',

@@ -13,13 +13,6 @@
  * replace the tagged code with the real field and delete the tag; when all
  * have landed, delete this file.
  *
- *   B7  `track.requires_range_officer` (boolean, default true). False only for
- *       track 6, which may open without a range officer (Pasi Autio,
- *       12.10.2026). Faked by list position in NO_RANGE_OFFICER_NEEDED.
- *   B8  Standing rules per track ("Vain .22LR", "Ei ammuntaa pimeällä"), as
- *       data an admin can edit, with a way to translate it. Faked as Finnish
- *       strings in TRACK_NOTES, and "no shooting after dark" as a flag in
- *       DAYLIGHT_ONLY.
  *   B10 The supervisor rule enforced on write: "track officer present" must
  *       not be settable while the range officer is away, except on tracks
  *       with requires_range_officer = false. Today nothing stops the
@@ -55,6 +48,9 @@ export interface ApiSection {
    */
   name: string;
   description: string | null;
+  /** Swedish and English; empty or null falls back to Finnish (#462). */
+  description_sv?: string | null;
+  description_en?: string | null;
 }
 
 /** One row of `GET /api/track-reservation?date=`. */
@@ -77,9 +73,14 @@ interface ApiTrack {
   id: number;
   name: string;
   description: string | null;
+  description_sv?: string | null;
+  description_en?: string | null;
   short_description: string | null;
   notice: string | null;
   trackSupervision: string | null;
+  only_22lr?: boolean;
+  daylight_only?: boolean;
+  requires_range_officer?: boolean;
 }
 
 interface ApiDay {
@@ -108,50 +109,6 @@ export function formatTime(minutes: number): string {
   const m = minutes % 60;
   return `${String(h).padStart(2, '0')}.${String(m).padStart(2, '0')}`;
 }
-
-/**
- * PLACEHOLDER. Standing rules per track, from the customer 7.10.2026.
- * Keyed by position in the track list because the database has nowhere to keep
- * them yet. Replace with real data; do not extend this table.
- *
- * BACKEND(B8): notes.
- */
-const TRACK_NOTES: string[][] = [
-  [],
-  [],
-  [],
-  ['Soveltuu myös toiminnalliseen ammuntaan (SRA, IPSC, IDPA, CAS).'],
-  // Pasi Autio, review 10/2026: open on winter weekdays too, while it is light.
-  // Track 6 shares the rule; the customer's specs gave both the same note.
-  [
-    'Ei ammuntaa pimeällä. Talvikaudella rata on käytössä vain valoisaan aikaan.',
-  ],
-  [
-    'Vain .22LR.',
-    'Ei ammuntaa pimeällä. Talvikaudella rata on käytössä vain valoisaan aikaan.',
-  ],
-  ['Ensisijainen toiminnallisen ammunnan rata (SRA, IPSC, IDPA, CAS).'],
-];
-
-/**
- * PLACEHOLDER. Which tracks may be used without a range officer on site.
- *
- * Only track 6, the 50 m .22LR range, by position in the list. Pasi Autio,
- * 12.10.2026. The backend should carry this as a column on the track, because
- * keying it to a position breaks the moment tracks are reordered.
- *
- * BACKEND(B7): track.requires_range_officer.
- */
-const NO_RANGE_OFFICER_NEEDED = new Set([5]);
-
-/**
- * PLACEHOLDER. Tracks with no shooting after dark: 5 and 6, by position in the
- * list, the two whose notes in TRACK_NOTES say so. Their timelines shade the
- * hours after sunset.
- *
- * BACKEND(B8): the rule as data on the track.
- */
-const DAYLIGHT_ONLY = new Set([4, 5]);
 
 /** The existing `track_supervisor` enum maps straight onto the new type. */
 function toTrackOfficer(value: string | null): TrackOfficerState {
@@ -307,7 +264,6 @@ function buildSections(
  * Map the live payloads into what the redesigned view needs, filling the gaps.
  * Real: name, description, notice, both supervisor statuses, opening hours,
  * sections, lane counts, reservations, sunset.
- * Placeholder: notes, the range officer exception.
  */
 export function toTrackViewDay(
   api: ApiDay | undefined,
@@ -323,11 +279,14 @@ export function toTrackViewDay(
     id: track.id,
     name: track.name,
     description: track.description ?? '',
+    descriptionSv: track.description_sv ?? '',
+    descriptionEn: track.description_en ?? '',
     shortDescription: track.short_description ?? '',
     notice: track.notice ?? null,
     officer: toTrackOfficer(track.trackSupervision),
-    requiresRangeOfficer: !NO_RANGE_OFFICER_NEEDED.has(index),
-    daylightOnly: DAYLIGHT_ONLY.has(index),
+    // B7 (#464): false only for track 6; missing counts as required.
+    requiresRangeOfficer: track.requires_range_officer !== false,
+    daylightOnly: track.daylight_only ?? false,
     sections: buildSections(
       track,
       sections,
@@ -336,7 +295,10 @@ export function toTrackViewDay(
       close,
       api.rangeSupervision === 'closed',
     ),
-    notes: TRACK_NOTES[index] ?? [],
+    rules: [
+      ...(track.only_22lr ? (['only_22lr'] as const) : []),
+      ...(track.daylight_only ? (['daylight_only'] as const) : []),
+    ],
   }));
 
   return {

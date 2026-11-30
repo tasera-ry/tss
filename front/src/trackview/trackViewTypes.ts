@@ -85,7 +85,10 @@ export interface LaneSection {
 export interface TrackDetail {
   id: number;
   name: string;
+  /** Finnish; the Swedish and English versions may be empty (#462). */
   description: string;
+  descriptionSv: string;
+  descriptionEn: string;
   shortDescription: string;
   /** Free-text notice from `track_supervision.notice`. May be null in the API. */
   notice: string | null;
@@ -103,16 +106,15 @@ export interface TrackDetail {
    * set in trackViewPlaceholder.ts.
    */
   requiresRangeOfficer: boolean;
-  /**
-   * No shooting after dark: tracks 5 and 6, whose notes say so. Their
-   * timelines shade the hours after sunset. Set in trackViewPlaceholder.ts
-   * until the backend carries the track's standing rules (B8).
-   */
+  /** Whether the track is daylight-only; controls sunset shading. */
   daylightOnly: boolean;
   sections: LaneSection[];
-  /** Standing rules, e.g. "no shooting after dark", ".22LR only". */
-  notes: string[];
+  /** Standing rules (B8, #455), set on the Edit tracks page. */
+  rules: TrackRule[];
 }
+
+/** A track's standing rule; the view shows its translated text. */
+export type TrackRule = 'only_22lr' | 'daylight_only';
 
 /** The day as a whole, shared by every track on it. */
 export interface TrackViewDay {
