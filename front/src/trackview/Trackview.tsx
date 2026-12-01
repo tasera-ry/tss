@@ -1,3 +1,4 @@
+import { useLocalized } from '@/lib/useLocalized';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -157,6 +158,7 @@ export function Trackview() {
               track={selectedTrack}
               open={day.open}
               close={day.close}
+              sunset={day.sunset}
               blocked={blocked}
             />
           )}
@@ -164,6 +166,7 @@ export function Trackview() {
             track={selectedTrack}
             blocked={blocked}
             arrivingAt={day.rangeOfficerArrivingAt}
+            sunset={day.sunset}
             awaiting={
               selectedTrack.requiresRangeOfficer && awaitingRangeOfficer(day)
                 ? day.rangeOfficer
@@ -379,13 +382,19 @@ function RangeOfficerBanner({ day }: { day: TrackViewDay }) {
 
 function TrackHeader({ track }: { track: TrackDetail }) {
   const { t } = useLingui();
+  const localized = useLocalized();
+  const description = localized(
+    track.description,
+    track.descriptionSv,
+    track.descriptionEn,
+  );
   const lanes = track.sections.reduce((sum, s) => sum + s.laneCount, 0);
   const officerPresent = track.officer === 'present';
 
   return (
     <div className="flex flex-col gap-2">
-      {track.description && (
-        <p className="whitespace-pre-wrap text-sm">{track.description}</p>
+      {description && (
+        <p className="whitespace-pre-wrap text-sm">{description}</p>
       )}
       <p className="text-grey text-sm tabular-nums">
         {lanes} {t`lanes`}
@@ -420,9 +429,14 @@ function TrackHeader({ track }: { track: TrackDetail }) {
           {track.notice}
         </p>
       )}
-      {track.notes.map((note) => (
-        <p key={note} className="text-grey text-sm">
-          {note}
+      {track.rules.map((rule) => (
+        <p key={rule} className="text-grey text-sm">
+          {
+            {
+              only_22lr: t`.22LR only.`,
+              daylight_only: t`No shooting in the dark. In winter the track is open only while it is light.`,
+            }[rule]
+          }
         </p>
       ))}
     </div>
@@ -488,11 +502,13 @@ function Timeline({
   track,
   open,
   close,
+  sunset,
   blocked,
 }: {
   track: TrackDetail;
   open: number;
   close: number;
+  sunset: number | null;
   blocked: UnavailableReason;
 }) {
   const { t } = useLingui();
@@ -500,6 +516,12 @@ function Timeline({
   const span = close - open;
   const named = track.sections.some((s) => s.number !== null);
   const pct = (minutes: number) => ((minutes - open) / span) * 100;
+  // On tracks with no shooting after dark, the open hours after sunset are
+  // shaded and say so. The exact time is under the date and in the list.
+  const dark =
+    track.daylightOnly && sunset !== null && sunset < close
+      ? Math.max(sunset, open)
+      : null;
 
   const hours: number[] = [];
   for (let m = Math.ceil(open / 60) * 60; m <= close; m += 60) hours.push(m);
@@ -592,6 +614,19 @@ function Timeline({
                 </div>
               );
             })}
+            {dark !== null && (
+              <div
+                className={classNames(
+                  'absolute top-0 right-0 bottom-0 flex items-center justify-center overflow-hidden text-sm',
+                  css.afterSunset,
+                )}
+                style={{ left: `${pct(dark)}%` }}
+              >
+                <em className="truncate px-1.5 font-medium not-italic">
+                  {t`After sunset`}
+                </em>
+              </div>
+            )}
           </div>
         </div>
       ))}
@@ -604,11 +639,13 @@ function SegmentList({
   track,
   blocked,
   arrivingAt,
+  sunset,
   awaiting,
 }: {
   track: TrackDetail;
   blocked: UnavailableReason;
   arrivingAt: number | null;
+  sunset: number | null;
   /** Set when a range officer is booked for this track's day but not on site. */
   awaiting: RangeOfficerState | null;
 }) {
@@ -618,6 +655,30 @@ function SegmentList({
   // Nothing to list until the track's sections exist (none are seeded in production).
   if (track.sections.length === 0) return null;
   const grouped = track.sections.some((s) => s.number !== null);
+
+  // No shooting after dark on tracks 5 and 6, so their list ends at sunset and
+  // says so; the timeline above shades the rest of the day.
+  const dark = track.daylightOnly ? sunset : null;
+  const untilDark = (
+    segments: TimeSegment[],
+  ): (TimeSegment & { atSunset?: boolean })[] =>
+    dark === null
+      ? segments
+      : segments
+          .filter((s) => s.start < dark)
+          .map((s) => (s.end > dark ? { ...s, end: dark, atSunset: true } : s));
+
+  if (
+    dark !== null &&
+    track.sections.every((s) => untilDark(s.segments).length === 0)
+  ) {
+    const time = formatTime(dark);
+    return (
+      <p className="border-black-tint-10 border-t py-3 text-sm">
+        {t`The sun sets at ${time}, before the track opens.`}
+      </p>
+    );
+  }
 
   const arrival =
     arrivingAt !== null
@@ -642,7 +703,7 @@ function SegmentList({
   // screen's: time on its own line when narrow, which is both a phone and a
   // lohko column on a wide desktop.
   const rows = (section: LaneSection) =>
-    section.segments.map((segment) => {
+    untilDark(section.segments).map((segment) => {
       const state = effectiveStatus(segment, blocked);
       // While the track is unusable (see unavailableReason) nothing on it can
       // be used, including the lanes a booking leaves free.
@@ -677,6 +738,7 @@ function SegmentList({
         >
           <span className="col-span-full text-grey text-sm tabular-nums @sm:col-span-1 @sm:text-black">
             {formatTime(segment.start)}–{formatTime(segment.end)}
+            {segment.atSunset && <> ({t`Sunset`})</>}
           </span>
           <span className="min-w-0">
             <b className="font-medium">

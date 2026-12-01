@@ -13,6 +13,15 @@ const getTrackSections = async () => {
   return response.data;
 };
 
+// Edit tracks (#462): a track's fields and rules, and its sections.
+const updateTrack = (id, data) => axios.put(`/api/track/${id}`, data);
+const createTrack = (data) => axios.post('/api/track', data);
+const deleteTrack = (id) => axios.delete(`/api/track/${id}`);
+const createTrackSection = (data) => axios.post('/api/track-section', data);
+const updateTrackSection = (id, data) =>
+  axios.put(`/api/track-section/${id}`, data);
+const deleteTrackSection = (id) => axios.delete(`/api/track-section/${id}`);
+
 // Member associations, for the range officer shift and booking holders.
 const getAssociations = async () => {
   const response = await axios.get('/api/user', {
@@ -288,6 +297,12 @@ async function putSupervision(id, data) {
 export default {
   getSchedulingDate,
   getTrackSections,
+  updateTrack,
+  createTrack,
+  deleteTrack,
+  createTrackSection,
+  updateTrackSection,
+  deleteTrackSection,
   getTrackReservations,
   getAssociations,
   createReservation,

@@ -11,6 +11,14 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:288
+msgid ".22LR only"
+msgstr "Endast .22LR"
+
+#: src/trackview/Trackview.tsx:436
+msgid ".22LR only."
+msgstr "Endast .22LR."
+
 #. placeholder {1}: nameOf(stored.associationId)
 #: src/pages/SchedulesView/RangeCard.tsx:325
 msgid "{1} is told of the change."
@@ -21,7 +29,7 @@ msgstr "{1} meddelas om ändringen."
 msgid "{2} has declined the shift."
 msgstr "{2} har tackat nej till passet."
 
-#: src/trackview/Trackview.tsx:662
+#: src/trackview/Trackview.tsx:723
 msgid "{booked, plural, one {# lane booked} other {# lanes booked}}"
 msgstr "{booked, plural, one {# skjutplats bokad} other {# skjutplatser bokade}}"
 
@@ -35,7 +43,7 @@ msgstr "{chosen, plural, one {Kopiera till # dag} other {Kopiera till # dagar}}"
 msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 msgstr "{copiedTo, plural, one {Kopierat till # dag.} other {Kopierat till # dagar.}}"
 
-#: src/pages/DayView/DayView.tsx:103
+#: src/pages/DayView/DayView.tsx:104
 msgid "{equipmentCount, plural, one {# device} other {# devices}}"
 msgstr "{equipmentCount, plural, one {# enhet} other {# enheter}}"
 
@@ -43,7 +51,7 @@ msgstr "{equipmentCount, plural, one {# enhet} other {# enheter}}"
 msgid "{free}/{total} free"
 msgstr "{free}/{total} lediga"
 
-#: src/pages/DayView/DayView.tsx:101
+#: src/pages/DayView/DayView.tsx:102
 msgid "{tracksCount, plural, one {# track} other {# tracks}}"
 msgstr "{tracksCount, plural, one {# bana} other {# banor}}"
 
@@ -54,6 +62,10 @@ msgstr "{weekCount} veckor · välj en dag för att se banorna"
 #: src/pages/WeekView/WeekView.tsx:255
 msgid "7 days · select a day to see the tracks"
 msgstr "7 dagar · välj en dag för att se banorna"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:430
+msgid "A track needs at least one section."
+msgstr "En bana måste ha minst en sektion."
 
 #: src/upcomingsupervisions/LoggedIn.jsx:75
 #: src/upcomingsupervisions/LoggedIn.jsx:131
@@ -68,11 +80,10 @@ msgstr "Kontohantering"
 
 #: src/profile/profilepages/supervisions.tsx:105
 #: src/profile/profilepages/officerform.jsx:53
-#: src/pages/EditTracksView/EditTracksView.tsx:72
 msgid "Actions"
 msgstr "Funktioner"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:218
 msgid "Add"
 msgstr "Lägg till"
 
@@ -100,9 +111,22 @@ msgstr "Lägg till ny banofficer"
 msgid "Add range officer"
 msgstr "Lägg till banofficer"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:493
+msgid "Add section"
+msgstr "Lägg till sektion"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:156
+msgid "Add track"
+msgstr "Lägg till bana"
+
 #: src/scheduling/Scheduling.jsx:1245
 msgid "Advanced options"
 msgstr "Avancerade alternativ"
+
+#: src/trackview/Trackview.tsx:626
+msgid "After sunset"
+msgstr "Efter solnedgången"
 
 #: src/pages/SchedulesView/TrackCard.tsx:479
 msgid "All lanes"
@@ -161,10 +185,6 @@ msgstr "Är du säker på att du vill ta bort {0}?"
 msgid "Are you sure you want to delete this message?"
 msgstr "Är du säker på att du vill ta bort detta meddelande?"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:112
-msgid "Are you sure you want to delete this track?"
-msgstr "Är du säker på att du vill ta bort denna rata?"
-
 #: src/pages/WeekView/WeekView.tsx:336
 #: src/pages/MonthView/MonthView.tsx:468
 #: src/pages/MonthView/MonthView.tsx:600
@@ -210,7 +230,7 @@ msgstr "Föreningar"
 msgid "Authority use takes the whole track: every section and lane."
 msgstr "Myndighetsbruk tar hela banan: alla sektioner och skjutplatser."
 
-#: src/pages/DayView/DayView.tsx:243
+#: src/pages/DayView/DayView.tsx:245
 msgid "Awaiting range officer"
 msgstr "Väntar på banofficer"
 
@@ -218,7 +238,7 @@ msgstr "Väntar på banofficer"
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/trackview/Trackview.tsx:216
+#: src/trackview/Trackview.tsx:219
 msgid "Back to day view"
 msgstr "Tillbaka till dagsvyn"
 
@@ -241,6 +261,8 @@ msgstr "Bokningar"
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:165
 #: src/pages/SchedulesView/CopyPanel.tsx:272
 #: src/pages/SchedulesView/BookingForm.tsx:321
+#: src/pages/EditTracksView/TrackEditCard.tsx:535
+#: src/pages/EditTracksView/EditTracksView.tsx:229
 #: src/lib/components/Navbar/FeedbackWindow.tsx:45
 msgid "Cancel"
 msgstr "Avbryt"
@@ -304,9 +326,9 @@ msgstr "Stäng"
 msgid "Close All"
 msgstr "Stäng alla"
 
-#: src/trackview/Trackview.tsx:466
+#: src/trackview/Trackview.tsx:480
 #: src/scheduling/Scheduling.jsx:980
-#: src/pages/TabletView/components/TrackCard.tsx:20
+#: src/pages/TabletView/components/TrackCard.tsx:21
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:109
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:126
 #: src/pages/SchedulesView/TrackCard.tsx:125
@@ -316,7 +338,7 @@ msgstr "Stäng alla"
 #: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/SchedulesView/CopyPanel.tsx:87
 #: src/pages/SchedulesView/CopyPanel.tsx:191
-#: src/pages/DayView/DayView.tsx:220
+#: src/pages/DayView/DayView.tsx:222
 msgid "Closed"
 msgstr "Stängd"
 
@@ -419,7 +441,7 @@ msgstr "Nuvarande lösenord"
 msgid "Date"
 msgstr "Datum"
 
-#: src/trackview/Trackview.tsx:238
+#: src/trackview/Trackview.tsx:241
 #: src/pages/StatisticsView/StatisticsView.tsx:89
 #: src/lib/components/ViewChanger.jsx:49
 msgid "Day"
@@ -442,9 +464,14 @@ msgstr "Definiera status för banofficer genom att välja färg"
 #: src/profile/profilepages/officerform.jsx:92
 #: src/pages/SchedulesView/TrackCard.tsx:498
 #: src/pages/SchedulesView/TrackCard.tsx:533
-#: src/pages/EditTracksView/components/TrackRow.tsx:189
+#: src/pages/EditTracksView/TrackEditCard.tsx:528
 msgid "Delete"
 msgstr "Ta bort"
+
+#. placeholder {2}: track.name
+#: src/pages/EditTracksView/TrackEditCard.tsx:505
+msgid "Delete {2}? This also deletes its sections, its bookings and its schedule history, and cannot be undone."
+msgstr "Ta bort {2}? Banans sektioner, bokningar och schemahistorik tas också bort, och det går inte att ångra."
 
 #: src/profile/profilepages/officerform.jsx:81
 msgid "Delete range officer"
@@ -454,12 +481,17 @@ msgstr "Ta bort banofficer"
 msgid "Delete this booking?"
 msgstr "Ta bort bokningen?"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:544
+msgid "Delete track"
+msgstr "Ta bort banan"
+
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:181
 msgid "Delete user"
 msgstr "Ta bort användare"
 
-#: src/pages/EditTracksView/EditTracksView.tsx:70
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:92
+#: src/pages/EditTracksView/TrackEditCard.tsx:340
+#: src/pages/EditTracksView/TrackEditCard.tsx:445
+#: src/pages/EditTracksView/EditTracksView.tsx:193
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -472,7 +504,7 @@ msgid "Details"
 msgstr "Detaljer"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:43
-#: src/pages/DayView/DayView.tsx:128
+#: src/pages/DayView/DayView.tsx:129
 msgid "Devices"
 msgstr "Enheter"
 
@@ -492,7 +524,6 @@ msgstr "Ange en e-postadress!"
 #: src/pages/UserManagement/UserManagementView.tsx:137
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:45
 #: src/pages/SchedulesView/TrackCard.tsx:518
-#: src/pages/EditTracksView/components/TrackRow.tsx:181
 msgid "Edit"
 msgstr "Redigera"
 
@@ -500,6 +531,7 @@ msgstr "Redigera"
 msgid "Edit range officer status by choosing color"
 msgstr "Redigera status för banofficer genom att välja färg"
 
+#: src/pages/EditTracksView/EditTracksView.tsx:55
 #: src/lib/components/Navbar/DrawerMenu.tsx:32
 msgid "Edit tracks"
 msgstr "Uppdatera banor"
@@ -572,19 +604,11 @@ msgstr "Avsluta upprepa efter"
 msgid "Ends"
 msgstr "Slutar"
 
-#: src/trackview/Trackview.tsx:94
+#: src/trackview/Trackview.tsx:95
 msgid "Error"
 msgstr "Fel"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:60
-msgid "Error adding track"
-msgstr "Fel vid att lägga till rata"
-
-#: src/pages/EditTracksView/components/TrackRow.tsx:97
-msgid "Error deleting track"
-msgstr "Fel vid att ta bort rata"
-
-#: src/pages/EditTracksView/EditTracksView.tsx:49
+#: src/pages/EditTracksView/EditTracksView.tsx:69
 msgid "Error fetching tracks"
 msgstr "Fel vid att hämta banor"
 
@@ -600,10 +624,6 @@ msgstr "Fel vid laddning av e-postinställningar"
 msgid "Error sending message"
 msgstr "Fel vid att skicka meddelande"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:73
-msgid "Error updating track"
-msgstr "Fel vid att uppdatera rata"
-
 #: src/renewPW/RenewPassword.jsx:90
 msgid "Error verifying token!"
 msgstr "Fel vid verifiering av token!"
@@ -613,7 +633,7 @@ msgstr "Fel vid verifiering av token!"
 msgid "Estimate {time}"
 msgstr "Beräknad {time}"
 
-#: src/trackview/Trackview.tsx:371
+#: src/trackview/Trackview.tsx:374
 #: src/pages/SchedulesView/RangeCard.tsx:177
 #: src/pages/SchedulesView/RangeCard.tsx:356
 msgid "Estimated arrival"
@@ -661,11 +681,11 @@ msgstr "Tvinga alla väntande e-postmeddelanden att skickas omedelbart."
 msgid "Forgot password?"
 msgstr "Glömt lösenord?"
 
-#: src/trackview/Trackview.tsx:706
+#: src/trackview/Trackview.tsx:768
 msgid "free"
 msgstr "lediga"
 
-#: src/trackview/Trackview.tsx:460
+#: src/trackview/Trackview.tsx:474
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusCard.tsx:11
 #: src/DeviceStatusList/DeviceStatusList.tsx:52
 msgid "Free"
@@ -727,13 +747,15 @@ msgstr "Ogiltigt valt tid"
 msgid "It is shown read-only; past days cannot be changed."
 msgstr "Uppgifterna visas skrivskyddade; tidigare dagar kan inte ändras."
 
-#: src/trackview/Trackview.tsx:391
-#: src/trackview/Trackview.tsx:744
+#: src/trackview/Trackview.tsx:400
+#: src/trackview/Trackview.tsx:806
 #: src/pages/SchedulesView/TrackCard.tsx:221
 msgid "lanes"
 msgstr "skjutplatser"
 
 #: src/pages/SchedulesView/BookingForm.tsx:253
+#: src/pages/EditTracksView/TrackEditCard.tsx:413
+#: src/pages/EditTracksView/EditTracksView.tsx:182
 msgid "Lanes"
 msgstr "Skjutplatser"
 
@@ -757,7 +779,7 @@ msgstr "Laddar e-postinställningar..."
 msgid "Loading user data..."
 msgstr "Laddar användarinformation..."
 
-#: src/trackview/Trackview.tsx:104
+#: src/trackview/Trackview.tsx:105
 msgid "Loading..."
 msgstr "Laddar..."
 
@@ -773,7 +795,7 @@ msgstr "Hantera skjutbanor"
 msgid "Marked lanes"
 msgstr "Markerade platser"
 
-#: src/trackview/Trackview.tsx:413
+#: src/trackview/Trackview.tsx:422
 msgid "Members may not enter a track without a track officer."
 msgstr "Medlemmar får inte gå in på en bana utan banhandledare."
 
@@ -840,7 +862,7 @@ msgstr "Mån"
 msgid "Monday"
 msgstr "måndag"
 
-#: src/trackview/Trackview.tsx:236
+#: src/trackview/Trackview.tsx:239
 #: src/pages/StatisticsView/StatisticsView.tsx:99
 #: src/lib/components/ViewChanger.jsx:35
 msgid "Month"
@@ -852,8 +874,8 @@ msgid "Monthly visitors per track"
 msgstr "Månadsbesök per bana"
 
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:160
-#: src/pages/EditTracksView/EditTracksView.tsx:69
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:78
+#: src/pages/EditTracksView/TrackEditCard.tsx:311
+#: src/pages/EditTracksView/EditTracksView.tsx:160
 msgid "Name"
 msgstr "Namn"
 
@@ -884,7 +906,7 @@ msgstr "Nytt lösenord är obligatoriskt"
 msgid "Next"
 msgstr "Nästa"
 
-#: src/trackview/Trackview.tsx:275
+#: src/trackview/Trackview.tsx:278
 #: src/pages/SchedulesView/SchedulesView.tsx:117
 msgid "Next day"
 msgstr "Nästa dag"
@@ -926,10 +948,10 @@ msgstr "Inga väntande e-postmeddelanden att skicka."
 msgid "No range officer"
 msgstr "Ingen banofficer"
 
-#: src/trackview/Trackview.tsx:334
-#: src/trackview/Trackview.tsx:631
-#: src/pages/DayView/DayView.tsx:250
-#: src/pages/DayView/DayView.tsx:314
+#: src/trackview/Trackview.tsx:337
+#: src/trackview/Trackview.tsx:692
+#: src/pages/DayView/DayView.tsx:252
+#: src/pages/DayView/DayView.tsx:326
 msgid "No range officer present"
 msgstr "Ingen banofficer närvarande"
 
@@ -938,25 +960,33 @@ msgstr "Ingen banofficer närvarande"
 msgid "No selection"
 msgstr "Inget val"
 
-#: src/trackview/Trackview.tsx:468
+#: src/trackview/Trackview.tsx:482
 msgid "No shooting"
 msgstr "Ingen skjutning"
 
-#: src/trackview/Trackview.tsx:363
+#: src/pages/EditTracksView/TrackEditCard.tsx:289
+msgid "No shooting in the dark"
+msgstr "Ingen skytte i mörker"
+
+#: src/trackview/Trackview.tsx:437
+msgid "No shooting in the dark. In winter the track is open only while it is light."
+msgstr "Ingen skytte i mörker. Vintertid är banan öppen bara när det är ljust."
+
+#: src/trackview/Trackview.tsx:366
 msgid "No track can be used on this day."
 msgstr "Inga banor kan användas den här dagen."
 
-#: src/trackview/Trackview.tsx:367
+#: src/trackview/Trackview.tsx:370
 msgid "No track can be used until the range officer arrives."
 msgstr "Ingen bana kan användas förrän banofficeren anländer."
 
-#: src/pages/TabletView/components/TrackCard.tsx:24
+#: src/pages/TabletView/components/TrackCard.tsx:25
 msgid "No track officer"
 msgstr "Ingen banofficer"
 
-#: src/trackview/Trackview.tsx:410
-#: src/trackview/Trackview.tsx:630
-#: src/pages/DayView/DayView.tsx:257
+#: src/trackview/Trackview.tsx:419
+#: src/trackview/Trackview.tsx:691
+#: src/pages/DayView/DayView.tsx:259
 msgid "No track officer present"
 msgstr "Ingen banhandledare närvarande"
 
@@ -969,6 +999,16 @@ msgstr "Normal"
 #: src/profile/profilepages/supervisions.tsx:258
 msgid "Not confirmed"
 msgstr "Inte bekräftat"
+
+#. placeholder {0}: formatDays(days)
+#: src/pages/EditTracksView/TrackEditCard.tsx:239
+msgid "Not removed: the section has bookings on {0}."
+msgstr "Inte borttagen: sektionen har bokningar {0}."
+
+#. placeholder {1}: formatDays(days)
+#: src/pages/EditTracksView/TrackEditCard.tsx:243
+msgid "Not saved: the bookings need more lanes at once on {1}."
+msgstr "Inte sparad: bokningarna behöver fler skjutplatser samtidigt {1}."
 
 #: src/profile/profilepages/supervisions.tsx:279
 msgid "Not selected"
@@ -987,7 +1027,7 @@ msgstr "Inget kopierades: bokningarna ryms inte följande dagar: {days}. Ta bort
 msgid "Nothing was copied: the copy could not be saved."
 msgstr "Inget kopierades: kopian kunde inte sparas."
 
-#: src/trackview/Trackview.tsx:419
+#: src/trackview/Trackview.tsx:428
 #: src/pages/SchedulesView/TrackCard.tsx:256
 #: src/pages/SchedulesView/TrackCard.tsx:263
 #: src/pages/SchedulesView/CopyPanel.tsx:213
@@ -1025,13 +1065,13 @@ msgstr "Gammalt lösenord är ogiltigt"
 msgid "Only {free}/{total} lanes are free at that time."
 msgstr "Endast {free}/{total} skjutplatser är lediga vid den tiden."
 
-#: src/trackview/Trackview.tsx:126
+#: src/trackview/Trackview.tsx:127
 #: src/scheduling/Scheduling.jsx:1073
 #: src/pages/TabletView/components/OpenHoursSection.tsx:101
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
 #: src/pages/SchedulesView/RangeCard.tsx:197
 #: src/pages/SchedulesView/RangeCard.tsx:244
-#: src/pages/DayView/DayView.tsx:213
+#: src/pages/DayView/DayView.tsx:215
 msgid "Open"
 msgstr "Öppet"
 
@@ -1050,7 +1090,7 @@ msgstr "Öppna dagsvy"
 msgid "Opening hours"
 msgstr "Öppettider"
 
-#: src/pages/DayView/DayView.tsx:336
+#: src/pages/DayView/DayView.tsx:348
 msgid "OPENING HOURS"
 msgstr "ÖPPETTIDER"
 
@@ -1058,7 +1098,7 @@ msgstr "ÖPPETTIDER"
 msgid "Opens"
 msgstr "Öppnar"
 
-#: src/pages/DayView/DayView.tsx:235
+#: src/pages/DayView/DayView.tsx:237
 msgid "Opens at {time}"
 msgstr "Öppnar kl. {time}"
 
@@ -1066,8 +1106,8 @@ msgstr "Öppnar kl. {time}"
 msgid "Organization updated"
 msgstr "Föreningar uppdaterats"
 
-#: src/trackview/Trackview.tsx:579
-#: src/trackview/Trackview.tsx:699
+#: src/trackview/Trackview.tsx:601
+#: src/trackview/Trackview.tsx:761
 msgid "Partially available"
 msgstr "Delvis tillgänglig"
 
@@ -1133,7 +1173,7 @@ msgstr "Inte bekräftat"
 
 #: src/scheduling/Scheduling.jsx:1177
 #: src/profile/profilepages/supervisions.tsx:261
-#: src/pages/TabletView/components/TrackCard.tsx:16
+#: src/pages/TabletView/components/TrackCard.tsx:17
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:99
 msgid "Present"
 msgstr "Närvarande"
@@ -1142,7 +1182,7 @@ msgstr "Närvarande"
 msgid "Previous"
 msgstr "Föregående"
 
-#: src/trackview/Trackview.tsx:271
+#: src/trackview/Trackview.tsx:274
 #: src/pages/SchedulesView/SchedulesView.tsx:103
 msgid "Previous day"
 msgstr "Föregående dag"
@@ -1151,14 +1191,14 @@ msgstr "Föregående dag"
 msgid "Previous month"
 msgstr "Föregående månad"
 
-#: src/trackview/Trackview.tsx:462
+#: src/trackview/Trackview.tsx:476
 #: src/scheduling/Scheduling.jsx:614
 #: src/pages/SchedulesView/TrackCard.tsx:126
 #: src/pages/SchedulesView/TrackCard.tsx:436
 #: src/pages/SchedulesView/CopyPanel.tsx:88
 #: src/pages/SchedulesView/CopyPanel.tsx:189
 #: src/pages/SchedulesView/BookingForm.tsx:222
-#: src/pages/DayView/DayView.tsx:227
+#: src/pages/DayView/DayView.tsx:229
 msgid "Private event"
 msgstr "Privat evenemang"
 
@@ -1176,11 +1216,11 @@ msgstr "Värdera handledare"
 msgid "Range"
 msgstr "Skjutbaneområde"
 
-#: src/trackview/Trackview.tsx:335
+#: src/trackview/Trackview.tsx:338
 #: src/pages/WeekView/WeekView.tsx:77
 #: src/pages/MonthView/MonthView.tsx:78
 #: src/pages/MonthView/MonthView.tsx:79
-#: src/pages/DayView/DayView.tsx:316
+#: src/pages/DayView/DayView.tsx:328
 #: src/lib/components/TableLegends.tsx:34
 msgid "Range closed"
 msgstr "Skjutbana stängd"
@@ -1204,13 +1244,13 @@ msgid "Range officer addition failed"
 msgstr "Banofficer tillägg misslyckades"
 
 #. placeholder {0}: formatTime(arrivingAt)
-#: src/trackview/Trackview.tsx:624
-#: src/pages/DayView/DayView.tsx:328
+#: src/trackview/Trackview.tsx:685
+#: src/pages/DayView/DayView.tsx:340
 msgid "Range officer arriving at {0}"
 msgstr "Banofficeren anländer kl. {0}"
 
-#: src/trackview/Trackview.tsx:337
-#: src/trackview/Trackview.tsx:637
+#: src/trackview/Trackview.tsx:340
+#: src/trackview/Trackview.tsx:698
 #: src/scheduling/Scheduling.jsx:384
 #: src/scheduling/Scheduling.jsx:389
 #: src/scheduling/Scheduling.jsx:983
@@ -1218,7 +1258,7 @@ msgstr "Banofficeren anländer kl. {0}"
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
 #: src/pages/SchedulesView/RangeCard.tsx:106
 #: src/pages/MonthView/MonthView.tsx:60
-#: src/pages/DayView/DayView.tsx:310
+#: src/pages/DayView/DayView.tsx:322
 msgid "Range officer confirmed"
 msgstr "Banofficer bekräftat"
 
@@ -1243,14 +1283,14 @@ msgstr "Banofficer borttagning misslyckades"
 msgid "Range officer management"
 msgstr "Banofficerhantering"
 
-#: src/trackview/Trackview.tsx:339
-#: src/trackview/Trackview.tsx:639
+#: src/trackview/Trackview.tsx:342
+#: src/trackview/Trackview.tsx:700
 #: src/scheduling/Scheduling.jsx:369
 #: src/scheduling/Scheduling.jsx:374
 #: src/scheduling/Scheduling.jsx:986
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
 #: src/pages/SchedulesView/RangeCard.tsx:107
-#: src/pages/DayView/DayView.tsx:312
+#: src/pages/DayView/DayView.tsx:324
 msgid "Range officer predefined"
 msgstr "Banofficer inte bekräftat"
 
@@ -1261,7 +1301,7 @@ msgstr "Banofficer inte bekräftat"
 msgid "Range officer predefined, not confirmed"
 msgstr "Banofficer fördefinierad, men inte bekräftat"
 
-#: src/trackview/Trackview.tsx:336
+#: src/trackview/Trackview.tsx:339
 #: src/scheduling/Scheduling.jsx:399
 #: src/scheduling/Scheduling.jsx:401
 #: src/scheduling/Scheduling.jsx:974
@@ -1270,7 +1310,7 @@ msgstr "Banofficer fördefinierad, men inte bekräftat"
 #: src/pages/SchedulesView/RangeCard.tsx:105
 #: src/pages/MonthView/MonthView.tsx:54
 #: src/pages/MonthView/MonthView.tsx:55
-#: src/pages/DayView/DayView.tsx:307
+#: src/pages/DayView/DayView.tsx:319
 #: src/lib/components/TableLegends.tsx:14
 msgid "Range officer present"
 msgstr "Banofficer närvarande"
@@ -1318,6 +1358,14 @@ msgstr "Handledare"
 msgid "Recipients"
 msgstr "Mottagare"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:441
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:388
+msgid "Removed on save, with its past bookings."
+msgstr "Tas bort när du sparar, med sina tidigare bokningar."
+
 #: src/pages/SchedulesView/TrackCard.tsx:525
 msgid "Repeat"
 msgstr "Upprepa"
@@ -1338,12 +1386,16 @@ msgstr "Upprepa varje månad"
 msgid "Repeat weekly"
 msgstr "Upprepa varje vecka"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:287
+msgid "Requires a range officer on site"
+msgstr "Kräver banofficer på plats"
+
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusCard.tsx:15
 #: src/DeviceStatusList/DeviceStatusList.tsx:52
 msgid "Reserved"
 msgstr "Reserverad"
 
-#: src/trackview/Trackview.tsx:464
+#: src/trackview/Trackview.tsx:478
 #: src/pages/SchedulesView/TrackCard.tsx:437
 #: src/pages/SchedulesView/CopyPanel.tsx:190
 #: src/pages/SchedulesView/BookingForm.tsx:221
@@ -1377,6 +1429,10 @@ msgstr "Roll"
 msgid "Role is required"
 msgstr "Roll är obligatorisk"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:354
+msgid "Rules"
+msgstr "Regler"
+
 #: src/pages/MonthView/MonthView.tsx:317
 msgid "Sat"
 msgstr "Lör"
@@ -1391,6 +1447,7 @@ msgstr "lördag"
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
 #: src/pages/SchedulesView/TrackCard.tsx:390
 #: src/pages/SchedulesView/RangeCard.tsx:440
+#: src/pages/EditTracksView/TrackEditCard.tsx:572
 msgid "Save"
 msgstr "Spara"
 
@@ -1415,6 +1472,7 @@ msgstr "Spara inställningar"
 
 #: src/pages/SchedulesView/TrackCard.tsx:161
 #: src/pages/SchedulesView/RangeCard.tsx:145
+#: src/pages/EditTracksView/TrackEditCard.tsx:278
 msgid "Saved"
 msgstr "Sparat"
 
@@ -1443,13 +1501,25 @@ msgstr "Schema"
 msgid "Section"
 msgstr "Sektion"
 
-#: src/trackview/Trackview.tsx:436
+#: src/trackview/Trackview.tsx:450
 msgid "Section {number}"
 msgstr "Sektion {number}"
 
-#: src/trackview/Trackview.tsx:395
+#: src/pages/EditTracksView/TrackEditCard.tsx:402
+msgid "Section name"
+msgstr "Sektionens namn"
+
+#: src/trackview/Trackview.tsx:404
 msgid "sections"
 msgstr "sektioner"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:372
+msgid "Sections"
+msgstr "Sektioner"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:61
+msgid "Sections are the parts of a track that bookings take lanes from."
+msgstr "Sektionerna är de delar av banan som bokningarna tar skjutplatser från."
 
 #: src/pages/UserManagement/components/SelectAssociation.tsx:10
 #: src/pages/UserManagement/components/SelectAssociation.tsx:14
@@ -1516,8 +1586,8 @@ msgstr "Skift avvisat"
 msgid "Shift updated"
 msgstr "Skift uppdaterat"
 
-#: src/pages/EditTracksView/EditTracksView.tsx:71
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:105
+#: src/pages/EditTracksView/TrackEditCard.tsx:323
+#: src/pages/EditTracksView/EditTracksView.tsx:170
 msgid "Short description"
 msgstr "Kort beskrivning"
 
@@ -1544,7 +1614,7 @@ msgstr "Uppdatering misslyckades"
 msgid "Something went wrong!"
 msgstr "Något gick fel!"
 
-#: src/trackview/Trackview.tsx:95
+#: src/trackview/Trackview.tsx:96
 msgid "Something went wrong. Please try again later."
 msgstr "Något gick fel. Försök igen senare."
 
@@ -1585,7 +1655,8 @@ msgstr "Sön"
 msgid "Sunday"
 msgstr "söndag"
 
-#: src/trackview/Trackview.tsx:135
+#: src/trackview/Trackview.tsx:136
+#: src/trackview/Trackview.tsx:741
 msgid "Sunset"
 msgstr "Solnedgång"
 
@@ -1651,6 +1722,7 @@ msgid "The link is incorrect or it has expired. Please send a new reset link!"
 msgstr "Länken är felaktig eller så har den gått ut. Skicka en ny återställningslänk, tack!"
 
 #: src/pages/SchedulesView/SchedulesView.tsx:95
+#: src/pages/EditTracksView/EditTracksView.tsx:58
 msgid "The page has unsaved changes. Leave without saving?"
 msgstr "Sidan har osparade ändringar. Lämna utan att spara?"
 
@@ -1671,13 +1743,34 @@ msgstr "Banofficeren är inte på plats, så banhandledaren kan inte markeras n�
 msgid "The saving of the results failed"
 msgstr "Misslyckats att spara resultat"
 
+#: src/pages/EditTracksView/TrackEditCard.tsx:246
+msgid "The section could not be saved."
+msgstr "Sektionen kunde inte sparas."
+
 #: src/pages/SchedulesView/BookingForm.tsx:165
 msgid "The section or the association no longer exists. Reload the page."
 msgstr "Sektionen eller föreningen finns inte längre. Ladda om sidan."
 
+#: src/trackview/Trackview.tsx:678
+msgid "The sun sets at {time}, before the track opens."
+msgstr "Solen går ner kl. {time}, innan banan öppnar."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:144
+msgid "The track could not be added."
+msgstr "Banan kunde inte läggas till."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:522
+msgid "The track could not be deleted."
+msgstr "Banan kunde inte tas bort."
+
 #: src/pages/SchedulesView/TrackCard.tsx:164
+#: src/pages/EditTracksView/TrackEditCard.tsx:276
 msgid "The track could not be saved."
 msgstr "Banan kunde inte sparas."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:204
+msgid "The track gets one section with these lanes; add rules, translations and more sections on its card."
+msgstr "Banan får en sektion med dessa skjutplatser. Regler, översättningar och fler sektioner läggs till på banans kort."
 
 #: src/pages/SchedulesView/BookingForm.tsx:140
 msgid "The track is not free for authority use at that time."
@@ -1687,7 +1780,7 @@ msgstr "Banan är inte ledig för myndighetsbruk vid den tiden."
 msgid "The track status could not be saved."
 msgstr "Banans status kunde inte sparas."
 
-#: src/trackview/Trackview.tsx:113
+#: src/trackview/Trackview.tsx:114
 msgid "This track has no schedule for the selected day."
 msgstr "Banan har inget schema för den valda dagen."
 
@@ -1717,7 +1810,7 @@ msgstr "Idag"
 msgid "TODAY"
 msgstr "IDAG"
 
-#: src/trackview/Trackview.tsx:243
+#: src/trackview/Trackview.tsx:246
 msgid "Track"
 msgstr "Bana"
 
@@ -1725,29 +1818,21 @@ msgstr "Bana"
 msgid "Track {number}"
 msgstr "Bana {number}"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:53
-msgid "Track added successfully"
-msgstr "Rata tillagd"
-
 #: src/scheduling/Scheduling.jsx:604
 msgid "Track closed"
 msgstr "Bana stängd"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:90
-msgid "Track deleted successfully"
-msgstr "Bana borttagen"
-
-#: src/pages/DayView/DayView.tsx:273
+#: src/pages/DayView/DayView.tsx:275
 #: src/lib/components/TableLegends.tsx:46
 #: src/lib/components/TableLegends.tsx:48
 msgid "Track has additional information"
 msgstr "Ytterligare information på banan"
 
-#: src/trackview/Trackview.tsx:112
+#: src/trackview/Trackview.tsx:113
 msgid "Track not found"
 msgstr "Banan hittades inte"
 
-#: src/trackview/Trackview.tsx:409
+#: src/trackview/Trackview.tsx:418
 #: src/pages/SchedulesView/TrackCard.tsx:223
 msgid "Track officer present"
 msgstr "Banhandledare närvarande"
@@ -1761,22 +1846,17 @@ msgstr "Banhandledarnas närvaro markeras på surfplattan. Här ställer du in b
 msgid "Track status"
 msgstr "Banans status"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:66
-msgid "Track updated successfully"
-msgstr "Bana uppdaterad"
-
-#: src/trackview/Trackview.tsx:297
+#: src/trackview/Trackview.tsx:300
 #: src/pages/SchedulesView/SchedulesView.tsx:163
-#: src/pages/EditTracksView/EditTracksView.tsx:64
-#: src/pages/DayView/DayView.tsx:116
+#: src/pages/DayView/DayView.tsx:117
 msgid "Tracks"
 msgstr "Banor"
 
-#: src/trackview/Trackview.tsx:361
+#: src/trackview/Trackview.tsx:364
 msgid "Tracks can be used during opening hours."
 msgstr "Banorna kan användas under öppettiderna."
 
-#: src/trackview/Trackview.tsx:362
+#: src/trackview/Trackview.tsx:365
 msgid "Tracks can be used once the range officer arrives."
 msgstr "Banorna kan användas när banofficeren har anlänt."
 
@@ -1803,6 +1883,8 @@ msgstr "Påminnelse om obekräftat skift"
 
 #: src/pages/SchedulesView/TrackCard.tsx:382
 #: src/pages/SchedulesView/RangeCard.tsx:432
+#: src/pages/EditTracksView/TrackEditCard.tsx:396
+#: src/pages/EditTracksView/TrackEditCard.tsx:564
 msgid "Undo"
 msgstr "Ångra"
 
@@ -1812,6 +1894,7 @@ msgstr "Omarkerade platser"
 
 #: src/pages/SchedulesView/TrackCard.tsx:370
 #: src/pages/SchedulesView/RangeCard.tsx:421
+#: src/pages/EditTracksView/TrackEditCard.tsx:551
 msgid "Unsaved changes"
 msgstr "Osparade ändringar"
 
@@ -1854,7 +1937,7 @@ msgstr "Användare ska inte minskas. Vill du verkligen minska antalet användare
 msgid "Values cannot be negative"
 msgstr "Värden kan inte vara negativa"
 
-#: src/trackview/Trackview.tsx:235
+#: src/trackview/Trackview.tsx:238
 #: src/lib/components/ViewChanger.jsx:29
 msgid "Views"
 msgstr "Vyer"
@@ -1891,7 +1974,7 @@ msgstr "Ons"
 msgid "Wednesday"
 msgstr "onsdag"
 
-#: src/trackview/Trackview.tsx:237
+#: src/trackview/Trackview.tsx:240
 #: src/pages/MonthView/MonthView.tsx:359
 #: src/lib/components/ViewChanger.jsx:42
 msgid "Week"

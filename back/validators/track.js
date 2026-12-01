@@ -23,6 +23,19 @@ function validatorAdditions(validator, opts) {
   return validator;
 }
 
+/** An optional translation of up to `max` characters; may be empty. */
+function translation(name, max) {
+  return function translationValidation(requestObject, ...opts) {
+    const validator = requestObject(name)
+      .isString()
+      .withMessage('must be a string')
+      .isLength({ max })
+      .withMessage(`must be at most ${max} characters`);
+
+    return validatorAdditions(validator, opts);
+  };
+}
+
 const fields = {
   track_id: function idValidation(requestObject, ...opts) {
     const validator = requestObject('track_id')
@@ -81,6 +94,41 @@ const fields = {
 
     return validatorAdditions(validator, opts);
   }
+
+  // Swedish and English texts (#462); empty falls back to the Finnish.
+  , description_sv: translation('description_sv', 255)
+  , description_en: translation('description_en', 255)
+  , short_description_sv: translation('short_description_sv', 25)
+  , short_description_en: translation('short_description_en', 25)
+
+  // Lanes of a new track's first section (#462): every track has one.
+  , lane_count: function laneCountValidation(requestObject, ...opts) {
+    const validator = requestObject('lane_count')
+      .isInt({ min: 1, max: 1000 })
+      .withMessage('must be a whole number of lanes, 1 to 1000')
+      .toInt();
+
+    return validatorAdditions(validator, opts);
+  }
+
+  // Standing rules (B8, #455).
+  , only_22lr: function only22lrValidation(requestObject, ...opts) {
+    const validator = requestObject('only_22lr')
+      .isBoolean()
+      .withMessage('must be a boolean')
+      .toBoolean(true /* strict mode */);
+
+    return validatorAdditions(validator, opts);
+  }
+
+  , daylight_only: function daylightOnlyValidation(requestObject, ...opts) {
+    const validator = requestObject('daylight_only')
+      .isBoolean()
+      .withMessage('must be a boolean')
+      .toBoolean(true /* strict mode */);
+
+    return validatorAdditions(validator, opts);
+  }
 };
 
 function handleValidationErrors(request, response, next) {
@@ -118,7 +166,14 @@ module.exports = {
     fields.description(body, 'exists'),
     fields.short_description(body, 'exists'),
     fields.range_id(body, 'exists'),
+    fields.lane_count(body, 'exists'),
     fields.requires_range_officer(body, 'optional'),
+    fields.only_22lr(body, 'optional'),
+    fields.daylight_only(body, 'optional'),
+    fields.description_sv(body, 'optional'),
+    fields.description_en(body, 'optional'),
+    fields.short_description_sv(body, 'optional'),
+    fields.short_description_en(body, 'optional'),
     handleValidationErrors,
     function storeCreationRequest(request, response, next) {
       response.locals.query = matchedData(request, { locations: ['body'] });
@@ -131,6 +186,12 @@ module.exports = {
     fields.description(body, 'optional'),
     fields.short_description(body, 'optional'),
     fields.requires_range_officer(body, 'optional'),
+    fields.only_22lr(body, 'optional'),
+    fields.daylight_only(body, 'optional'),
+    fields.description_sv(body, 'optional'),
+    fields.description_en(body, 'optional'),
+    fields.short_description_sv(body, 'optional'),
+    fields.short_description_en(body, 'optional'),
     handleValidationErrors,
     function storeUpdateRequest(request, response, next) {
       response.locals.id = matchedData(request, { locations: ['params'] });
