@@ -152,7 +152,7 @@ describe('back/mailer.js', () => {
 
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: 'You have been assigned a supervision shift.\n\nUudet vuorot:\n2.6.2026\n15.6.2026',
+          text: 'You have been assigned a supervision shift.\n2.6.2026\n15.6.2026',
         })
       );
     });
@@ -165,7 +165,7 @@ describe('back/mailer.js', () => {
 
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: 'Your supervision shift was cancelled.\n\nPerutut vuorot:\n4.7.2026',
+          text: 'Your supervision shift was cancelled.\n4.7.2026',
         })
       );
     });
@@ -402,7 +402,7 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
           to: 'multi@example.com',
-          text: 'Your supervision shift was updated.\n\nMuutetut vuorot:\n10.8.2026\n20.8.2026',
+          text: 'Your supervision shift was updated.\n10.8.2026\n20.8.2026',
         })
       );
     });
@@ -419,7 +419,7 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
           to: 'multi@example.com',
-          text: 'You have been assigned a supervision shift.\n\nUudet vuorot:\n1.9.2026\n5.9.2026',
+          text: 'You have been assigned a supervision shift.\n1.9.2026\n5.9.2026',
         })
       );
     });

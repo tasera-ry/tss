@@ -197,14 +197,14 @@ const sendPending = async () => {
 };
 
 // Adds the dates to the end of the message, one date per line.
-const addDates = (text, opts, heading) => {
+const addDates = (text, opts) => {
   if (!text) {
     return text;
   }
   if (!opts || !Array.isArray(opts.dates) || opts.dates.length === 0) {
     return text;
   }
-  return text + '\n\n' + heading + '\n' + opts.dates.join('\n');
+  return text + '\n' + opts.dates.join('\n');
 };
 
 const getText = (message, opts, emailSettings) => {
@@ -215,13 +215,13 @@ const getText = (message, opts, emailSettings) => {
   console.log("Mailer: getText message:", message)
   switch (message) {
     case 'assigned':
-      text = addDates(emailSettings.assignedMsg, options, 'Uudet vuorot:');
+      text = addDates(emailSettings.assignedMsg, options);
       break;
     case 'update':
-      text = addDates(emailSettings.updateMsg, options, 'Muutetut vuorot:');;
+      text = addDates(emailSettings.updateMsg, options);
       break;
     case 'cancelled':
-      text = addDates(emailSettings.cancelledMsg, options, 'Perutut vuorot:');
+      text = addDates(emailSettings.cancelledMsg, options);
       break;
     case 'reminder':
       text = emailSettings.reminderMsg;
