@@ -3,10 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from 'react-query';
 
 import api from '@/api/api';
-import type {
-  ApiReservation,
-  ApiSection,
-} from '@/trackview/trackViewPlaceholder';
+import type { ApiReservation, ApiSection } from '@/trackview/trackViewData';
 import { usePositionName } from '@/trackview/useTrackName';
 
 type BookingType = 'private_event' | 'official';

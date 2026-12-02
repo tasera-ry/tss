@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from 'react-query';
 
 import api from '@/api/api';
-import { formatTime, toMinutes } from '@/trackview/trackViewPlaceholder';
+import { formatTime, toMinutes } from '@/trackview/trackViewData';
 import { MonthCalendar } from './MonthCalendar';
 import type { RangeSettings } from './RangeCard';
 

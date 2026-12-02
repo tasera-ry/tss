@@ -153,6 +153,21 @@ describe('Weekview', () => {
     ).toHaveLength(1);
   });
 
+  it('marks days with bookings', async () => {
+    vi.mocked(getSchedulingWeek).mockResolvedValue(
+      buildWeek('2026-10-12', (day) =>
+        day.date === '2026-10-13' ? { hasReservations: true } : {},
+      ),
+    );
+    await renderAt('2026-10-14');
+
+    expect(
+      await screen.findAllByRole('button', {
+        name: 'Tracks have bookings on this day',
+      }),
+    ).toHaveLength(1);
+  });
+
   it('lists every track notice of the day in a dialog', async () => {
     vi.mocked(getSchedulingWeek).mockResolvedValue(
       buildWeek('2026-10-12', (day) =>

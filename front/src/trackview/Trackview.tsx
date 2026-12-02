@@ -15,7 +15,7 @@ import { useQuery } from 'react-query';
 import { JumpToCurrent } from '@/utils/Utils';
 import api from '../api/api';
 import css from './Trackview.module.scss';
-import { formatTime, toTrackViewDay } from './trackViewPlaceholder';
+import { formatTime, toTrackViewDay } from './trackViewData';
 import type {
   LaneSection,
   RangeOfficerState,
@@ -34,10 +34,6 @@ import { usePositionName, useTrackName } from './useTrackName';
  * Read-only by design: over a thousand members only ever look at this. Creating
  * and editing reservations is an association and admin task and belongs in the
  * scheduling view.
- *
- * Notes and the range officer exception still come from
- * `trackViewPlaceholder`; everything else is live data. The backend work left is
- * listed at the top of that file.
  */
 export function Trackview() {
   const { t } = useLingui();
