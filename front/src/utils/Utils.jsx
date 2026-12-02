@@ -105,6 +105,7 @@ export const updateRangeSupervision = async (
   rsScheduled,
   association,
   arrivalTime,
+  isNewReservation = false,
 ) => {
   const failureText = 'general range supervision failure: Error: ';
   if (rsId === null || srsId === null)
@@ -129,7 +130,7 @@ export const updateRangeSupervision = async (
     }
 
     try {
-      await api.addRangeSupervision(srsId, rangeStatus, association);
+      await api.addRangeSupervision(srsId, rangeStatus, association, isNewReservation);
       return true;
     } catch (err) {
       return `${failureText} not scheduled superv fail`;

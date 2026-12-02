@@ -825,6 +825,7 @@ function Scheduling() {
         rangeSupervisionScheduled,
         rangeSupervisorId,
         arrivalTime,
+        scheduledRangeSupervisionMethod === 'POST',
       );
       if (rangeSupervisionRes !== true) {
         throw new Error(rangeSupervisionRes);

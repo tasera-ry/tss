@@ -81,7 +81,32 @@ const controller = {
   },
 
   create: async function createSupervision(request, response) {
-    // The "assigned" email is sent from reservation.js
+    try {
+      const created = Array.isArray(response.locals.queryResult)
+        ? response.locals.queryResult[0]
+        : response.locals.queryResult;
+
+      const scheduleId =
+        (created && created.scheduled_range_supervision_id) ||
+        (request.body && request.body.scheduled_range_supervision_id);
+      const association = request.body && request.body.association;
+      const supervisor =
+        (created && created.range_supervisor) ||
+        (request.body && request.body.range_supervisor);
+
+      if (
+        request.body &&
+        request.body.isNewReservation &&
+        association &&
+        supervisor === 'not confirmed' &&
+        scheduleId
+      ) {
+        email('assigned', association, { scheduleId });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+
     return response
       .status(201)
       .send(response.locals.queryResult);

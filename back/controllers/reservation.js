@@ -3,32 +3,7 @@ const { email } = require('../mailer');
 const root = path.join(__dirname, '..');
 const middlewares = require(path.join(root, 'middlewares'));
 const validators = require(path.join(root, 'validators'));
-const moment = require('moment');
 const knex = require('../knex/knex');
-
-// Returns the supervision date, or undefined if it can not be found.
-// The format can be given as the second parameter.
-async function getSupervisionDate(scheduleId, format = 'D.M.YYYY') {
-  try {
-    const rows = await knex
-      .from('scheduled_range_supervision')
-      .leftJoin(
-        'range_reservation',
-        'scheduled_range_supervision.range_reservation_id',
-        'range_reservation.id'
-      )
-      .select('range_reservation.date')
-      .where({ 'scheduled_range_supervision.id': scheduleId });
-
-    if (rows.length > 0 && rows[0].date) {
-      return moment(rows[0].date).format(format);
-    }
-    console.log('No supervision date found for id:', scheduleId);
-  } catch (error) {
-    console.log(error);
-  }
-  return undefined;
-}
 
 async function createReservation(request, response) {
   return response
@@ -57,36 +32,51 @@ async function readReservationStrict(request, response) {
 }
 
 async function updateReservation(request, response) {
-  if (request.body && (request.body.supervisor || request.body.originalSupervisor)) {
-    // Options for the emails. scheduleId must be a plain number, not an object.
-    const emailOptions = { reservationId: request.params.id };
-    if (request.body.scheduleId) {
-      emailOptions.scheduleId = request.body.scheduleId;
-      const date = await getSupervisionDate(request.body.scheduleId);
-      if (date) {
-        emailOptions.dates = [date];
-      }
-    }
+  try {
+    if (
+      request.body &&
+      request.body.scheduleId &&
+      (request.body.supervisor !== undefined || request.body.originalSupervisor !== undefined)
+    ) {
+      const existingSchedule = await knex('scheduled_range_supervision')
+        .select('association_id')
+        .where({ id: request.body.scheduleId })
+        .first();
+      const previousSupervisor = existingSchedule ? existingSchedule.association_id : null;
+      const newSupervisor = request.body.supervisor || null;
 
-    // send update email to supervisor associations
-    if (request.body.originalSupervisor !== request.body.supervisor) {
-      // notify new supervisor about assigned supervision
-      if (request.body.supervisor) {
-        email('assigned', request.body.supervisor, emailOptions);
+      if (newSupervisor || previousSupervisor) {
+        const emailOptions = {
+          reservationId: request.params.id,
+          scheduleId: request.body.scheduleId,
+        };
+
+        // send update email to supervisor associations
+        if (Number(previousSupervisor) !== Number(newSupervisor)) {
+          // notify new supervisor about assigned supervision
+          if (newSupervisor) {
+            email('assigned', newSupervisor, emailOptions);
+          }
+          // notify old supervisor that their supervision cancelled
+          if (previousSupervisor) {
+            email('cancelled', previousSupervisor, emailOptions);
+          }
+        } else if (newSupervisor) {
+          // if supervisor was not changed
+          email('update', newSupervisor, emailOptions);
+        }
       }
-      // notify old supervisor that their supervision cancelled
-      if (request.body.originalSupervisor) {
-        email('cancelled', request.body.originalSupervisor, emailOptions);
-      }
-    } else if (request.body.supervisor) {
-      // if supervisor was not changed
-      email('update', request.body.supervisor, emailOptions);
     }
+  } catch (error) {
+    // The reservation is already saved, so an email problem must not break the response
+    console.error('Error when sending the reservation emails:', error);
   }
+
   return response
     .status(204)
     .send();
 }
+
 
 async function deleteReservation(request, response) {
 
