@@ -4,8 +4,8 @@ const { checkSchema, validationResult, matchedData } = require('express-validato
 const checkEmailMessage = (allowedVars) => {
   return (value) => {
     return new Promise((resolve, reject) => {
-      if (!value) {
-        return resolve();
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        return reject();
       }
       const matches = value.match(/{(.*?)}/g) || [];
       matches.forEach(match => {

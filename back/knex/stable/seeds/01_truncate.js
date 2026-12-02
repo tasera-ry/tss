@@ -5,6 +5,7 @@ exports.seed = function (knex) {
     return knex(table).del();
   }
 
+  const truncatePendingEmails = _.partial(truncate, 'pending_emails');
   const truncateTrackHistory = _.partial(truncate, 'track_supervision_history');
   const truncateTrackSupervision = _.partial(truncate, 'track_supervision');
   const truncateRangeHistory = _.partial(truncate, 'range_supervision_history');
@@ -17,7 +18,8 @@ exports.seed = function (knex) {
   const truncateUser = _.partial(truncate, 'user');
   const trunucateDevices = _.partial(truncate, 'devices');
 
-  return truncateTrackHistory()
+  return truncatePendingEmails()
+    .then(truncateTrackHistory)
     .then(truncateRangeHistory)
     .then(truncateTrackSupervision)
     .then(truncateRangeSupervision)

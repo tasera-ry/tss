@@ -34,6 +34,14 @@ const findDates = async ({ scheduleIds, reservationId }) => {
   }
 };
 
+// Returns the schedule ids of the options as an array:
+// scheduleIds if given, otherwise [scheduleId], otherwise an empty array
+const getScheduleIds = (options) => {
+  if (options && Array.isArray(options.scheduleIds) && options.scheduleIds.length > 0) {
+    return options.scheduleIds;
+  }
+  return options && options.scheduleId ? [options.scheduleId] : [];
+};
 
 /**
  * Function sends or queues an email based on the emailsettings.
@@ -67,14 +75,7 @@ const email = async (messageType, key, opts) => {
     }
 
     const options = { ...(opts || {}) };
-    const hasDates = Array.isArray(options.dates) && options.dates.length > 0;
-    if (['assigned', 'update', 'cancelled'].includes(messageType) && !hasDates) {
-      const scheduleIds = options.scheduleIds || (options.scheduleId ? [options.scheduleId] : []);
-      options.dates = await findDates({ scheduleIds, reservationId: options.reservationId });
-      if (options.dates.length === 0) {
-        console.log('email: no dates found for', JSON.stringify({ scheduleIds, reservationId: options.reservationId }));
-      }
-    }
+    const scheduleIds = getScheduleIds(options);
 
     switch (messageType) {
       case 'reminder':
@@ -82,18 +83,20 @@ const email = async (messageType, key, opts) => {
         sendEmail(getText(messageType, options, emailSettings), emailAddress, emailSettings);
         break;
       default:
-        const scheduleIds = Array.isArray(opts && opts.scheduleIds) && opts.scheduleIds.length > 0
-          ? opts.scheduleIds
-          : (opts && opts.scheduleId ? [opts.scheduleId] : []);
-
-        if (emailSettings.shouldQueue === 'true' && opts && opts.scheduleId) {
+        if (emailSettings.shouldQueue === 'true' && scheduleIds.length > 0) {
           // add to pending emails
           for (const scheduleId of scheduleIds) {
             await services.pendingEmails.add(messageType, key, scheduleId);
           }
-
         } else {
           // send directly
+          const hasDates = Array.isArray(options.dates) && options.dates.length > 0;
+          if (['assigned', 'update', 'cancelled'].includes(messageType) && !hasDates) {
+            options.dates = await findDates({ scheduleIds, reservationId: options.reservationId });
+            if (options.dates.length === 0) {
+              console.log('email: no dates found for', JSON.stringify({ scheduleIds, reservationId: options.reservationId }));
+            }
+          }
           sendEmail(getText(messageType, options, emailSettings), emailAddress, emailSettings);
         }
     }
@@ -150,10 +153,12 @@ const sendPending = async () => {
       const total = emailInfo[outerKey].total;
       const last = emailInfo[outerKey].last;
 
-      const dates = emailInfo[outerKey].dates
-        .filter(date => date.isValid())
-        .sort((a, b) => a.valueOf() - b.valueOf())
-        .map(date => date.format('D.M.YYYY'));
+      const dates = [...new Set(
+        emailInfo[outerKey].dates
+          .filter(date => date.isValid())
+          .sort((a, b) => a.valueOf() - b.valueOf())
+          .map(date => date.format('D.M.YYYY'))
+      )];
 
       // Counts are stored under the message type names, so this is true when
       // every pending message of the user has the same type

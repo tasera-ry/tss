@@ -7,6 +7,7 @@ exports.seed = async function (knex) {
 		ora.promise(promise, `Truncate ${table}`);
 		return await promise;
 	};
+	await truncate('pending_emails');
 	await truncate('track_supervision_history');
 	await truncate('track_supervision');
 	await truncate('range_supervision');

@@ -22,7 +22,7 @@ const model = {
     return await knex('pending_emails').truncate();
   },
   add: async function queueEmail(message, key, scheduleId) {
-    await knex('pending_emails').del().where({ schedule_id: scheduleId });
+    await knex('pending_emails').del().where({ user_id: key, schedule_id: scheduleId });
     await knex('pending_emails').insert({ user_id: key, message_type: message, schedule_id: scheduleId });
   }
 };
