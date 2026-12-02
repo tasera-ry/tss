@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from 'react-query';
 
 import api from '@/api/api';
-import type { ApiSection } from '@/trackview/trackViewPlaceholder';
+import type { ApiSection } from '@/trackview/trackViewData';
 
 /** A track as GET /api/track returns it, as far as this page edits it. */
 export interface ApiTrack {

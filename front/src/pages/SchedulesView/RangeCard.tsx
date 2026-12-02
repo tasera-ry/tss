@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from 'react-query';
 
 import api from '@/api/api';
-import { formatTime, toMinutes } from '@/trackview/trackViewPlaceholder';
+import { formatTime, toMinutes } from '@/trackview/trackViewData';
 import { RangeCopyPanel } from './RangeCopyPanel';
 import type { ApiScheduleDay, Association } from './types';
 

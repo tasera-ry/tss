@@ -6,7 +6,7 @@ import {
   formatTime,
   toMinutes,
   toTrackViewDay,
-} from './trackViewPlaceholder';
+} from './trackViewData';
 
 describe('time helpers', () => {
   it('parses the time strings the API returns', () => {

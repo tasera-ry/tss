@@ -9,7 +9,7 @@ import {
   type ApiReservation,
   formatTime,
   toMinutes,
-} from '@/trackview/trackViewPlaceholder';
+} from '@/trackview/trackViewData';
 import { MonthCalendar } from './MonthCalendar';
 
 interface Conflict {

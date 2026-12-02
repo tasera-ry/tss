@@ -4,9 +4,8 @@
  * This file is the contract between frontend and backend for issues #419, #420
  * and #421. Sections, lane counts and time segments are built from
  * `GET /api/track-section` and `GET /api/track-reservation` (tables
- * `track_section` and `track_reservation`); what the backend does not provide
- * yet is filled in by `trackViewPlaceholder.ts`. The shapes here are what the
- * frontend expects.
+ * `track_section` and `track_reservation`), mapped in `trackViewData.ts`. The
+ * shapes here are what the frontend expects.
  *
  * Deliberately not reusing `src/types.ts` — its `Track` types every field as
  * `null`, which only compiles because strict mode is off.
@@ -102,8 +101,7 @@ export interface TrackDetail {
    *
    * Modelled as a property of the track rather than as a check on its id,
    * because an id check would be silently wrong the moment tracks are renamed
-   * or reordered. The backend should carry this as a column; until then it is
-   * set in trackViewPlaceholder.ts.
+   * or reordered. Stored as track.requires_range_officer, set on Edit tracks.
    */
   requiresRangeOfficer: boolean;
   /** Whether the track is daylight-only; controls sunset shading. */
@@ -145,7 +143,7 @@ export interface TrackViewDay {
  * show what will be open, and the view says the officer is still to arrive
  * (see awaitingRangeOfficer). Raised in review of #453.
  *
- * BACKEND(B10): enforce the rule on write; keep this as the display rule.
+ * The server enforces the same rule on write (B10, back/models/trackSupervision.js).
  */
 export type UnavailableReason = 'noRangeOfficer' | 'noTrackOfficer' | null;
 
