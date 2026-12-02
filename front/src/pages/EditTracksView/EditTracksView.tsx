@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from 'react-query';
 import { Prompt } from 'react-router-dom';
 
 import api from '@/api/api';
-import type { ApiSection } from '@/trackview/trackViewPlaceholder';
+import type { ApiSection } from '@/trackview/trackViewData';
 import { validateLogin } from '@/utils/Utils';
 import { type ApiTrack, TrackEditCard } from './TrackEditCard';
 

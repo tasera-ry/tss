@@ -2,7 +2,7 @@ import {
   formatTime,
   toMinutes,
   toTrackViewDay,
-} from '@/trackview/trackViewPlaceholder';
+} from '@/trackview/trackViewData';
 import {
   type TrackDetail,
   type TrackViewDay,
@@ -150,14 +150,20 @@ function TrackList({
 }) {
   return (
     <div className={classes(css.tracksGrid)}>
-      {tracks.map((track, i) => (
-        <TrackBox
-          key={track.id}
-          track={track}
-          status={cardStatus(day, day.tracks[i])}
-          date={date}
-        />
-      ))}
+      {tracks.map((track) => {
+        // By id, not position (#510): the order can change.
+        const detail = day.tracks.find((t) => t.id === track.id);
+        return (
+          detail && (
+            <TrackBox
+              key={track.id}
+              track={track}
+              status={cardStatus(day, detail)}
+              date={date}
+            />
+          )
+        );
+      })}
     </div>
   );
 }

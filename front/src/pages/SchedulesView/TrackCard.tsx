@@ -11,7 +11,7 @@ import {
   type ApiSection,
   formatTime,
   toMinutes,
-} from '@/trackview/trackViewPlaceholder';
+} from '@/trackview/trackViewData';
 import { usePositionName, useTrackName } from '@/trackview/useTrackName';
 import { BookingForm } from './BookingForm';
 import { CopyPanel } from './CopyPanel';

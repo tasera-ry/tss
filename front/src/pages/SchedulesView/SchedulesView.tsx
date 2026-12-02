@@ -10,10 +10,7 @@ import { useQuery } from 'react-query';
 import { Prompt, useHistory, useParams } from 'react-router-dom';
 
 import api from '@/api/api';
-import type {
-  ApiReservation,
-  ApiSection,
-} from '@/trackview/trackViewPlaceholder';
+import type { ApiReservation, ApiSection } from '@/trackview/trackViewData';
 import { validateLogin } from '@/utils/Utils';
 import { MonthCalendar } from './MonthCalendar';
 import { RangeCard } from './RangeCard';

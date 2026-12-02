@@ -1,28 +1,14 @@
 /**
- * Placeholder data layer for the redesigned track view.
+ * Data layer for the redesigned views (day, track, schedules): maps the live
+ * payloads onto the types in `trackViewTypes.ts`. Nothing is invented here
+ * any more (#510): the day comes from `GET /api/datesupreme/:date`, sections
+ * from `GET /api/track-section`, reservations from
+ * `GET /api/track-reservation?date=`, and each track's rules
+ * (requires_range_officer, only_22lr, daylight_only) are columns of `track`,
+ * edited on the Edit tracks page (#462). Tracks are matched by id, never by
+ * position or name.
  *
- * PURPOSE: everything the redesign needs that the backend does not yet provide is
- * invented here, in one file, behind the types in `trackViewTypes.ts`. Real fields
- * from `GET /api/datesupreme/:date` are mapped through untouched. Sections, lane
- * counts and part-day reservations (#420, #421; B1–B5) are real too, from
- * `GET /api/track-section` and `GET /api/track-reservation?date=`.
- *
- * ============================================================================
- * BACKEND WORK NEEDED — what is left. Each item is tagged where it is faked,
- * so `grep -rn "BACKEND(" src/trackview` finds every site. When an item lands,
- * replace the tagged code with the real field and delete the tag; when all
- * have landed, delete this file.
- *
- *   B10 The supervisor rule enforced on write: "track officer present" must
- *       not be settable while the range officer is away, except on tracks
- *       with requires_range_officer = false. Today nothing stops the
- *       combination, so the view derives availability itself; see
- *       unavailableReason() in trackViewTypes.ts. This is the one item that is
- *       not purely additive.
- * ============================================================================
- *
- * Nothing here writes. The view is read-only; creating reservations is an admin
- * task and belongs in the scheduling view.
+ * Nothing here writes.
  */
 
 import type {
@@ -275,7 +261,7 @@ export function toTrackViewDay(
   const open = toMinutes(api.open) ?? 10 * 60;
   const close = toMinutes(api.close) ?? 19 * 60;
 
-  const tracks: TrackDetail[] = (api.tracks ?? []).map((track, index) => ({
+  const tracks: TrackDetail[] = (api.tracks ?? []).map((track) => ({
     id: track.id,
     name: track.name,
     description: track.description ?? '',
@@ -284,7 +270,7 @@ export function toTrackViewDay(
     shortDescription: track.short_description ?? '',
     notice: track.notice ?? null,
     officer: toTrackOfficer(track.trackSupervision),
-    // B7 (#464): false only for track 6; missing counts as required.
+    // B7 (#464): set per track on Edit tracks; missing counts as required.
     requiresRangeOfficer: track.requires_range_officer !== false,
     daylightOnly: track.daylight_only ?? false,
     sections: buildSections(

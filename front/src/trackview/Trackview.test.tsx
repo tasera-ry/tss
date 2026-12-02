@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import testUtils from '../_TestUtils/TestUtils';
 import api from '../api/api';
 import { Trackview } from './Trackview';
-import type { ApiReservation, ApiSection } from './trackViewPlaceholder';
+import type { ApiReservation, ApiSection } from './trackViewData';
 
 vi.mock('../api/api');
 vi.mock('react-router-dom', async (originalImport) => {
