@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
@@ -10,6 +11,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  Tooltip,
 } from '@mui/material';
 import classNames from 'classnames';
 import moment from 'moment';
@@ -327,6 +329,8 @@ function DayItem({
     (track) => track.notice != null && track.notice !== '',
   );
   const hasNotice = notices.length > 0;
+  const hasReservations = !!day?.hasReservations;
+  const buttons = Number(hasNotice) + Number(hasReservations);
 
   const time = day ? formatTime(getArrivingAt(day), i18n.locale) : '';
   const arrival =
@@ -347,8 +351,8 @@ function DayItem({
   return (
     <li className={css.dayItem}>
       {todayMarker}
-      {/* The notice button sits over the card, outside its link: a button
-          cannot be inside a link. */}
+      {/* The notice and bookings buttons sit over the card, outside its link:
+          a button cannot be inside a link. */}
       <div className={css.cardWrap}>
         <Link
           to={`/dayview/${dateString}`}
@@ -360,7 +364,13 @@ function DayItem({
             isPast && css.past,
           )}
         >
-          <span className={classNames(css.dayHead, hasNotice && css.hasNotice)}>
+          <span
+            className={classNames(
+              css.dayHead,
+              buttons === 1 && css.hasButton,
+              buttons === 2 && css.hasTwoButtons,
+            )}
+          >
             <span className={css.weekdayRow}>
               <span className={css.weekday}>{weekdayLabel}</span>
             </span>
@@ -374,16 +384,34 @@ function DayItem({
             </span>
           </span>
         </Link>
-        {hasNotice && (
-          <button
-            type="button"
-            className={css.noticeButton}
-            aria-label={`${t`Notices for the day`}, ${weekdayLabel} ${dateLabel}`}
-            aria-haspopup="dialog"
-            onClick={() => setNoticesOpen(true)}
-          >
-            <InfoOutlinedIcon className={css.noticeIcon} />
-          </button>
+        {buttons > 0 && (
+          <span className={css.headButtons}>
+            {hasReservations && (
+              // Shows its text on hover, focus and tap: the card is a link,
+              // so the details are in the track view.
+              <Tooltip
+                title={t`Tracks have bookings on this day`}
+                enterTouchDelay={0}
+                leaveTouchDelay={3000}
+                arrow
+              >
+                <button type="button" className={css.headButton}>
+                  <EventNoteOutlinedIcon className={css.noticeIcon} />
+                </button>
+              </Tooltip>
+            )}
+            {hasNotice && (
+              <button
+                type="button"
+                className={css.headButton}
+                aria-label={`${t`Notices for the day`}, ${weekdayLabel} ${dateLabel}`}
+                aria-haspopup="dialog"
+                onClick={() => setNoticesOpen(true)}
+              >
+                <InfoOutlinedIcon className={css.noticeIcon} />
+              </button>
+            )}
+          </span>
         )}
       </div>
       {noticesOpen && (
@@ -402,7 +430,7 @@ function DayItem({
  * two levels down (day view, then track view); members asked from the week
  * view should not have to open each track to find them.
  */
-function NoticesDialog({
+export function NoticesDialog({
   title,
   tracks,
   onClose,

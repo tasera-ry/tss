@@ -1,7 +1,7 @@
 import { TestProviders } from '@/_TestUtils/TestProvides';
 import testUtils from '@/_TestUtils/TestUtils';
 import api from '@/api/api';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { HashRouter as Router, useParams } from 'react-router-dom';
 import { Dayview } from './DayView';
 
@@ -243,6 +243,22 @@ describe('testing Dayview component', () => {
       'href',
       expect.stringMatching(/\/trackview\/.*\/Rata(%20| )2$/),
     );
+  });
+
+  it("opens a track's notice from its info button", async () => {
+    const day = dayWith('present', ['present']);
+    await renderDayview({
+      ...day,
+      tracks: day.tracks.map((track, i) =>
+        i === 0 ? { ...track, notice: 'Kilpailu klo 12' } : track,
+      ),
+    });
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Track has additional information, Shooting Track 0',
+      }),
+    );
+    expect(await screen.findByText('Kilpailu klo 12')).toBeInTheDocument();
   });
 
   it('shows the range officer arrival time in the banner', async () => {

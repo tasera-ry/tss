@@ -18,7 +18,7 @@ import InfoIcon from '@mui/icons-material/InfoOutlined';
 import CircularProgress from '@mui/material/CircularProgress';
 import classNames from 'classnames';
 import moment from 'moment';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from 'react-query';
 import { Link, useHistory, useParams } from 'react-router-dom';
 
@@ -29,6 +29,7 @@ import { ViewChanger } from '@/lib/components/ViewChanger';
 import { useLocalized } from '@/lib/useLocalized';
 import { JumpToCurrent } from '@/utils/Utils';
 import { DeviceStatusList } from '../../DeviceStatusList/DeviceStatusList';
+import { NoticesDialog } from '../WeekView/WeekView';
 
 import css from './DayView.module.scss';
 
@@ -211,6 +212,8 @@ function TrackBox({
   const { t } = useLingui();
   const trackName = useTrackName();
   const localized = useLocalized();
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  const hasNotice = !!track.notice && track.notice.length > 0;
 
   const { statusClass, borderClass, statusText, icon } = useMemo(() => {
     switch (status.kind) {
@@ -271,37 +274,53 @@ function TrackBox({
   const link = `/trackview/${date}/${track.name}`;
 
   return (
-    <Link to={link} className={classes(css.trackCard, borderClass)}>
-      <div className={classes(css.trackDetails)}>
-        <div className={classes(css.trackHeader)}>
-          <span className={classes(css.bold)}>{trackName(track.name)}</span>
-          {track.notice && track.notice.length > 0 && (
-            <InfoIcon
-              className={css.infoIcon}
-              titleAccess={t`Track has additional information`}
-            />
-          )}
+    // The notice button sits over the card, outside its link: a button
+    // cannot be inside a link. As in the week view.
+    <div className={css.cardWrap}>
+      <Link to={link} className={classes(css.trackCard, borderClass)}>
+        <div className={classes(css.trackDetails)}>
+          <div className={classes(css.trackHeader, hasNotice && css.hasNotice)}>
+            <span className={classes(css.bold)}>{trackName(track.name)}</span>
+          </div>
+          <div className={classes(css.trackDesc)}>
+            {/* The card is compact: the short description, as in the old day view. */}
+            {localized(
+              track.short_description,
+              track.short_description_sv,
+              track.short_description_en,
+            ) ||
+              localized(
+                track.description,
+                track.description_sv,
+                track.description_en,
+              )}
+          </div>
         </div>
-        <div className={classes(css.trackDesc)}>
-          {/* The card is compact: the short description, as in the old day view. */}
-          {localized(
-            track.short_description,
-            track.short_description_sv,
-            track.short_description_en,
-          ) ||
-            localized(
-              track.description,
-              track.description_sv,
-              track.description_en,
-            )}
-        </div>
-      </div>
 
-      <div className={classes(css.statusBadge, statusClass)}>
-        {icon}
-        <span>{statusText}</span>
-      </div>
-    </Link>
+        <div className={classes(css.statusBadge, statusClass)}>
+          {icon}
+          <span>{statusText}</span>
+        </div>
+      </Link>
+      {hasNotice && (
+        <button
+          type="button"
+          className={css.noticeButton}
+          aria-label={`${t`Track has additional information`}, ${trackName(track.name)}`}
+          aria-haspopup="dialog"
+          onClick={() => setNoticeOpen(true)}
+        >
+          <InfoIcon className={css.infoIcon} />
+        </button>
+      )}
+      {noticeOpen && (
+        <NoticesDialog
+          title={`${trackName(track.name)} ${moment(date).format('D.M.YYYY')}`}
+          tracks={[track]}
+          onClose={() => setNoticeOpen(false)}
+        />
+      )}
+    </div>
   );
 }
 

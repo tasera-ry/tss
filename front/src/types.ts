@@ -5,6 +5,8 @@ export interface DaySchedule {
   open: null;
   rangeId: 56;
   rangeSupervision: string;
+  /** Any track has a booking that day, of any type. */
+  hasReservations?: boolean;
   rangeSupervisionScheduled: false;
   rangeSupervisorId: null;
   reservationId: null;

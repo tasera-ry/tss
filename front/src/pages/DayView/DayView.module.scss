@@ -286,6 +286,47 @@
   font-size: 14px;
 }
 
+.cardWrap {
+  position: relative;
+  display: flex;
+
+  > .trackCard {
+    flex: 1;
+  }
+}
+
+.hasNotice {
+  padding-right: 26px;
+}
+
+/* Top right of the card's details: the left half on a phone, the top on wider screens. */
+.noticeButton {
+  position: absolute;
+  top: 8px;
+  right: calc(50% + 6px);
+  display: flex;
+  padding: 3px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-black-tint-10);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 1px;
+  }
+
+  @media only screen and (min-width: 600px) {
+    right: 6px;
+  }
+}
+
 .infoIcon {
   font-size: 18px !important;
   color: var(--color-black-tint-60, #666666);
