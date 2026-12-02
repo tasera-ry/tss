@@ -1,3 +1,25 @@
+// The Schedules page (#463, #512): the range card for today.
+const rangeCard = () => cy.get('section[aria-labelledby="range-card"]');
+
+/** The Open (0) or Closed (1) choice of the range card. */
+const availability = (open: boolean) =>
+  rangeCard().find('input[name="range-available"]').eq(open ? 0 : 1);
+
+function saveRangeCard() {
+  rangeCard().contains('button', 'Save').click();
+  rangeCard().contains('Saved').should('be.visible');
+}
+
+function setRange(open: boolean) {
+  availability(open).then(($radio) => {
+    if (!$radio.prop('checked')) {
+      // The radio is visually hidden behind its label.
+      cy.wrap($radio).check({ force: true });
+      saveRangeCard();
+    }
+  });
+  availability(open).should('be.checked');
+}
 
 describe('Basic scheduling test suite', () => {
   beforeEach(() => {
@@ -6,57 +28,32 @@ describe('Basic scheduling test suite', () => {
     cy.login('superuser');
     cy.contains('Menu').click();
     cy.contains('Schedules').click();
-    // Give time for the page to load
-    cy.wait(1000);
+    cy.contains('h1', 'Schedules').should('be.visible');
   });
 
-  it('Open the center', () => {
-    // Check if the center is not open and then open it
-    cy.get('[name="available"]').then(($checkbox) => {
-      if (!$checkbox.prop('checked')) {
-        cy.get('[name="available"]').check();
-      }
-    });
-    cy.contains('Save changes').click();
-    cy.contains('Update successful!').should('be.visible');
-    cy.get('[name="available"]').should('be.checked');
+  it('Open the range', () => {
+    setRange(true);
   });
 
-  it('Close the center', () => {
-    // Check if the center is open and then close it
-    cy.get('[name="available"]').then(($checkbox) => {
-      if ($checkbox.prop('checked')) {
-        cy.get('[name="available"]').uncheck();
-      }
-    });
-    cy.contains('Save changes').click();
-    cy.contains('Update successful!').should('be.visible');
-    cy.get('[name="available"]').should('not.be.checked');
+  it('Close the range', () => {
+    setRange(false);
   });
 
   it('Set range officer', () => {
-    // Check if the center is not open and then open it
-    cy.get('[name="available"]').then(($checkbox) => {
-      if (!$checkbox.prop('checked')) {
-        cy.get('[name="available"]').check();
-      }
-    });
-    // Check if the range officer is not set and then set it
-    cy.get('[name="rangeSupervisorSwitch"]').then(($checkbox) => {
-      if (!$checkbox.prop('checked')) {
-        cy.get('[name="rangeSupervisorSwitch"]').check();
-      }
-    });
-    // Select the range officer
-    cy.get('#mui-component-select-rangeSupervisorId').click();
-    cy.contains('.MuiMenuItem-root', 'DevAssociation').click();
-    cy.contains('Save changes').click();
-
-    cy.contains('Update successful!').should('be.visible');
-    cy.get('#mui-component-select-rangeSupervisorId').should(
-      'have.text',
-      'DevAssociation'
-    );
+    setRange(true);
+    // Choose the officer from no officer, so the save always changes it.
+    rangeCard()
+      .find('select')
+      .then(($select) => {
+        if ($select.val() !== '') {
+          cy.wrap($select).select('No range officer');
+          saveRangeCard();
+        }
+      });
+    rangeCard().find('select').select('DevAssociation');
+    saveRangeCard();
+    rangeCard()
+      .find('select option:selected')
+      .should('have.text', 'DevAssociation');
   });
 });
-

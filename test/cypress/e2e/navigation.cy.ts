@@ -14,11 +14,11 @@ describe('Navigation Tests', () => {
 
   const pages = [
     { path: '/#/', name: 'Home', expectedText: 'Week' },
-    { path: '/#/scheduling', name: 'Scheduling', expectedText: 'Schedules' },
+    { path: '/#/schedules', name: 'Schedules', expectedText: 'Schedules' },
     { path: '/#/dayview', name: 'Day View', selector: 'h3', expectedText: 'Tracks' },
     { path: '/#/tablet', name: 'Tablet', expectedText: 'Devices' },
 		{ path: '/#/usermanagement', name: 'User management', expectedText: 'User management' },
-		{ path: '/#/tracks', name: 'Tracks', expectedText: 'Tracks' },
+		{ path: '/#/tracks', name: 'Tracks', expectedText: 'Edit tracks' },
 		{ path: '/#/email-settings', name: 'Email settings', expectedText: 'Email settings' },
 		{ path: '/#/statistics', name: 'Statistics', expectedText: 'Visitors per track' },
 		{ path: '/#/supervisor-raffle', name: 'Supervisor raffle', expectedText: 'Raffle supervisors' },
