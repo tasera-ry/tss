@@ -71,8 +71,8 @@ describe('back/mailer.js', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(console, 'log').mockImplementation(() => {});
-    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(console, 'log').mockImplementation(() => { });
+    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
 
     sendMailMock = jest.fn().mockResolvedValue({ messageId: 'mock-msg-id-123' });
     verifyMock = jest.fn((cb) => {
@@ -289,6 +289,62 @@ describe('back/mailer.js', () => {
       );
       expect(sendMailMock).toHaveBeenCalledTimes(1);
     });
+
+    test('does nothing when recipient key is missing or null', async () => {
+      await mailer.email('assigned', null, {});
+      await flushPromises();
+
+      expect(services.emailSettings.read).not.toHaveBeenCalled();
+      expect(sendMailMock).not.toHaveBeenCalled();
+    });
+
+    test('does nothing when recipient has no email address', async () => {
+      services.user.getEmail.mockResolvedValueOnce(null);
+
+      await mailer.email('assigned', 'user-123', {});
+      await flushPromises();
+
+      expect(sendMailMock).not.toHaveBeenCalled();
+      expect(services.pendingEmails.add).not.toHaveBeenCalled();
+    });
+
+    test('uses pre-supplied options.dates without querying the database', async () => {
+      await mailer.email('assigned', 'user-123', { dates: ['1.1.2027', '2.1.2027'] });
+      await flushPromises();
+
+      expect(knex).not.toHaveBeenCalled();
+      expect(sendMailMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          text: 'You have been assigned a supervision shift.\n1.1.2027\n2.1.2027',
+        })
+      );
+    });
+
+    test('logs error and continues sending email when findDates database query fails', async () => {
+      mockQuery.select.mockRejectedValueOnce(new Error('findDates db failure'));
+
+      await mailer.email('assigned', 'user-123', { scheduleId: 10 });
+      await flushPromises();
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        'Error when finding the dates for the email:',
+        expect.any(Error)
+      );
+      expect(sendMailMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          text: 'You have been assigned a supervision shift.',
+        })
+      );
+    });
+
+    test('catches and logs unexpected errors without rejecting', async () => {
+      services.emailSettings.read.mockRejectedValueOnce(new Error('settings read failed'));
+
+      await expect(mailer.email('assigned', 'user-123', {})).resolves.toBeUndefined();
+      await flushPromises();
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith('Error in email:', expect.any(Error));
+    });
   });
 
   describe('verifyEmailCredentials()', () => {
@@ -459,6 +515,60 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).not.toHaveBeenCalled();
     });
 
+    test('deduplicates identical dates when the same shift is queued multiple times', async () => {
+      services.pendingEmails.read.mockResolvedValueOnce([
+        { user_id: 'user-1', email: 'multi@example.com', message_type: 'update', date: '2026-08-10' },
+        { user_id: 'user-1', email: 'multi@example.com', message_type: 'update', date: '2026-08-10' },
+        { user_id: 'user-1', email: 'multi@example.com', message_type: 'update', date: '2026-08-20' },
+      ]);
+
+      await mailer.sendPending();
+
+      expect(sendMailMock).toHaveBeenCalledTimes(1);
+      expect(sendMailMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: 'multi@example.com',
+          text: 'Your supervision shift was updated.\n10.8.2026\n20.8.2026',
+        })
+      );
+      expect(services.pendingEmails.clear).toHaveBeenCalledTimes(1);
+    });
+
+    test('defaults missing message type counts to 0 in collage email', async () => {
+      services.pendingEmails.read.mockResolvedValueOnce([
+        { user_id: 'user-1', email: 'multi@example.com', message_type: 'other_a' },
+        { user_id: 'user-1', email: 'multi@example.com', message_type: 'other_b' },
+      ]);
+
+      await mailer.sendPending();
+
+      expect(sendMailMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: 'multi@example.com',
+          text: 'Updates: 0, Assigned: 0, Cancelled: 0',
+        })
+      );
+    });
+
+    test('handles missing message template gracefully in addDates', async () => {
+      services.emailSettings.read.mockResolvedValueOnce({
+        ...mockEmailSettings,
+        cancelledMsg: '',
+      });
+      services.pendingEmails.read.mockResolvedValueOnce([
+        { user_id: 'user-1', email: 'single@example.com', message_type: 'cancelled', date: '2026-08-10' },
+      ]);
+
+      await mailer.sendPending();
+
+      expect(sendMailMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: 'single@example.com',
+          text: '',
+        })
+      );
+    });
+
     test.todo('does not clear pending emails when sending failed');
     test.todo('does not send pending emails when shouldSend is not "true"');
   });
@@ -554,6 +664,14 @@ describe('back/mailer.js', () => {
         expect(consoleErrorSpy).toHaveBeenCalledWith('Error in scheduled job:', expect.any(Error));
         expect(sendMailMock).not.toHaveBeenCalled();
       });
+
+      test('logs error when reading settings fails during reminder setup', async () => {
+      services.emailSettings.read.mockRejectedValueOnce(new Error('reminder init failed'));
+
+      await expect(mailer.scheduleEmailReminder()).resolves.toBeUndefined();
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith(expect.any(Error));
+    });
     });
   });
 });
