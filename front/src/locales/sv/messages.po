@@ -1644,6 +1644,11 @@ msgstr "Skjutbaneområdet kunde inte sparas."
 msgid "The range must close after it opens."
 msgstr "Stängningstiden måste vara efter öppningstiden."
 
+#: src/pages/TabletView/TabletView.tsx:162
+#: src/pages/TabletView/components/TrackCard.tsx:34
+msgid "The range officer is not present, so the track officer cannot be marked present."
+msgstr "Banofficeren är inte på plats, så banhandledaren kan inte markeras närvarande."
+
 #: src/raffle/raffle.tsx:169
 msgid "The saving of the results failed"
 msgstr "Misslyckats att spara resultat"
@@ -1680,6 +1685,10 @@ msgstr "Banan får en sektion med dessa skjutplatser. Regler, översättningar o
 #: src/pages/SchedulesView/BookingForm.tsx:137
 msgid "The track is not free for authority use at that time."
 msgstr "Banan är inte ledig för myndighetsbruk vid den tiden."
+
+#: src/pages/TabletView/components/TrackCard.tsx:35
+msgid "The track status could not be saved."
+msgstr "Banans status kunde inte sparas."
 
 #: src/trackview/Trackview.tsx:110
 msgid "This track has no schedule for the selected day."
