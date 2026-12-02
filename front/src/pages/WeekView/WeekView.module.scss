@@ -278,22 +278,42 @@ $wide: 922px;
   min-width: 0;
 }
 
-.hasNotice {
+.hasButton {
   padding-right: 40px;
 
-  /* Room for the button on the right, so a long weekday never runs under it. */
+  /* Room for the buttons on the right, so a long weekday never runs under them. */
   @include wide {
     padding-right: 22px;
   }
 }
 
-.noticeButton {
+.hasTwoButtons {
+  /* On a phone the buttons stack, so one button's room is enough. */
+  padding-right: 40px;
+
+  @include wide {
+    padding-right: 44px;
+  }
+}
+
+.headButtons {
   grid-area: 1 / 1;
   z-index: 1;
   justify-self: end;
   align-self: center;
   display: flex;
+  flex-direction: column;
   margin-right: 4px;
+
+  @include wide {
+    flex-direction: row;
+    align-self: start;
+    margin: 1px 1px 0 0;
+  }
+}
+
+.headButton {
+  display: flex;
   padding: 6px;
   color: var(--color-black);
   cursor: pointer;
@@ -313,8 +333,6 @@ $wide: 922px;
   }
 
   @include wide {
-    align-self: start;
-    margin: 1px 1px 0 0;
     padding: 3px;
   }
 }

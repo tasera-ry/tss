@@ -1,7 +1,7 @@
 import { TestProviders } from '@/_TestUtils/TestProvides';
 import testUtils from '@/_TestUtils/TestUtils';
 import api from '@/api/api';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { HashRouter as Router, useParams } from 'react-router-dom';
 import { Dayview } from './DayView';
 
@@ -27,8 +27,14 @@ const { schedule } = testUtils;
  * LinguiProvider renders null until its catalog import resolves, so each test
  * awaits the first track card once, then asserts synchronously.
  */
-async function renderDayview(day: Record<string, unknown> = schedule) {
+async function renderDayview(
+  day: Record<string, unknown> = schedule,
+  sections: unknown[] = [],
+  reservations: unknown[] = [],
+) {
   vi.mocked(api.getSchedulingDate).mockResolvedValue(day);
+  vi.mocked(api.getTrackSections).mockResolvedValue(sections as never);
+  vi.mocked(api.getTrackReservations).mockResolvedValue(reservations as never);
   vi.mocked(api.getAllDevices).mockResolvedValue([]);
   localStorage.setItem('language', '1');
   const result = render(
@@ -243,6 +249,36 @@ describe('testing Dayview component', () => {
       'href',
       expect.stringMatching(/\/trackview\/.*\/Rata(%20| )2$/),
     );
+  });
+
+  it("opens a track's notice from its info button", async () => {
+    const day = dayWith('present', ['present']);
+    await renderDayview({
+      ...day,
+      tracks: day.tracks.map((track, i) =>
+        i === 0 ? { ...track, notice: 'Kilpailu klo 12' } : track,
+      ),
+    });
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Track has additional information, Shooting Track 0',
+      }),
+    );
+    expect(await screen.findByText('Kilpailu klo 12')).toBeInTheDocument();
+  });
+
+  it('marks the tracks with bookings that day', async () => {
+    const day = dayWith('present', ['present']);
+    await renderDayview(
+      day,
+      [{ id: 50, track_id: day.tracks[1].id }],
+      [{ track_section_id: 50, type: 'official' }],
+    );
+    expect(
+      await screen.findAllByRole('button', {
+        name: 'Track has bookings on this day',
+      }),
+    ).toHaveLength(1);
   });
 
   it('shows the range officer arrival time in the banner', async () => {
