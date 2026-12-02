@@ -1736,6 +1736,11 @@ msgstr "The range could not be saved."
 msgid "The range must close after it opens."
 msgstr "The range must close after it opens."
 
+#: src/pages/TabletView/TabletView.tsx:162
+#: src/pages/TabletView/components/TrackCard.tsx:33
+msgid "The range officer is not present, so the track officer cannot be marked present."
+msgstr "The range officer is not present, so the track officer cannot be marked present."
+
 #: src/raffle/raffle.tsx:169
 msgid "The saving of the results failed"
 msgstr "The saving of the results failed"
@@ -1772,6 +1777,10 @@ msgstr "The track gets one section with these lanes; add rules, translations and
 #: src/pages/SchedulesView/BookingForm.tsx:140
 msgid "The track is not free for authority use at that time."
 msgstr "The track is not free for authority use at that time."
+
+#: src/pages/TabletView/components/TrackCard.tsx:34
+msgid "The track status could not be saved."
+msgstr "The track status could not be saved."
 
 #: src/trackview/Trackview.tsx:114
 msgid "This track has no schedule for the selected day."

@@ -1734,6 +1734,11 @@ msgstr "Rata-aluetta ei voitu tallentaa."
 msgid "The range must close after it opens."
 msgstr "Sulkemisajan on oltava aukeamisajan jälkeen."
 
+#: src/pages/TabletView/TabletView.tsx:162
+#: src/pages/TabletView/components/TrackCard.tsx:33
+msgid "The range officer is not present, so the track officer cannot be marked present."
+msgstr "Päävalvoja ei ole paikalla, joten ratavalvojaa ei voi merkitä paikalle."
+
 #: src/raffle/raffle.tsx:169
 msgid "The saving of the results failed"
 msgstr "Tuloksien tallennus epäonnistui"
@@ -1770,6 +1775,10 @@ msgstr "Radalle tulee yksi lohko näillä ampumapaikoilla. Säännöt, käännö
 #: src/pages/SchedulesView/BookingForm.tsx:140
 msgid "The track is not free for authority use at that time."
 msgstr "Rata ei ole siihen aikaan vapaa viranomaiskäyttöön."
+
+#: src/pages/TabletView/components/TrackCard.tsx:34
+msgid "The track status could not be saved."
+msgstr "Radan tilaa ei voitu tallentaa."
 
 #: src/trackview/Trackview.tsx:114
 msgid "This track has no schedule for the selected day."
