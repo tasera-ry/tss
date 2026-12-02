@@ -4,6 +4,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import {
   Dialog,
@@ -31,6 +32,8 @@ type RangeSupervision =
   | 'confirmed'
   | 'not confirmed'
   | 'absent'
+  // Not range officer states: see dayStatus().
+  | 'private'
   | 'closed';
 
 interface StatusConfig {
@@ -71,6 +74,12 @@ function useStatusConfigs(): StatusConfigs {
         label: t`Range officer undefined`,
         icon: <RemoveCircleOutlineIcon className={css.statusIcon} />,
       },
+      private: {
+        key: 'private',
+        className: css.statusPrivate,
+        label: t`Private event`,
+        icon: <LockOutlinedIcon className={css.statusIcon} />,
+      },
       closed: {
         key: 'closed',
         className: css.statusClosed,
@@ -80,6 +89,17 @@ function useStatusConfigs(): StatusConfigs {
     };
     return configs;
   }, [t]);
+}
+
+/**
+ * A closed range stays closed; otherwise a day with any private event
+ * booking shows as a private event (#511, MVP), whatever the range officer.
+ */
+function dayStatus(day?: DaySchedule): RangeSupervision {
+  const supervision = day?.rangeSupervision as RangeSupervision;
+  return day?.privateEvent && supervision !== 'closed'
+    ? 'private'
+    : supervision;
 }
 
 const timeFormatters = new Map<string, Intl.DateTimeFormat>();
@@ -320,8 +340,7 @@ function DayItem({
     );
   }
 
-  const status =
-    statuses[day?.rangeSupervision as RangeSupervision] ?? statuses.absent;
+  const status = statuses[dayStatus(day)] ?? statuses.absent;
 
   const notices = (day?.tracks ?? []).filter(
     (track) => track.notice != null && track.notice !== '',

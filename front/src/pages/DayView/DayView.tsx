@@ -47,8 +47,32 @@ export function Dayview() {
     queryFn: () => api.getSchedulingDate(targetDate),
   });
 
+  // The track view's queries, so the two share them. Used for the tracks with
+  // a private event booking (#511).
+  const sectionsQuery = useQuery({
+    queryKey: ['trackSections'],
+    queryFn: api.getTrackSections,
+  });
+  const reservationsQuery = useQuery({
+    queryKey: ['trackReservations', targetDate],
+    queryFn: () => api.getTrackReservations(targetDate),
+  });
+
   // The same mapping and rules as the track view, so the two cannot disagree.
   const day = useMemo(() => toTrackViewDay(data), [data]);
+
+  // Any private event booking that day, in or out of the opening hours, as
+  // the week and month views count it.
+  const privateTracks = useMemo(() => {
+    const sections = sectionsQuery.data ?? [];
+    return new Set(
+      (reservationsQuery.data ?? [])
+        .filter((r) => r.type === 'private_event')
+        .map(
+          (r) => sections.find((s) => s.id === r.track_section_id)?.track_id,
+        ),
+    );
+  }, [sectionsQuery.data, reservationsQuery.data]);
 
   const devicesQuery = useQuery({
     queryKey: ['devices'],
@@ -122,7 +146,12 @@ export function Dayview() {
               <CircularProgress disableShrink />
             </div>
           ) : (
-            <TrackList tracks={data.tracks} day={day} date={targetDate} />
+            <TrackList
+              tracks={data.tracks}
+              day={day}
+              privateTracks={privateTracks}
+              date={targetDate}
+            />
           )}
 
           <h3 className={classes(css.sectionTitle)}>
@@ -142,10 +171,12 @@ export default Dayview;
 function TrackList({
   tracks,
   day,
+  privateTracks,
   date,
 }: {
   tracks: any[];
   day: TrackViewDay;
+  privateTracks: Set<number | undefined>;
   date: string;
 }) {
   return (
@@ -158,7 +189,7 @@ function TrackList({
             <TrackBox
               key={track.id}
               track={track}
-              status={cardStatus(day, detail)}
+              status={cardStatus(day, detail, privateTracks.has(track.id))}
               date={date}
             />
           )
@@ -179,12 +210,21 @@ type CardStatus =
  * opens, the later of the arrival and the opening time; without one it waits.
  * Closed and private event show as they are. Track 6 needs no range officer
  * (12.10.2026), so for it only its own officer counts.
+ *
+ * A track with any private event booking that day shows as a private event
+ * (#511, MVP), however short the booking: the card has one status.
  */
-export function cardStatus(day: TrackViewDay, track: TrackDetail): CardStatus {
+export function cardStatus(
+  day: TrackViewDay,
+  track: TrackDetail,
+  privateBooking = false,
+): CardStatus {
   if (day.rangeOfficer === 'closed' || track.officer === 'closed') {
     return { kind: 'closed' };
   }
-  if (track.officer === 'private') return { kind: 'private' };
+  if (track.officer === 'private' || privateBooking) {
+    return { kind: 'private' };
+  }
   if (track.requiresRangeOfficer && awaitingRangeOfficer(day)) {
     const arrival =
       day.rangeOfficer === 'confirmed' ? day.rangeOfficerArrivingAt : null;

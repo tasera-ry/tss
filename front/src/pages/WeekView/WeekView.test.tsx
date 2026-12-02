@@ -127,6 +127,29 @@ describe('Weekview', () => {
     expect(screen.getByText('Arrival time unknown')).toBeInTheDocument();
   });
 
+  it('shows a day with a private event booking as a private event, unless closed (#511)', async () => {
+    vi.mocked(getSchedulingWeek).mockResolvedValue(
+      // Tuesday is confirmed, Friday closed.
+      buildWeek('2026-10-12', (day) =>
+        day.date === '2026-10-13' || day.date === '2026-10-16'
+          ? { privateEvent: true }
+          : {},
+      ),
+    );
+    await renderAt('2026-10-14');
+
+    expect(await screen.findByText('Private event')).toBeInTheDocument();
+    // Tuesday's arrival estimate goes with the confirmed status.
+    expect(
+      screen.getByRole('link', { name: /Private event/ }),
+    ).toHaveAccessibleName(expect.not.stringMatching(/Arrival/));
+    expect(screen.getByRole('link', { name: /Private event/ })).toHaveAttribute(
+      'href',
+      '/dayview/2026-10-13',
+    );
+    expect(screen.getByText('Range closed')).toBeInTheDocument();
+  });
+
   it('marks today and days with track notices', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-15T12:00:00'));

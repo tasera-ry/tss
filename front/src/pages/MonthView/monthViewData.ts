@@ -7,6 +7,9 @@ export const RANGE_SUPERVISIONS = [
   'confirmed',
   'not confirmed',
   'absent',
+  // Not range officer states: a day the range is closed, and a day with a
+  // private event booking (#511).
+  'private',
   'closed',
 ] as const;
 
@@ -35,11 +38,14 @@ export function toMonthDay(day: DaySchedule): MonthDay {
     tracks.find((tr) => tr.scheduled?.arriving_at != null)?.scheduled
       .arriving_at ??
     null;
+  const supervision = isRangeSupervision(day.rangeSupervision)
+    ? day.rangeSupervision
+    : 'absent';
   return {
     date: day.date,
-    rangeSupervision: isRangeSupervision(day.rangeSupervision)
-      ? day.rangeSupervision
-      : 'absent',
+    // A closed range stays closed; otherwise any private event shows.
+    rangeSupervision:
+      day.privateEvent && supervision !== 'closed' ? 'private' : supervision,
     arrivingAt,
   };
 }

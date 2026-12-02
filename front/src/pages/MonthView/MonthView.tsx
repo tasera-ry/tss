@@ -3,6 +3,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import classNames from 'classnames';
@@ -72,6 +73,12 @@ function useStatusConfigs(): StatusConfigs {
         label: t`Range officer undefined`,
         legendLabel: t`Range officer undefined`,
         icon: <RemoveCircleOutlineIcon className={css.statusIcon} />,
+      },
+      private: {
+        className: css.statusPrivate,
+        label: t`Private event`,
+        legendLabel: t`Private event on a track`,
+        icon: <LockOutlinedIcon className={css.statusIcon} />,
       },
       closed: {
         className: css.statusClosed,

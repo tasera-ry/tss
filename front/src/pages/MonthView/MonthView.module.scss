@@ -195,6 +195,11 @@ $desktop: 768px;
   color: var(--color-black);
 }
 
+.statusPrivate {
+  background-color: var(--color-status-private);
+  color: var(--color-black);
+}
+
 .statusClosed {
   background-color: var(--color-status-closed);
   color: var(--color-white);

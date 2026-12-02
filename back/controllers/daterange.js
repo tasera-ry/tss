@@ -34,7 +34,8 @@ const controller = {
             'association_id',
             'range_reservation_id',
             'scheduled_range_supervision_id',
-            'arriving_at'
+            'arriving_at',
+            'private_event'
           )
         );
         fieldModifiedQR[fieldModifiedQR.length - 1]['tracks'] = [
@@ -111,6 +112,7 @@ const controller = {
         reservationId: day['range_reservation_id'],
         scheduleId: day['scheduled_range_supervision_id'],
         arriving_at: day['arriving_at'],
+        privateEvent: !!day['private_event'],
         tracks: day['tracks'],
       };
     });

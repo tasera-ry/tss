@@ -52,4 +52,18 @@ describe('toMonthDay', () => {
       } as unknown as DaySchedule).rangeSupervision,
     ).toBe('absent');
   });
+
+  it('shows a day with a private event booking as a private event (#511)', () => {
+    const day = { ...base, privateEvent: true } as unknown as DaySchedule;
+    expect(toMonthDay(day).rangeSupervision).toBe('private');
+  });
+
+  it('keeps a closed range closed despite a private event booking', () => {
+    const day = {
+      ...base,
+      rangeSupervision: 'closed',
+      privateEvent: true,
+    } as unknown as DaySchedule;
+    expect(toMonthDay(day).rangeSupervision).toBe('closed');
+  });
 });

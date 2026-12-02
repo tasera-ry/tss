@@ -27,9 +27,15 @@ const { schedule } = testUtils;
  * LinguiProvider renders null until its catalog import resolves, so each test
  * awaits the first track card once, then asserts synchronously.
  */
-async function renderDayview(day: Record<string, unknown> = schedule) {
+async function renderDayview(
+  day: Record<string, unknown> = schedule,
+  sections: unknown[] = [],
+  reservations: unknown[] = [],
+) {
   vi.mocked(api.getSchedulingDate).mockResolvedValue(day);
   vi.mocked(api.getAllDevices).mockResolvedValue([]);
+  vi.mocked(api.getTrackSections).mockResolvedValue(sections);
+  vi.mocked(api.getTrackReservations).mockResolvedValue(reservations);
   localStorage.setItem('language', '1');
   const result = render(
     <Router>
@@ -137,6 +143,37 @@ describe('testing Dayview component', () => {
     it('show a closed track as closed', async () => {
       await renderDayview(dayWith('present', ['closed']));
       expect(card('Shooting Track 0').getByText('Closed')).toBeInTheDocument();
+    });
+
+    it('show a track with a private event booking as a private event (#511)', async () => {
+      const section = {
+        id: 11,
+        track_id: schedule.tracks[0].id,
+        position: 1,
+        lane_count: 10,
+        name: 'Shooting Track 0',
+        description: null,
+      };
+      const booking = {
+        id: 1,
+        track_section_id: 11,
+        association_id: 2,
+        association_name: 'Seura',
+        type: 'private_event',
+        // Before opening time (10.00): any booking that day counts.
+        start_time: '08:00:00',
+        end_time: '09:00:00',
+        lanes_used: 2,
+        description: null,
+      };
+      await renderDayview(
+        dayWith('present', ['present']),
+        [section],
+        [booking],
+      );
+      expect(
+        await card('Shooting Track 0').findByText('Private event'),
+      ).toBeInTheDocument();
     });
 
     it('show a private event track as a private event (#451)', async () => {
