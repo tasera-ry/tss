@@ -27,8 +27,14 @@ const { schedule } = testUtils;
  * LinguiProvider renders null until its catalog import resolves, so each test
  * awaits the first track card once, then asserts synchronously.
  */
-async function renderDayview(day: Record<string, unknown> = schedule) {
+async function renderDayview(
+  day: Record<string, unknown> = schedule,
+  sections: unknown[] = [],
+  reservations: unknown[] = [],
+) {
   vi.mocked(api.getSchedulingDate).mockResolvedValue(day);
+  vi.mocked(api.getTrackSections).mockResolvedValue(sections as never);
+  vi.mocked(api.getTrackReservations).mockResolvedValue(reservations as never);
   vi.mocked(api.getAllDevices).mockResolvedValue([]);
   localStorage.setItem('language', '1');
   const result = render(
@@ -259,6 +265,20 @@ describe('testing Dayview component', () => {
       }),
     );
     expect(await screen.findByText('Kilpailu klo 12')).toBeInTheDocument();
+  });
+
+  it('marks the tracks with bookings that day', async () => {
+    const day = dayWith('present', ['present']);
+    await renderDayview(
+      day,
+      [{ id: 50, track_id: day.tracks[1].id }],
+      [{ track_section_id: 50, type: 'official' }],
+    );
+    expect(
+      await screen.findAllByRole('button', {
+        name: 'Track has bookings on this day',
+      }),
+    ).toHaveLength(1);
   });
 
   it('shows the range officer arrival time in the banner', async () => {

@@ -45,7 +45,7 @@ msgstr "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
 msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 msgstr "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 
-#: src/pages/DayView/DayView.tsx:105
+#: src/pages/DayView/DayView.tsx:126
 msgid "{equipmentCount, plural, one {# device} other {# devices}}"
 msgstr "{equipmentCount, plural, one {# device} other {# devices}}"
 
@@ -53,7 +53,7 @@ msgstr "{equipmentCount, plural, one {# device} other {# devices}}"
 msgid "{free}/{total} free"
 msgstr "{free}/{total} free"
 
-#: src/pages/DayView/DayView.tsx:103
+#: src/pages/DayView/DayView.tsx:124
 msgid "{tracksCount, plural, one {# track} other {# tracks}}"
 msgstr "{tracksCount, plural, one {# track} other {# tracks}}"
 
@@ -224,7 +224,7 @@ msgstr "Associations"
 msgid "Authority use takes the whole track: every section and lane."
 msgstr "Authority use takes the whole track: every section and lane."
 
-#: src/pages/DayView/DayView.tsx:254
+#: src/pages/DayView/DayView.tsx:286
 msgid "Awaiting range officer"
 msgstr "Awaiting range officer"
 
@@ -326,7 +326,7 @@ msgstr "Close"
 #: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/SchedulesView/CopyPanel.tsx:87
 #: src/pages/SchedulesView/CopyPanel.tsx:191
-#: src/pages/DayView/DayView.tsx:231
+#: src/pages/DayView/DayView.tsx:263
 msgid "Closed"
 msgstr "Closed"
 
@@ -483,7 +483,7 @@ msgid "Description (optional)"
 msgstr "Description (optional)"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:43
-#: src/pages/DayView/DayView.tsx:130
+#: src/pages/DayView/DayView.tsx:156
 msgid "Devices"
 msgstr "Devices"
 
@@ -908,8 +908,8 @@ msgstr "No range officer"
 
 #: src/trackview/Trackview.tsx:333
 #: src/trackview/Trackview.tsx:688
-#: src/pages/DayView/DayView.tsx:261
-#: src/pages/DayView/DayView.tsx:351
+#: src/pages/DayView/DayView.tsx:293
+#: src/pages/DayView/DayView.tsx:407
 msgid "No range officer present"
 msgstr "No range officer present"
 
@@ -944,7 +944,7 @@ msgstr "No track officer"
 
 #: src/trackview/Trackview.tsx:415
 #: src/trackview/Trackview.tsx:687
-#: src/pages/DayView/DayView.tsx:268
+#: src/pages/DayView/DayView.tsx:300
 msgid "No track officer present"
 msgstr "No track officer present"
 
@@ -1027,7 +1027,7 @@ msgstr "Only {free}/{total} lanes are free at that time."
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
 #: src/pages/SchedulesView/RangeCard.tsx:197
 #: src/pages/SchedulesView/RangeCard.tsx:244
-#: src/pages/DayView/DayView.tsx:224
+#: src/pages/DayView/DayView.tsx:256
 msgid "Open"
 msgstr "Open"
 
@@ -1041,7 +1041,7 @@ msgstr "Open day view"
 msgid "Opening hours"
 msgstr "Opening hours"
 
-#: src/pages/DayView/DayView.tsx:373
+#: src/pages/DayView/DayView.tsx:429
 msgid "OPENING HOURS"
 msgstr "OPENING HOURS"
 
@@ -1049,7 +1049,7 @@ msgstr "OPENING HOURS"
 msgid "Opens"
 msgstr "Opens"
 
-#: src/pages/DayView/DayView.tsx:246
+#: src/pages/DayView/DayView.tsx:278
 msgid "Opens at {time}"
 msgstr "Opens at {time}"
 
@@ -1147,7 +1147,7 @@ msgstr "Previous month"
 #: src/pages/SchedulesView/CopyPanel.tsx:88
 #: src/pages/SchedulesView/CopyPanel.tsx:189
 #: src/pages/SchedulesView/BookingForm.tsx:219
-#: src/pages/DayView/DayView.tsx:238
+#: src/pages/DayView/DayView.tsx:270
 msgid "Private event"
 msgstr "Private event"
 
@@ -1169,7 +1169,7 @@ msgstr "Range"
 #: src/pages/WeekView/WeekView.tsx:79
 #: src/pages/MonthView/MonthView.tsx:78
 #: src/pages/MonthView/MonthView.tsx:79
-#: src/pages/DayView/DayView.tsx:353
+#: src/pages/DayView/DayView.tsx:409
 #: src/lib/components/TableLegends.tsx:34
 msgid "Range closed"
 msgstr "Range closed"
@@ -1189,7 +1189,7 @@ msgstr "Range officer addition failed"
 
 #. placeholder {0}: formatTime(arrivingAt)
 #: src/trackview/Trackview.tsx:681
-#: src/pages/DayView/DayView.tsx:365
+#: src/pages/DayView/DayView.tsx:421
 msgid "Range officer arriving at {0}"
 msgstr "Range officer arriving at {0}"
 
@@ -1199,7 +1199,7 @@ msgstr "Range officer arriving at {0}"
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
 #: src/pages/SchedulesView/RangeCard.tsx:106
 #: src/pages/MonthView/MonthView.tsx:60
-#: src/pages/DayView/DayView.tsx:347
+#: src/pages/DayView/DayView.tsx:403
 msgid "Range officer confirmed"
 msgstr "Range officer confirmed"
 
@@ -1228,7 +1228,7 @@ msgstr "Range officer management"
 #: src/trackview/Trackview.tsx:696
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
 #: src/pages/SchedulesView/RangeCard.tsx:107
-#: src/pages/DayView/DayView.tsx:349
+#: src/pages/DayView/DayView.tsx:405
 msgid "Range officer predefined"
 msgstr "Range officer predefined"
 
@@ -1245,7 +1245,7 @@ msgstr "Range officer predefined, not confirmed"
 #: src/pages/SchedulesView/RangeCard.tsx:105
 #: src/pages/MonthView/MonthView.tsx:54
 #: src/pages/MonthView/MonthView.tsx:55
-#: src/pages/DayView/DayView.tsx:344
+#: src/pages/DayView/DayView.tsx:400
 #: src/lib/components/TableLegends.tsx:14
 msgid "Range officer present"
 msgstr "Range officer present"
@@ -1721,11 +1721,15 @@ msgstr "Track"
 msgid "Track {number}"
 msgstr "Track {number}"
 
-#: src/pages/DayView/DayView.tsx:309
+#: src/pages/DayView/DayView.tsx:363
 #: src/lib/components/TableLegends.tsx:46
 #: src/lib/components/TableLegends.tsx:48
 msgid "Track has additional information"
 msgstr "Track has additional information"
+
+#: src/pages/DayView/DayView.tsx:349
+msgid "Track has bookings on this day"
+msgstr "Track has bookings on this day"
 
 #: src/trackview/Trackview.tsx:109
 msgid "Track not found"
@@ -1747,7 +1751,7 @@ msgstr "Track status"
 
 #: src/trackview/Trackview.tsx:296
 #: src/pages/SchedulesView/SchedulesView.tsx:160
-#: src/pages/DayView/DayView.tsx:118
+#: src/pages/DayView/DayView.tsx:139
 msgid "Tracks"
 msgstr "Tracks"
 

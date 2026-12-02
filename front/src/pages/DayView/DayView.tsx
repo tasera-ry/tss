@@ -13,9 +13,11 @@ import { useTrackName } from '@/trackview/useTrackName';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import InfoIcon from '@mui/icons-material/InfoOutlined';
 import CircularProgress from '@mui/material/CircularProgress';
+import Tooltip from '@mui/material/Tooltip';
 import classNames from 'classnames';
 import moment from 'moment';
 import { useMemo, useState } from 'react';
@@ -50,6 +52,25 @@ export function Dayview() {
 
   // The same mapping and rules as the track view, so the two cannot disagree.
   const day = useMemo(() => toTrackViewDay(data), [data]);
+
+  // The track view's queries, so the two share them: which tracks have
+  // bookings that day, of any type.
+  const sectionsQuery = useQuery({
+    queryKey: ['trackSections'],
+    queryFn: api.getTrackSections,
+  });
+  const reservationsQuery = useQuery({
+    queryKey: ['trackReservations', targetDate],
+    queryFn: () => api.getTrackReservations(targetDate),
+  });
+  const bookedTracks = useMemo(() => {
+    const sections = sectionsQuery.data ?? [];
+    return new Set(
+      (reservationsQuery.data ?? []).map(
+        (r) => sections.find((s) => s.id === r.track_section_id)?.track_id,
+      ),
+    );
+  }, [sectionsQuery.data, reservationsQuery.data]);
 
   const devicesQuery = useQuery({
     queryKey: ['devices'],
@@ -123,7 +144,12 @@ export function Dayview() {
               <CircularProgress disableShrink />
             </div>
           ) : (
-            <TrackList tracks={data.tracks} day={day} date={targetDate} />
+            <TrackList
+              tracks={data.tracks}
+              day={day}
+              bookedTracks={bookedTracks}
+              date={targetDate}
+            />
           )}
 
           <h3 className={classes(css.sectionTitle)}>
@@ -143,10 +169,12 @@ export default Dayview;
 function TrackList({
   tracks,
   day,
+  bookedTracks,
   date,
 }: {
   tracks: any[];
   day: TrackViewDay;
+  bookedTracks: Set<number | undefined>;
   date: string;
 }) {
   return (
@@ -160,6 +188,7 @@ function TrackList({
               key={track.id}
               track={track}
               status={cardStatus(day, detail)}
+              hasBookings={bookedTracks.has(track.id)}
               date={date}
             />
           )
@@ -203,10 +232,12 @@ export function cardStatus(day: TrackViewDay, track: TrackDetail): CardStatus {
 function TrackBox({
   track,
   status,
+  hasBookings,
   date,
 }: {
   track: any;
   status: CardStatus;
+  hasBookings: boolean;
   date: string;
 }) {
   const { t } = useLingui();
@@ -214,6 +245,7 @@ function TrackBox({
   const localized = useLocalized();
   const [noticeOpen, setNoticeOpen] = useState(false);
   const hasNotice = !!track.notice && track.notice.length > 0;
+  const buttons = Number(hasNotice) + Number(hasBookings);
 
   const { statusClass, borderClass, statusText, icon } = useMemo(() => {
     switch (status.kind) {
@@ -274,12 +306,18 @@ function TrackBox({
   const link = `/trackview/${date}/${track.name}`;
 
   return (
-    // The notice button sits over the card, outside its link: a button
-    // cannot be inside a link. As in the week view.
+    // The buttons sit over the card, outside its link: a button cannot be
+    // inside a link. As in the week view.
     <div className={css.cardWrap}>
       <Link to={link} className={classes(css.trackCard, borderClass)}>
         <div className={classes(css.trackDetails)}>
-          <div className={classes(css.trackHeader, hasNotice && css.hasNotice)}>
+          <div
+            className={classes(
+              css.trackHeader,
+              buttons === 1 && css.hasButton,
+              buttons === 2 && css.hasTwoButtons,
+            )}
+          >
             <span className={classes(css.bold)}>{trackName(track.name)}</span>
           </div>
           <div className={classes(css.trackDesc)}>
@@ -302,16 +340,34 @@ function TrackBox({
           <span>{statusText}</span>
         </div>
       </Link>
-      {hasNotice && (
-        <button
-          type="button"
-          className={css.noticeButton}
-          aria-label={`${t`Track has additional information`}, ${trackName(track.name)}`}
-          aria-haspopup="dialog"
-          onClick={() => setNoticeOpen(true)}
-        >
-          <InfoIcon className={css.infoIcon} />
-        </button>
+      {buttons > 0 && (
+        <span className={css.headButtons}>
+          {hasBookings && (
+            // Shows its text on hover, focus and tap; the bookings themselves
+            // are in the track view.
+            <Tooltip
+              title={t`Track has bookings on this day`}
+              enterTouchDelay={0}
+              leaveTouchDelay={3000}
+              arrow
+            >
+              <button type="button" className={css.headButton}>
+                <EventNoteOutlinedIcon className={css.infoIcon} />
+              </button>
+            </Tooltip>
+          )}
+          {hasNotice && (
+            <button
+              type="button"
+              className={css.headButton}
+              aria-label={`${t`Track has additional information`}, ${trackName(track.name)}`}
+              aria-haspopup="dialog"
+              onClick={() => setNoticeOpen(true)}
+            >
+              <InfoIcon className={css.infoIcon} />
+            </button>
+          )}
+        </span>
       )}
       {noticeOpen && (
         <NoticesDialog

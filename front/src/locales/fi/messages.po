@@ -43,7 +43,7 @@ msgstr "{chosen, plural, one {Kopioi # päivälle} other {Kopioi # päivälle}}"
 msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
 msgstr "{copiedTo, plural, one {Kopioitu # päivälle.} other {Kopioitu # päivälle.}}"
 
-#: src/pages/DayView/DayView.tsx:105
+#: src/pages/DayView/DayView.tsx:126
 msgid "{equipmentCount, plural, one {# device} other {# devices}}"
 msgstr "{equipmentCount, plural, one {# laite} other {# laitetta}}"
 
@@ -51,7 +51,7 @@ msgstr "{equipmentCount, plural, one {# laite} other {# laitetta}}"
 msgid "{free}/{total} free"
 msgstr "{free}/{total} vapaana"
 
-#: src/pages/DayView/DayView.tsx:103
+#: src/pages/DayView/DayView.tsx:124
 msgid "{tracksCount, plural, one {# track} other {# tracks}}"
 msgstr "{tracksCount, plural, one {# rata} other {# rataa}}"
 
@@ -222,7 +222,7 @@ msgstr "Yhteisöt"
 msgid "Authority use takes the whole track: every section and lane."
 msgstr "Viranomaiskäyttö varaa koko radan: kaikki lohkot ja ampumapaikat."
 
-#: src/pages/DayView/DayView.tsx:254
+#: src/pages/DayView/DayView.tsx:286
 msgid "Awaiting range officer"
 msgstr "Odottaa päävalvojaa"
 
@@ -324,7 +324,7 @@ msgstr "Sulje"
 #: src/pages/SchedulesView/RangeCard.tsx:244
 #: src/pages/SchedulesView/CopyPanel.tsx:87
 #: src/pages/SchedulesView/CopyPanel.tsx:191
-#: src/pages/DayView/DayView.tsx:231
+#: src/pages/DayView/DayView.tsx:263
 msgid "Closed"
 msgstr "Suljettu"
 
@@ -481,7 +481,7 @@ msgid "Description (optional)"
 msgstr "Kuvaus (valinnainen)"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:43
-#: src/pages/DayView/DayView.tsx:130
+#: src/pages/DayView/DayView.tsx:156
 msgid "Devices"
 msgstr "Laitteet"
 
@@ -906,8 +906,8 @@ msgstr "Ei päävalvojaa"
 
 #: src/trackview/Trackview.tsx:333
 #: src/trackview/Trackview.tsx:688
-#: src/pages/DayView/DayView.tsx:261
-#: src/pages/DayView/DayView.tsx:351
+#: src/pages/DayView/DayView.tsx:293
+#: src/pages/DayView/DayView.tsx:407
 msgid "No range officer present"
 msgstr "Ei päävalvojaa paikalla"
 
@@ -942,7 +942,7 @@ msgstr "Ei valvojaa"
 
 #: src/trackview/Trackview.tsx:415
 #: src/trackview/Trackview.tsx:687
-#: src/pages/DayView/DayView.tsx:268
+#: src/pages/DayView/DayView.tsx:300
 msgid "No track officer present"
 msgstr "Ei ratavalvojaa paikalla"
 
@@ -1025,7 +1025,7 @@ msgstr "Vapaana enää {free}/{total} ampumapaikkaa siihen aikaan."
 #: src/pages/SchedulesView/RangeCopyPanel.tsx:97
 #: src/pages/SchedulesView/RangeCard.tsx:197
 #: src/pages/SchedulesView/RangeCard.tsx:244
-#: src/pages/DayView/DayView.tsx:224
+#: src/pages/DayView/DayView.tsx:256
 msgid "Open"
 msgstr "Avoinna"
 
@@ -1039,7 +1039,7 @@ msgstr "Avaa päivänäkymä"
 msgid "Opening hours"
 msgstr "Aukioloaika"
 
-#: src/pages/DayView/DayView.tsx:373
+#: src/pages/DayView/DayView.tsx:429
 msgid "OPENING HOURS"
 msgstr "AUKIOLOAIKA"
 
@@ -1047,7 +1047,7 @@ msgstr "AUKIOLOAIKA"
 msgid "Opens"
 msgstr "Aukeaa"
 
-#: src/pages/DayView/DayView.tsx:246
+#: src/pages/DayView/DayView.tsx:278
 msgid "Opens at {time}"
 msgstr "Avautuu klo {time}"
 
@@ -1145,7 +1145,7 @@ msgstr "Edellinen kuukausi"
 #: src/pages/SchedulesView/CopyPanel.tsx:88
 #: src/pages/SchedulesView/CopyPanel.tsx:189
 #: src/pages/SchedulesView/BookingForm.tsx:219
-#: src/pages/DayView/DayView.tsx:238
+#: src/pages/DayView/DayView.tsx:270
 msgid "Private event"
 msgstr "Yksityistilaisuus"
 
@@ -1167,7 +1167,7 @@ msgstr "Rata-alue"
 #: src/pages/WeekView/WeekView.tsx:79
 #: src/pages/MonthView/MonthView.tsx:78
 #: src/pages/MonthView/MonthView.tsx:79
-#: src/pages/DayView/DayView.tsx:353
+#: src/pages/DayView/DayView.tsx:409
 #: src/lib/components/TableLegends.tsx:34
 msgid "Range closed"
 msgstr "Rata suljettu"
@@ -1187,7 +1187,7 @@ msgstr "Valvojan lisäys epäonnistui"
 
 #. placeholder {0}: formatTime(arrivingAt)
 #: src/trackview/Trackview.tsx:681
-#: src/pages/DayView/DayView.tsx:365
+#: src/pages/DayView/DayView.tsx:421
 msgid "Range officer arriving at {0}"
 msgstr "Päävalvoja saapuu klo {0}"
 
@@ -1197,7 +1197,7 @@ msgstr "Päävalvoja saapuu klo {0}"
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
 #: src/pages/SchedulesView/RangeCard.tsx:106
 #: src/pages/MonthView/MonthView.tsx:60
-#: src/pages/DayView/DayView.tsx:347
+#: src/pages/DayView/DayView.tsx:403
 msgid "Range officer confirmed"
 msgstr "Päävalvoja varmistettu"
 
@@ -1226,7 +1226,7 @@ msgstr "Valvojien hallinta"
 #: src/trackview/Trackview.tsx:696
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
 #: src/pages/SchedulesView/RangeCard.tsx:107
-#: src/pages/DayView/DayView.tsx:349
+#: src/pages/DayView/DayView.tsx:405
 msgid "Range officer predefined"
 msgstr "Päävalvoja ei varmistettu"
 
@@ -1243,7 +1243,7 @@ msgstr "Päävalvoja määritetty, mutta ei varmistettu"
 #: src/pages/SchedulesView/RangeCard.tsx:105
 #: src/pages/MonthView/MonthView.tsx:54
 #: src/pages/MonthView/MonthView.tsx:55
-#: src/pages/DayView/DayView.tsx:344
+#: src/pages/DayView/DayView.tsx:400
 #: src/lib/components/TableLegends.tsx:14
 msgid "Range officer present"
 msgstr "Päävalvoja paikalla"
@@ -1719,11 +1719,15 @@ msgstr "Rata"
 msgid "Track {number}"
 msgstr "Rata {number}"
 
-#: src/pages/DayView/DayView.tsx:309
+#: src/pages/DayView/DayView.tsx:363
 #: src/lib/components/TableLegends.tsx:46
 #: src/lib/components/TableLegends.tsx:48
 msgid "Track has additional information"
 msgstr "Radalla lisätietoja"
+
+#: src/pages/DayView/DayView.tsx:349
+msgid "Track has bookings on this day"
+msgstr "Radalla on varauksia tänä päivänä"
 
 #: src/trackview/Trackview.tsx:109
 msgid "Track not found"
@@ -1745,7 +1749,7 @@ msgstr "Radan tila"
 
 #: src/trackview/Trackview.tsx:296
 #: src/pages/SchedulesView/SchedulesView.tsx:160
-#: src/pages/DayView/DayView.tsx:118
+#: src/pages/DayView/DayView.tsx:139
 msgid "Tracks"
 msgstr "Radat"
 

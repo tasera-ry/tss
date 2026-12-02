@@ -295,15 +295,27 @@
   }
 }
 
-.hasNotice {
+.hasButton {
   padding-right: 26px;
 }
 
+.hasTwoButtons {
+  padding-right: 52px;
+}
+
 /* Top right of the card's details: the left half on a phone, the top on wider screens. */
-.noticeButton {
+.headButtons {
   position: absolute;
   top: 8px;
   right: calc(50% + 6px);
+  display: flex;
+
+  @media only screen and (min-width: 600px) {
+    right: 6px;
+  }
+}
+
+.headButton {
   display: flex;
   padding: 3px;
   cursor: pointer;
@@ -320,10 +332,6 @@
   &:focus-visible {
     outline: 2px solid var(--color-black);
     outline-offset: 1px;
-  }
-
-  @media only screen and (min-width: 600px) {
-    right: 6px;
   }
 }
 
