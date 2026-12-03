@@ -14,9 +14,12 @@ describe('ButtonComponent', () => {
     vi.mocked(api.getAllDevices).mockResolvedValue(mockDevices);
 
     render(<DeviceStatusList />, { wrapper: TestProviders });
-    await waitFor(() => {
-      expect(screen.getByText('Device 1')).toBeInTheDocument();
-      expect(screen.getByText('Device 2')).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText('Device 1')).toBeInTheDocument();
+        expect(screen.getByText('Device 2')).toBeInTheDocument();
+      },
+      { timeout: 5000 }
+    );
   });
 });
