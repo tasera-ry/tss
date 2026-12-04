@@ -28,3 +28,40 @@
   --color-black-tint-10: #e5e5e5;
   --color-black-tint-05: #f2f2f2;
 }
+
+/*
+ * Status tokens live in their own `@theme static` block because they are read
+ * as plain var() from Trackview.module.scss rather than through a utility
+ * class. Tailwind v4 drops theme variables it sees no usage for, so a plain
+ * @theme block would emit nothing.
+ */
+@theme static {
+  /*
+   * Status palette (#432), chosen 29.11.2026 in the palette review once the
+   * month, week, day and track views were all redesigned: the old TSS hues,
+   * re-tuned. Defined here only and read with var(--color-status-*).
+   *
+   * Every status is written as text in these views, so colour is never the
+   * only signal (WCAG 1.4.1). Text on the fills is black, at least 6.7:1,
+   * except closed and official, which take white (9.3:1 and 6.0:1).
+   *
+   * Present and closed now differ in lightness too (2.97:1), so they stay
+   * apart with deuteranopia (CIEDE2000 24.6, was 6.6). "No range officer" is
+   * the "no shooting" grey, darker than the tints so it stays apart from them
+   * (14.2 or more). Official (authority use) is blue, far from both closed
+   * and present (CIEDE2000 50 with deuteranopia; the old red was 14 from
+   * closed and 10 from present).
+   */
+  --color-status-present: #46a457;
+  /* Past days (Pasi, 4.12.2026): one grey for every status; 7.5:1 text. */
+  --color-status-past: var(--color-black-tint-05);
+  --color-status-past-text: var(--color-black-tint-70);
+  --color-status-confirmed: #cfe8cf;
+  --color-status-predefined: #bfe3ea;
+  --color-status-absent: #a9ada8;
+  --color-status-closed: #8a1c18;
+  --color-status-free: #cfe8cf;
+  --color-status-blocked: #a9ada8;
+  --color-status-private: #f2a33a;
+  --color-status-official: #4a5bb8;
+}

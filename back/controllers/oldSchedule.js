@@ -1,8 +1,10 @@
 // shouldn't this be deleted?
 
 const config = require('../config/config');
+const rangeModel = require('../models/range');
 const moment = require('moment-timezone');
 const _ = require('lodash');
+const getSunset = require('../services/sunset');
 
 /*
 *  Get complete scheduling for a date
@@ -129,7 +131,16 @@ exports.getScheduleDate = async (req, res) => {
 
     let date = req.params.date;
     let tracks = await getTracks();
+    // There is only one range. Read its id, as the raffle does: the configured
+    // id is right only where the database happens to match it, and a new day's
+    // rows are created with this id.
     let rangeId = config.development.range_id;
+    try {
+      const [range] = await rangeModel.readAllRanges();
+      if (range) rangeId = range.id;
+    } catch (e) {
+      console.error('Could not read the range id', e);
+    }
     let reservationId = null;
     let available = null;
     let scheduleId = null;
@@ -166,7 +177,7 @@ exports.getScheduleDate = async (req, res) => {
         trackSupervision: 'absent',
         scheduled: false
       };
-      return _.pick(item, ['id', 'name', 'description', 'short_description', 'notice', 'trackSupervision', 'scheduled']);
+      return _.pick(item, ['id', 'name', 'description', 'description_sv', 'description_en', 'short_description', 'short_description_sv', 'short_description_en', 'requires_range_officer', 'only_22lr', 'daylight_only', 'notice', 'trackSupervision', 'scheduled']);
     });
 
     const trackSupervision = await getTracksupervision(scheduleId);
@@ -179,7 +190,7 @@ exports.getScheduleDate = async (req, res) => {
           trackSupervision: supervision ? supervision.track_supervisor : 'absent',
           scheduled: supervision
         };
-        return _.pick(item, ['id', 'name', 'description', 'short_description', 'notice', 'trackSupervision', 'scheduled']);
+        return _.pick(item, ['id', 'name', 'description', 'description_sv', 'description_en', 'short_description', 'short_description_sv', 'short_description_en', 'requires_range_officer', 'only_22lr', 'daylight_only', 'notice', 'trackSupervision', 'scheduled']);
       });
     }
 
@@ -200,6 +211,7 @@ exports.getScheduleDate = async (req, res) => {
       available: available,
       rangeSupervisorId: rangeSupervisorId,
       arrivingAt: arrivingAt,
+      sunset: getSunset(date),
       rangeSupervision: (!available ? 'closed' : rangeSupervisionState),
       rangeSupervisionScheduled: rangeSupervisionScheduled,
       tracks: tracks

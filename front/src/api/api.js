@@ -8,6 +8,66 @@ const getSchedulingDate = async (date) => {
   return response.data;
 };
 
+const getTrackSections = async () => {
+  const response = await axios.get('/api/track-section');
+  return response.data;
+};
+
+// Edit tracks (#462): a track's fields and rules, and its sections.
+const updateTrack = (id, data) => axios.put(`/api/track/${id}`, data);
+const createTrack = (data) => axios.post('/api/track', data);
+const deleteTrack = (id) => axios.delete(`/api/track/${id}`);
+const createTrackSection = (data) => axios.post('/api/track-section', data);
+const updateTrackSection = (id, data) =>
+  axios.put(`/api/track-section/${id}`, data);
+const deleteTrackSection = (id) => axios.delete(`/api/track-section/${id}`);
+
+// Member associations, for the range officer shift and booking holders.
+const getAssociations = async () => {
+  const response = await axios.get('/api/user', {
+    params: { role: 'association' },
+  });
+  return response.data;
+};
+
+// A day's rows, created when a schedules card is first saved on a day that
+// has none: the range reservation, then its schedule.
+const createReservation = async (data) => {
+  const response = await axios.post('/api/reservation', data);
+  return response.data;
+};
+
+const createSchedule = async (data) => {
+  const response = await axios.post('/api/schedule', data);
+  return response.data;
+};
+
+// Part-day bookings (#492): superusers only.
+const createTrackReservation = async (data) => {
+  const response = await axios.post('/api/track-reservation', data);
+  return response.data;
+};
+
+const updateTrackReservation = async (id, data) => {
+  const response = await axios.put(`/api/track-reservation/${id}`, data);
+  return response.data;
+};
+
+const deleteTrackReservation = (id) =>
+  axios.delete(`/api/track-reservation/${id}`);
+
+const copyTrackDay = (data) => axios.post('/api/track-day-copy', data);
+
+// The range's settings for one or more days (#463).
+const putRangeDay = (data) => axios.put('/api/range-day', data);
+
+const getTrackReservations = async (date) => {
+  const response = await axios.get('/api/track-reservation', {
+    params: { date: dateToString(date) },
+  });
+  return response.data;
+};
+
 const getSchedulingWeek = async (date) => {
   const response = await axios.get(`/api/daterange/week/${dateToString(date)}`);
   return response.data;
@@ -128,6 +188,13 @@ const postScheduledSupervisionTrack = (data) =>
 const patchScheduledSupervisionTrack = (scheduleId, trackId, data) =>
   axios.put(`/api/track-supervision/${scheduleId}/${trackId}`, data);
 
+const getScheduledSupervisionTrack = async (scheduleId, trackId) => {
+  const response = await axios.get(
+    `/api/track-supervision/${scheduleId}/${trackId}`,
+  );
+  return response.data[0];
+};
+
 const getMembers = async () => {
   const response = await axios.get('/api/members');
   return response.data;
@@ -229,6 +296,22 @@ async function putSupervision(id, data) {
 
 export default {
   getSchedulingDate,
+  getTrackSections,
+  updateTrack,
+  createTrack,
+  deleteTrack,
+  createTrackSection,
+  updateTrackSection,
+  deleteTrackSection,
+  getTrackReservations,
+  getAssociations,
+  createReservation,
+  createSchedule,
+  createTrackReservation,
+  updateTrackReservation,
+  deleteTrackReservation,
+  copyTrackDay,
+  putRangeDay,
   getSchedulingWeek,
   getSchedulingFreeform,
   signIn,
@@ -251,6 +334,7 @@ export default {
   sendFeedback,
   postScheduledSupervisionTrack,
   patchScheduledSupervisionTrack,
+  getScheduledSupervisionTrack,
   getMembers,
   patchMembers,
   raffleSupervisors,

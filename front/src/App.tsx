@@ -3,15 +3,20 @@ import { useEffect } from 'react';
 import './shared.module.scss';
 import './App.css';
 
-import { Route, HashRouter as Router, Switch } from 'react-router-dom';
+import {
+  Redirect,
+  Route,
+  HashRouter as Router,
+  Switch,
+} from 'react-router-dom';
 import Dayview from './pages/DayView/DayView';
+import { SchedulesView } from './pages/SchedulesView/SchedulesView';
 import { TabletView } from './pages/TabletView/TabletView';
 import { Weekview } from './pages/WeekView/WeekView';
 import Profile from './profile/profilesettings';
 import Raffle from './raffle/raffle';
 import RenewPassword from './renewPW/RenewPassword';
 import ResetPassword from './resetPW/ResetPassword';
-import Scheduling from './scheduling/Scheduling';
 import SignIn from './signin/SignIn';
 import { Trackview } from './trackview/Trackview';
 
@@ -47,7 +52,9 @@ export function App() {
         <Route path="/weekview/:date?" component={Weekview} />
         <Route path="/monthview/:date?" component={Monthview} />
         <Route path="/trackview/:date?/:track?" component={Trackview} />
-        <Route path="/scheduling/:date?" component={Scheduling} />
+        {/* The old Schedules page's address (#512): old bookmarks land here. */}
+        <Redirect from="/scheduling/:date?" to="/schedules/:date?" />
+        <Route path="/schedules/:date?" component={SchedulesView} />
         <Route path="/tablet" component={TabletView} />
         <Route path="/profile" component={Profile} />
         <Route path="/usermanagement" component={UserManagementView} />

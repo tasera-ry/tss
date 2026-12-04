@@ -1,0 +1,302 @@
+/**
+ * Data layer for the redesigned views (day, track, schedules): maps the live
+ * payloads onto the types in `trackViewTypes.ts`. Nothing is invented here
+ * any more (#510): the day comes from `GET /api/datesupreme/:date`, sections
+ * from `GET /api/track-section`, reservations from
+ * `GET /api/track-reservation?date=`, and each track's rules
+ * (requires_range_officer, only_22lr, daylight_only) are columns of `track`,
+ * edited on the Edit tracks page (#462). Tracks are matched by id, never by
+ * position or name.
+ *
+ * Nothing here writes.
+ */
+
+import type {
+  LaneSection,
+  RangeOfficerState,
+  SegmentStatus,
+  TimeSegment,
+  TrackDetail,
+  TrackOfficerState,
+  TrackViewDay,
+} from './trackViewTypes';
+
+/** One row of `GET /api/track-section`. */
+export interface ApiSection {
+  id: number;
+  track_id: number;
+  /** Display order within the track, from 1. */
+  position: number;
+  lane_count: number;
+  /**
+   * Where a lohko sits, e.g. "Vasemmanpuoleisin". A track that is not
+   * subdivided has one section, named after the track.
+   */
+  name: string;
+  description: string | null;
+  /** Swedish and English; empty or null falls back to Finnish (#462). */
+  description_sv?: string | null;
+  description_en?: string | null;
+}
+
+/** One row of `GET /api/track-reservation?date=`. */
+export interface ApiReservation {
+  id: number;
+  track_section_id: number;
+  /** Null for authority use, which no association holds. */
+  association_id: number | null;
+  association_name: string | null;
+  type: 'private_event' | 'official' | 'closed';
+  /** 'HH:MM:SS'. */
+  start_time: string;
+  end_time: string;
+  lanes_used: number;
+  description: string | null;
+}
+
+/** Shape of one track in the current `datesupreme` payload. Untyped upstream. */
+interface ApiTrack {
+  id: number;
+  name: string;
+  description: string | null;
+  description_sv?: string | null;
+  description_en?: string | null;
+  short_description: string | null;
+  notice: string | null;
+  trackSupervision: string | null;
+  only_22lr?: boolean;
+  daylight_only?: boolean;
+  requires_range_officer?: boolean;
+}
+
+interface ApiDay {
+  date: string;
+  open: string | null;
+  close: string | null;
+  rangeSupervision: string | null;
+  arrivingAt: string | null;
+  sunset?: string | null;
+  tracks: ApiTrack[];
+}
+
+/** 'HH:MM:SS' or 'HH:MM' to minutes from midnight. */
+export function toMinutes(time: string | null | undefined): number | null {
+  if (!time) return null;
+  const [h, m] = time.split(':');
+  const hours = Number(h);
+  const mins = Number(m);
+  if (Number.isNaN(hours) || Number.isNaN(mins)) return null;
+  return hours * 60 + mins;
+}
+
+/** Minutes from midnight to the Finnish 'HH.MM' the customer specified. */
+export function formatTime(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `${String(h).padStart(2, '0')}.${String(m).padStart(2, '0')}`;
+}
+
+/** The existing `track_supervisor` enum maps straight onto the new type. */
+function toTrackOfficer(value: string | null): TrackOfficerState {
+  switch (value) {
+    case 'present':
+    case 'closed':
+      return value;
+    // #419, added to the enum in #451.
+    case 'private_event':
+      return 'private';
+    default:
+      return 'absent';
+  }
+}
+
+function toRangeOfficer(value: string | null): RangeOfficerState {
+  switch (value) {
+    case 'present':
+    case 'confirmed':
+    case 'not confirmed':
+    case 'closed':
+      return value;
+    default:
+      return 'absent';
+  }
+}
+
+const RESERVATION_STATUS: Record<ApiReservation['type'], SegmentStatus> = {
+  private_event: 'private',
+  official: 'official',
+  closed: 'closed',
+};
+
+/** Where reservations overlap, the first of these present is shown. */
+const PRECEDENCE: SegmentStatus[] = ['closed', 'official', 'private'];
+
+/**
+ * Turn one section's reservations into segments that tile the opening hours.
+ *
+ * Reservations may overlap, as long as their lanes fit the section; the backend
+ * checks that on write. The view draws one segment at a time, so the day is cut
+ * at every start and end. Where reservations overlap, their lanes are added up,
+ * their holders named together, and the strongest status shown. Neighbouring
+ * pieces that read the same are joined back together. Time outside the opening
+ * hours is dropped.
+ */
+export function buildSegments(
+  open: number,
+  close: number,
+  laneCount: number,
+  reservations: ApiReservation[],
+): TimeSegment[] {
+  const spans = reservations
+    .map((r) => ({
+      start: Math.max(toMinutes(r.start_time) as number, open),
+      end: Math.min(toMinutes(r.end_time) as number, close),
+      status: RESERVATION_STATUS[r.type],
+      lanes: r.lanes_used,
+      holder: r.association_name,
+    }))
+    .filter((s) => s.start < s.end);
+
+  const cuts = [
+    ...new Set([open, close, ...spans.flatMap((s) => [s.start, s.end])]),
+  ].sort((a, b) => a - b);
+
+  const out: TimeSegment[] = [];
+  for (let i = 1; i < cuts.length; i += 1) {
+    const start = cuts[i - 1];
+    const end = cuts[i];
+    const active = spans.filter((s) => s.start < end && s.end > start);
+
+    let segment: TimeSegment = { start, end, status: 'free' };
+    if (active.length > 0) {
+      const holders = [
+        ...new Set(active.map((s) => s.holder).filter((h) => h !== null)),
+      ];
+      segment = {
+        start,
+        end,
+        status: PRECEDENCE.find((p) =>
+          active.some((s) => s.status === p),
+        ) as SegmentStatus,
+        reservedFor: holders.length > 0 ? holders.join(', ') : undefined,
+        lanesUsed: Math.min(
+          laneCount,
+          active.reduce((sum, s) => sum + s.lanes, 0),
+        ),
+      };
+    }
+
+    const previous = out[out.length - 1];
+    if (
+      previous &&
+      previous.status === segment.status &&
+      previous.lanesUsed === segment.lanesUsed &&
+      previous.reservedFor === segment.reservedFor
+    ) {
+      previous.end = end;
+    } else {
+      out.push(segment);
+    }
+  }
+  return out;
+}
+
+function buildSections(
+  track: ApiTrack,
+  sections: ApiSection[],
+  reservations: ApiReservation[],
+  open: number,
+  close: number,
+  rangeClosed: boolean,
+): LaneSection[] {
+  // A range closed for the day closes every track, track 6 included.
+  const officer = rangeClosed
+    ? 'closed'
+    : toTrackOfficer(track.trackSupervision);
+  const own = sections
+    .filter((s) => s.track_id === track.id)
+    .sort((a, b) => a.position - b.position);
+  // Only a subdivided track names its sections; one section is the whole track.
+  const divided = own.length > 1;
+
+  return own.map((s): LaneSection => {
+    const segments: TimeSegment[] =
+      officer === 'closed'
+        ? [{ start: open, end: close, status: 'closed' }]
+        : buildSegments(
+            open,
+            close,
+            s.lane_count,
+            reservations.filter((r) => r.track_section_id === s.id),
+          );
+    return {
+      id: String(s.id),
+      number: divided ? s.position : null,
+      position: divided ? s.name : undefined,
+      laneCount: s.lane_count,
+      // A private event track is not open to other members, so its free time
+      // is not free. Bookings on it still show as they are.
+      segments:
+        officer === 'private'
+          ? segments.map((seg) =>
+              seg.status === 'free' ? { ...seg, status: 'private' } : seg,
+            )
+          : segments,
+    };
+  });
+}
+
+/**
+ * Map the live payloads into what the redesigned view needs, filling the gaps.
+ * Real: name, description, notice, both supervisor statuses, opening hours,
+ * sections, lane counts, reservations, sunset.
+ */
+export function toTrackViewDay(
+  api: ApiDay | undefined,
+  sections: ApiSection[] = [],
+  reservations: ApiReservation[] = [],
+): TrackViewDay | null {
+  if (!api) return null;
+
+  const open = toMinutes(api.open) ?? 10 * 60;
+  const close = toMinutes(api.close) ?? 19 * 60;
+
+  const tracks: TrackDetail[] = (api.tracks ?? []).map((track) => ({
+    id: track.id,
+    name: track.name,
+    description: track.description ?? '',
+    descriptionSv: track.description_sv ?? '',
+    descriptionEn: track.description_en ?? '',
+    shortDescription: track.short_description ?? '',
+    notice: track.notice ?? null,
+    officer: toTrackOfficer(track.trackSupervision),
+    // B7 (#464): set per track on Edit tracks; missing counts as required.
+    requiresRangeOfficer: track.requires_range_officer !== false,
+    daylightOnly: track.daylight_only ?? false,
+    sections: buildSections(
+      track,
+      sections,
+      reservations,
+      open,
+      close,
+      api.rangeSupervision === 'closed',
+    ),
+    rules: [
+      ...(track.only_22lr ? (['only_22lr'] as const) : []),
+      ...(track.daylight_only ? (['daylight_only'] as const) : []),
+    ],
+  }));
+
+  return {
+    date: api.date,
+    open,
+    close,
+    rangeOfficer: toRangeOfficer(api.rangeSupervision),
+    // Only while the officer is booked: arriving_at is never cleared on
+    // check-in, so a present or closed day can still carry an old time.
+    rangeOfficerArrivingAt:
+      api.rangeSupervision === 'confirmed' ? toMinutes(api.arrivingAt) : null,
+    sunset: toMinutes(api.sunset),
+    tracks,
+  };
+}
