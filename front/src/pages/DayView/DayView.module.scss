@@ -374,3 +374,20 @@
     height: auto;
   }
 }
+
+/* Past days in grey (Pasi, 4.12.2026): the banner and the track cards; the
+   text still says what the status was. Last in the file and !important, to
+   win over the status colours. */
+.past {
+  .supervisorBanner,
+  .statusBadge {
+    background-color: var(--color-status-past) !important;
+    color: var(--color-status-past-text) !important;
+  }
+
+  .trackCard,
+  .trackCard:hover {
+    background-color: var(--color-white) !important;
+    border-color: var(--color-black-tint-20) !important;
+  }
+}

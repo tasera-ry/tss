@@ -21,6 +21,7 @@ import api from '@/api/api';
 import { DateHeader } from '@/lib/components/DateHeader';
 import { InfoBox } from '@/lib/components/InfoBox';
 import { ViewChanger } from '@/lib/components/ViewChanger';
+import { useToday } from '@/lib/hooks/useToday';
 import type { DaySchedule } from '@/types';
 import { JumpToCurrent } from '@/utils/Utils';
 
@@ -146,7 +147,7 @@ export function Monthview() {
   const { date: dateParam } = useParams<{ date?: string }>();
   const isDesktop = useMediaQuery('(min-width:768px)', { noSsr: true });
 
-  const today = moment().format('YYYY-MM-DD');
+  const today = useToday();
   const validDateParam = parseDateParam(dateParam);
   const targetDate = validDateParam ?? today;
   const monthKey = moment(targetDate).format('YYYY-MM');
@@ -418,6 +419,7 @@ function WeekRow({
           status={loading ? null : statuses[day.rangeSupervision]}
           inCurrentMonth={moment(day.date).isSame(targetDate, 'month')}
           isToday={day.date === today}
+          isPast={day.date < today}
           selected={selectedDate === day.date}
           tabbable={tabDate === day.date}
           isDesktop={isDesktop}
@@ -433,6 +435,7 @@ interface DayCellProps {
   status: StatusConfig | null;
   inCurrentMonth: boolean;
   isToday: boolean;
+  isPast: boolean;
   selected: boolean;
   tabbable: boolean;
   isDesktop: boolean;
@@ -444,6 +447,7 @@ function DayCell({
   status,
   inCurrentMonth,
   isToday,
+  isPast,
   selected,
   tabbable,
   isDesktop,
@@ -485,6 +489,7 @@ function DayCell({
     css.dayCell,
     !inCurrentMonth && css.otherMonth,
     shownStatus?.className,
+    shownStatus && isPast && css.past,
     !status && css.loading,
     isToday && css.today,
     selected && css.selected,

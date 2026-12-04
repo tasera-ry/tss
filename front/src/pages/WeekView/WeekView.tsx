@@ -22,6 +22,7 @@ import { Link, useHistory, useParams } from 'react-router-dom';
 import { DateHeader } from '@/lib/components/DateHeader';
 import { InfoBox } from '@/lib/components/InfoBox';
 import { ViewChanger } from '@/lib/components/ViewChanger';
+import { useToday } from '@/lib/hooks/useToday';
 import { useTrackName } from '@/trackview/useTrackName';
 import type { DaySchedule } from '@/types';
 import { JumpToCurrent, getSchedulingWeek } from '@/utils/Utils';
@@ -142,27 +143,6 @@ function parseDateParam(dateParam?: string) {
   if (!dateParam) return null;
   const parsed = moment(dateParam, 'YYYY-MM-DD', true);
   return parsed.isValid() ? parsed.format('YYYY-MM-DD') : null;
-}
-
-// Today's date, updated at midnight and when the tab becomes visible again,
-// so a page left open overnight moves the TODAY marker.
-function useToday() {
-  const [today, setToday] = useState(() => moment().format('YYYY-MM-DD'));
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-arms the midnight timer each time the day changes
-  useEffect(() => {
-    const update = () => setToday(moment().format('YYYY-MM-DD'));
-    const msToMidnight =
-      moment().add(1, 'day').startOf('day').diff(moment()) + 1000;
-    const timer = setTimeout(update, msToMidnight);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, [today]);
-
-  return today;
 }
 
 export const Weekview = () => {

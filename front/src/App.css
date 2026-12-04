@@ -53,6 +53,9 @@
    * closed and 10 from present).
    */
   --color-status-present: #46a457;
+  /* Past days (Pasi, 4.12.2026): one grey for every status; 7.5:1 text. */
+  --color-status-past: var(--color-black-tint-05);
+  --color-status-past-text: var(--color-black-tint-70);
   --color-status-confirmed: #cfe8cf;
   --color-status-predefined: #bfe3ea;
   --color-status-absent: #a9ada8;

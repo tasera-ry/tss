@@ -28,6 +28,7 @@ import api from '@/api/api';
 import { DateHeader } from '@/lib/components/DateHeader';
 import { InfoBox } from '@/lib/components/InfoBox';
 import { ViewChanger } from '@/lib/components/ViewChanger';
+import { useToday } from '@/lib/hooks/useToday';
 import { useLocalized } from '@/lib/useLocalized';
 import { JumpToCurrent } from '@/utils/Utils';
 import { DeviceStatusList } from '../../DeviceStatusList/DeviceStatusList';
@@ -41,9 +42,9 @@ export function Dayview() {
   const history = useHistory();
   const { date: dateParam } = useParams<{ date: string }>();
 
-  const targetDate = useMemo(() => {
-    return dateParam ?? moment().format('YYYY-MM-DD');
-  }, [dateParam]);
+  const today = useToday();
+  const targetDate = dateParam ?? today;
+  const isPast = targetDate < today;
 
   const { data, isLoading } = useQuery({
     queryKey: ['dayview', targetDate],
@@ -119,7 +120,7 @@ export function Dayview() {
           onNext={nextDayClick}
         />
 
-        <div className={classes(css.mainCard)}>
+        <div className={classes(css.mainCard, isPast && css.past)}>
           <div className={classes(css.summaryText)}>
             <Plural value={tracksCount} one="# track" other="# tracks" />
             {' • '}

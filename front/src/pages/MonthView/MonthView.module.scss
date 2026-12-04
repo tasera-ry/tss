@@ -200,6 +200,13 @@ $desktop: 768px;
   color: var(--color-white);
 }
 
+/* Past days in grey, after the status colours so it wins (Pasi, 4.12.2026);
+   the text and icon still say what the status was. */
+.past {
+  background-color: var(--color-status-past);
+  color: var(--color-status-past-text);
+}
+
 .otherMonth {
   background-color: var(--color-black-tint-05);
   // 7.5:1 on the grey fill; these are links, so they need 4.5:1 (WCAG 1.4.3).

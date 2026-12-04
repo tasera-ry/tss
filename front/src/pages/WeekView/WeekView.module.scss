@@ -485,15 +485,14 @@ $wide: 922px;
   }
 }
 
-/* Only the row layout greys out past days, as in the Figma. The grey text
+/* Past days in grey on every layout, so past, today and future read apart
+   (Pasi, 4.12.2026); the text still says what the status was. The grey text
    keeps 4.5:1 on the grey fill (WCAG 1.4.3). */
 .past .dayStatus {
-  @include wide {
-    background-color: var(--color-black-tint-05);
-    color: var(--color-black-tint-70);
+  background-color: var(--color-status-past);
+  color: var(--color-status-past-text);
 
-    .timeText {
-      opacity: 1;
-    }
+  .timeText {
+    opacity: 1;
   }
 }
