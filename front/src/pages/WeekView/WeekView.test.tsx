@@ -146,11 +146,11 @@ describe('Weekview', () => {
       buildWeek('2026-10-12', (day) =>
         day.date === '2026-10-17'
           ? {
-              tracks: day.tracks.map((t) => ({
-                ...t,
-                notice: 'Kilpailu',
-              })),
-            }
+            tracks: day.tracks.map((t) => ({
+              ...t,
+              notice: 'Kilpailu',
+            })),
+          }
           : {},
       ),
     );
@@ -185,12 +185,12 @@ describe('Weekview', () => {
       buildWeek('2026-10-12', (day) =>
         day.date === '2026-10-17'
           ? {
-              tracks: day.tracks.map((t, i) => ({
-                ...t,
-                notice:
-                  i === 0 ? 'Kilpailu klo 10-14' : i === 2 ? 'Huolto' : null,
-              })),
-            }
+            tracks: day.tracks.map((t, i) => ({
+              ...t,
+              notice:
+                i === 0 ? 'Kilpailu klo 10-14' : i === 2 ? 'Huolto' : null,
+            })),
+          }
           : {},
       ),
     );
@@ -242,11 +242,11 @@ describe('Weekview', () => {
   });
 
   it('shows the week as placeholder cards while loading', async () => {
-    vi.mocked(getSchedulingWeek).mockReturnValue(new Promise(() => {}));
+    vi.mocked(getSchedulingWeek).mockReturnValue(new Promise(() => { }));
     await renderAt('2026-10-14');
 
-    expect(screen.getByText('12.10.2026')).toBeInTheDocument();
-    expect(screen.getByText('18.10.2026')).toBeInTheDocument();
+    expect(await screen.findByText('12.10.2026')).toBeInTheDocument();
+    expect(await screen.findByText('18.10.2026')).toBeInTheDocument();
     expect(screen.queryAllByRole('link', { name: /2026/ })).toHaveLength(0);
     expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(
@@ -323,9 +323,9 @@ describe('Weekview', () => {
       buildWeek('2026-10-12', (day) =>
         day.date === '2026-10-13'
           ? {
-              arriving_at: '17:30:00',
-              tracks: day.tracks.map((t) => ({ ...t, notice: 'Kilpailu' })),
-            }
+            arriving_at: '17:30:00',
+            tracks: day.tracks.map((t) => ({ ...t, notice: 'Kilpailu' })),
+          }
           : {},
       ),
     );
