@@ -90,6 +90,14 @@ describe('testing Dayview component', () => {
     expect(screen.getByText('Range closed')).toBeInTheDocument();
   });
 
+  it('greys out a past day', async () => {
+    vi.mocked(useParams).mockImplementation(() => ({ date: '2020-10-21' }));
+    const { container } = await renderDayview();
+    expect(container.querySelector('[class*="mainCard"]')?.className).toMatch(
+      /past/,
+    );
+  });
+
   it('should show the correct date from search params', async () => {
     vi.mocked(useParams).mockImplementation(() => ({
       date: '2020-10-21',

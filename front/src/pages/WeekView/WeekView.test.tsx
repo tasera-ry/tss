@@ -127,6 +127,18 @@ describe('Weekview', () => {
     expect(screen.getByText('Arrival time unknown')).toBeInTheDocument();
   });
 
+  it('greys out the days before today', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-15T12:00:00'));
+    vi.mocked(getSchedulingWeek).mockResolvedValue(buildWeek('2026-10-12'));
+    await renderAt('2026-10-15');
+
+    const links = await screen.findAllByRole('link', { name: /2026/ });
+    expect(links[2].className).toMatch(/past/);
+    expect(links[3].className).not.toMatch(/past/);
+    expect(links[4].className).not.toMatch(/past/);
+  });
+
   it('marks today and days with track notices', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-15T12:00:00'));

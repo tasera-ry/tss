@@ -121,6 +121,22 @@ describe('testing monthview', () => {
     );
   });
 
+  it('greys out the days before today', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-21T12:00:00'));
+    setDesktop(true);
+    setDateParam('2026-10-21');
+    const { container } = renderMonthview();
+    const cell = (date: string) =>
+      container.querySelector(`[data-date="${date}"]`)?.className;
+
+    await waitFor(() => expect(cell('2026-10-20')).toMatch(/past/), {
+      timeout: 5000,
+    });
+    expect(cell('2026-10-21')).not.toMatch(/past/);
+    expect(cell('2026-10-22')).not.toMatch(/past/);
+  });
+
   it('should render monthview when URL is valid', async () => {
     setDateParam('2020-10-21');
     renderMonthview();
