@@ -1,6 +1,7 @@
 const path = require('path');
 const root = path.join(__dirname, '..');
 const services = require(path.join(root, 'services'));
+const models = require(path.join(root, 'models'));
 
 const _ = require('lodash');
 
@@ -8,6 +9,12 @@ async function createReservation(request, response, next) {
   const query = response.locals.matched;
 
   try {
+    // There is only one shooting range, so the id is read from the database instead of trusting the client
+    const ranges = await models.range.readAllRanges();
+    if (ranges.length > 0) {
+      query.range_id = ranges[0].id;
+    }
+    
     response.locals.queryResult = await services.reservation.create(query);
   } catch(e) {
     return next(e);
