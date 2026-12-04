@@ -18,7 +18,7 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
-    "@hookform/resolvers": "^4.1.2",
+    "@hookform/resolvers": "^5.9.2",
     "@lingui/core": "^5.9.5",
     "@lingui/react": "^5.9.5",
     "@mui/icons-material": "^6.1.6",
@@ -38,7 +38,7 @@
     "react-cookie": "^4.0.3",
     "react-day-picker": "^9.6.4",
     "react-dom": "^17.0.2",
-    "react-hook-form": "^7.54.2",
+    "react-hook-form": "^7.92.0",
     "react-nice-input-password": "^2.7.0",
     "react-query": "^3.39.3",
     "react-router": "^5.2.0",
