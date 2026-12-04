@@ -247,6 +247,71 @@ router
   .put(validators.track.update, middlewares.track.update, controllers.track.update)
   .delete(validators.track.delete, middlewares.track.delete, controllers.track.delete);
 
+/*
+ *  Track sections and part-day reservations (#420, #421). Reading is public, for
+ *  the track view.
+ */
+router
+  .route('/track-section')
+  .get(validators.trackSection.readFilter, middlewares.trackSection.read, controllers.trackSection.read)
+  .post(
+    middlewares.jwt.read,
+    middlewares.user.hasProperty('role', 'superuser'),
+    validators.trackSection.create,
+    middlewares.trackSection.create,
+    controllers.trackSection.create
+  );
+
+// Editing a track's sections (#462): admins only. Fewer lanes, or deleting,
+// is refused while bookings from today on need them.
+router
+  .route('/track-section/:id')
+  .all(middlewares.jwt.read, middlewares.user.hasProperty('role', 'superuser'))
+  .put(validators.trackSection.update, middlewares.trackSection.update, controllers.trackSection.update)
+  .delete(validators.trackSection.delete, middlewares.trackSection.delete, controllers.trackSection.delete);
+
+// Writes are for admins only: TASERA edits schedules itself (Pasi Autio,
+// 13.11.2026), so that every member is treated the same.
+router
+  .route('/track-reservation')
+  .get(validators.trackReservation.readFilter, middlewares.trackReservation.read, controllers.trackReservation.read)
+  .post(
+    middlewares.jwt.read,
+    middlewares.user.hasProperty('role', 'superuser'),
+    validators.trackReservation.create,
+    middlewares.trackReservation.create,
+    controllers.trackReservation.create
+  );
+
+// The range's settings for one or more days: open or closed, hours, range
+// officer shift. Saving the range card and copying it both use this (#463).
+router
+  .route('/range-day')
+  .put(
+    middlewares.jwt.read,
+    middlewares.user.hasProperty('role', 'superuser'),
+    validators.rangeDay.write,
+    middlewares.rangeDay.write,
+    controllers.rangeDay.write
+  );
+
+// A track's day copied to other days, all or nothing (#463).
+router
+  .route('/track-day-copy')
+  .post(
+    middlewares.jwt.read,
+    middlewares.user.hasProperty('role', 'superuser'),
+    validators.trackReservation.copy,
+    middlewares.trackReservation.copy,
+    controllers.trackReservation.copy
+  );
+
+router
+  .route('/track-reservation/:id')
+  .all(middlewares.jwt.read, middlewares.user.hasProperty('role', 'superuser'))
+  .put(validators.trackReservation.update, middlewares.trackReservation.update, controllers.trackReservation.update)
+  .delete(validators.trackReservation.delete, middlewares.trackReservation.delete, controllers.trackReservation.delete);
+
 router
   .route('/daterange/week/:begin')
   .get(middlewares.daterange.readWeek, controllers.daterange.read);

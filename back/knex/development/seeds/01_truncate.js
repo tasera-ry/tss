@@ -8,6 +8,8 @@ exports.seed = async function (knex) {
 		return await promise;
 	};
 	await truncate('pending_emails');
+	await truncate('track_reservation');
+	await truncate('track_section');
 	await truncate('track_supervision_history');
 	await truncate('track_supervision');
 	await truncate('range_supervision');

@@ -26,12 +26,21 @@ export default ({ mode }) => {
           ws: true,
           rewriteWsOrigin: true,
         },
+        '/socket.io': {
+          target: process.env.VITE_PROXY_API ?? 'http://localhost:8000',
+          changeOrigin: true,
+          ws: true,
+        },
       },
     },
     test: {
       environment: 'jsdom',
       globals: true,
       setupFiles: './src/setupTests.ts',
+      // Several component tests legitimately take 3-4s (Scheduling renders a
+      // large form and waits on the Lingui catalog), which left almost no
+      // headroom under the 5s default once more test files ran in parallel.
+      testTimeout: 15000,
       coverage: {
         provider: 'v8',
         reporter: ['text', 'json', 'html'],
