@@ -58,7 +58,11 @@ const model = {
     query.leftJoin('scheduled_range_supervision', 'range_reservation.id', 'scheduled_range_supervision.range_reservation_id')
       .leftJoin('range_supervision', 'scheduled_range_supervision.id', 'range_supervision.scheduled_range_supervision_id')
       .leftJoin('track_supervision', 'scheduled_range_supervision.id', 'track_supervision.scheduled_range_supervision_id')
-      .leftJoin('track', 'track_supervision.track_id', 'track.id');
+      .leftJoin('track', 'track_supervision.track_id', 'track.id')
+      // Whether any track has a booking that day, of any type.
+      .select('*', knex.raw(
+        'exists (select 1 from track_reservation' +
+        ' where track_reservation.date = iv.date) as has_reservations'));
 
     return query;
   },

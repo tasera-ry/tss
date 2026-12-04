@@ -1,104 +1,65 @@
-@import '../shared.module.scss';
+/**
+ * Segment fills for the track view.
+ *
+ * Colour comes from the --color-status-* tokens in App.css, read at runtime so
+ * the values live in one place (see App.css for the palette and its limits).
+ * Every segment also carries its status as text: colour is never the only
+ * signal.
+ */
 
-.available {
-  background-color: $COLOR_GREEN;
-}
-.closed {
-  background-color: $COLOR_RED_LIGHT;
-}
-.unavailable {
-  background-color: $COLOR_BLACK_TINT_05;
-}
-.confirmed {
-  background-color: $COLOR_GREEN_LIGHT;
-}
-.notConfirmed {
-  background-color: $COLOR_TURQUOISE;
+.segPrivate {
+  background-color: var(--color-status-private);
+  color: #000;
 }
 
-.wholeScreenDiv {
-  text-align: center;
-  align-items: center;
+.segOfficial {
+  background-color: var(--color-status-official);
+  color: #fff;
 }
 
-.trackNameAndType {
-  @extend .layout-row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-end;
-  text-align: center;
-  padding: 8px;
+.segClosed {
+  background-color: var(--color-status-closed);
+  color: #fff;
 }
 
-.infoBox {
-  background-color: $COLOR_BLACK_TINT_20;
-  outline: 2px solid $COLOR_BLACK;
-  color: $COLOR_BLACK;
-  width: fit-content;
-  min-width: 50%;
-  max-width: 50%;
-  height: fit-content;
-  border: 1px;
-  margin: 0 auto;
-  margin-bottom: 15px;
-  text-align: center;
-  align-items: center;
-  padding: 12px;
-  min-height: 48px;
+/** Unavailable because a supervisor is missing, not because it is reserved. */
+.segBlocked {
+  background-color: var(--color-status-blocked);
+  color: #000;
 }
 
-.preWrap {
-  white-space: pre-wrap;
+/**
+ * The hours after sunset on tracks with no shooting after dark, laid over the
+ * segments so their colour still shows through. White text on it is at least
+ * 5.5:1 over every status colour (lowest over free).
+ */
+.afterSunset {
+  background-color: rgb(30 36 51 / 0.6);
+  color: #fff;
 }
 
-.trackStyles {
-  color: $COLOR_BLACK;
-  padding: 12px;
-  text-align: center;
-  align-items: center;
-  width: 60vw;
-  margin-left: 19vw;
-  font-weight: bold;
-  font-size: larger;
+/** Small keys beside each row of the list, in the same colours. */
+.markPrivate {
+  background-color: var(--color-status-private);
 }
 
-.backLink > svg {
-  margin-bottom: -7px;
-  margin-right: 5px;
-  text-align: center;
-  align-items: center;
-  color: $COLOR_BLACK;
+.markOfficial {
+  background-color: var(--color-status-official);
 }
 
-@media only screen and (max-width: 768px) {
-  .wholeScreenDiv {
-    text-align: center;
-    align-items: left;
-  }
-  .infoBox {
-    background-color: $COLOR_BLACK_TINT_20;
-    outline: 2px solid $COLOR_BLACK;
-    color: $COLOR_BLACK;
-    width: 80%;
-    border: 1px;
-    height: 10%;
-    margin-bottom: 15px;
-    margin-right: 10%;
-  }
-  .trackNameAndType {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-end;
-    text-align: center;
-    padding: 8px;
-  }
+.markClosed {
+  background-color: var(--color-status-closed);
+}
 
-  .trackStyles {
-    color: $COLOR_BLACK;
-    padding: 12px;
-    width: 80vw;
-    margin-left: 8vw;
-  }
+.markBlocked {
+  background-color: var(--color-status-blocked);
+}
+
+.markFree {
+  background-color: var(--color-status-free);
+}
+
+/** Supervisor present. A dot beside text, never the only signal. */
+.dotPresent {
+  background-color: var(--color-status-present);
 }
