@@ -1,10 +1,22 @@
-const _ = require('lodash');
-
 const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
 
-const TRACK_FIELDS = ['range_id', 'name', 'description', 'short_description'];
+const _ = require('lodash');
+
+const TRACK_FIELDS = [
+  'range_id',
+  'name',
+  'description',
+  'short_description',
+  'requires_range_officer',
+  'only_22lr',
+  'daylight_only',
+  'description_sv',
+  'description_en',
+  'short_description_sv',
+  'short_description_en',
+];
 
 const model = {
   /**
@@ -13,20 +25,24 @@ const model = {
    * @param {object} track - Track's properties, { range_id, name, description }
    * @return {Promise<number[]>} The added tracks id
    *
-   * model.create({ range_id: 1, name: 'Shooting track 1', description: '100m Kohdistusrata', short_description: '100m Kohdistus'})
+   * model.create({ range_id: 1, name: 'Shooting track 1', description: '100m Kohdistusrata', short_description: '100m Kohdistus', lane_count: 4 })
    */
   create: async function createTrack(trackInfo) {
     const track = _.pick(trackInfo, TRACK_FIELDS);
 
-    return await knex.transaction(trx => {
-      return trx
-        .returning('id')
-        .insert(track)
-        .into('track')
-        .then((ids) => {
-          return ids[0].id;
-        }).then(trx.commit)
-        .catch(trx.rollback);
+    // Every track has at least one section (#462): a new track gets one,
+    // named after it, in the same transaction.
+    return knex.transaction(async trx => {
+      const [row] = await trx('track').insert(track).returning('id');
+      const id = row.id ?? row;
+      await trx('track_section').insert({
+        track_id: id,
+        position: 1,
+        lane_count: trackInfo.lane_count,
+        name: track.name,
+        description: ''
+      });
+      return id;
     });
   },
 

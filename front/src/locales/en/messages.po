@@ -13,36 +13,91 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:83
-#: src/upcomingsupervisions/LoggedIn.jsx:142
-#: src/upcomingsupervisions/LoggedIn.jsx:191
-#: src/profile/profilepages/supervisions.tsx:264
+#: src/pages/EditTracksView/TrackEditCard.tsx:288
+msgid ".22LR only"
+msgstr ".22LR only"
+
+#: src/trackview/Trackview.tsx:432
+msgid ".22LR only."
+msgstr ".22LR only."
+
+#. placeholder {1}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:325
+msgid "{1} is told of the change."
+msgstr "{1} is told of the change."
+
+#. placeholder {2}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:370
+msgid "{2} has declined the shift."
+msgstr "{2} has declined the shift."
+
+#: src/trackview/Trackview.tsx:719
+msgid "{booked, plural, one {# lane booked} other {# lanes booked}}"
+msgstr "{booked, plural, one {# lane booked} other {# lanes booked}}"
+
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:153
+#: src/pages/SchedulesView/CopyPanel.tsx:260
+msgid "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
+msgstr "{chosen, plural, one {Copy to # day} other {Copy to # days}}"
+
+#: src/pages/SchedulesView/TrackCard.tsx:192
+#: src/pages/SchedulesView/RangeCard.tsx:160
+msgid "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
+msgstr "{copiedTo, plural, one {Copied to # day.} other {Copied to # days.}}"
+
+#: src/pages/DayView/DayView.tsx:126
+msgid "{equipmentCount, plural, one {# device} other {# devices}}"
+msgstr "{equipmentCount, plural, one {# device} other {# devices}}"
+
+#: src/pages/SchedulesView/CopyPanel.tsx:138
+msgid "{free}/{total} free"
+msgstr "{free}/{total} free"
+
+#: src/pages/DayView/DayView.tsx:124
+msgid "{tracksCount, plural, one {# track} other {# tracks}}"
+msgstr "{tracksCount, plural, one {# track} other {# tracks}}"
+
+#: src/pages/MonthView/MonthView.tsx:347
+msgid "{weekCount} weeks · select a day to see the tracks"
+msgstr "{weekCount} weeks · select a day to see the tracks"
+
+#: src/pages/WeekView/WeekView.tsx:257
+msgid "7 days · select a day to see the tracks"
+msgstr "7 days · select a day to see the tracks"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:430
+msgid "A track needs at least one section."
+msgstr "A track needs at least one section."
+
+#: src/upcomingsupervisions/LoggedIn.jsx:75
+#: src/upcomingsupervisions/LoggedIn.jsx:131
+#: src/upcomingsupervisions/LoggedIn.jsx:179
+#: src/profile/profilepages/supervisions.tsx:262
 msgid "Absent"
 msgstr "Absent"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:44
+#: src/lib/components/Navbar/DrawerMenu.tsx:45
 msgid "Account dashboard"
 msgstr "Account dashboard"
 
 #: src/profile/profilepages/supervisions.tsx:105
 #: src/profile/profilepages/officerform.jsx:53
-#: src/pages/EditTracksView/EditTracksView.tsx:72
 msgid "Actions"
 msgstr "Actions"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:218
 msgid "Add"
 msgstr "Add"
 
-#: src/scheduling/Scheduling.jsx:1172
-msgid "Add estimated time of arrival"
-msgstr "Add estimated time of arrival"
+#: src/pages/SchedulesView/TrackCard.tsx:352
+msgid "Add booking"
+msgstr "Add booking"
 
 #: src/pages/InfoMessageManagementView/InfoMessageManagementView.tsx:10
 msgid "Add info"
 msgstr "Add info"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:36
+#: src/lib/components/Navbar/DrawerMenu.tsx:37
 msgid "Add info message"
 msgstr "Add info message"
 
@@ -54,9 +109,22 @@ msgstr "Add new range officer"
 msgid "Add range officer"
 msgstr "Add range officer"
 
-#: src/scheduling/Scheduling.jsx:1235
-msgid "Advanced options"
-msgstr "Advanced options"
+#: src/pages/EditTracksView/TrackEditCard.tsx:493
+msgid "Add section"
+msgstr "Add section"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:121
+#: src/pages/EditTracksView/EditTracksView.tsx:156
+msgid "Add track"
+msgstr "Add track"
+
+#: src/trackview/Trackview.tsx:622
+msgid "After sunset"
+msgstr "After sunset"
+
+#: src/pages/SchedulesView/TrackCard.tsx:479
+msgid "All lanes"
+msgstr "All lanes"
 
 #: src/EmailSettings/EmailSettings.tsx:300
 msgid ""
@@ -102,10 +170,6 @@ msgstr ""
 msgid "Amount of supervisions"
 msgstr "Amount of supervisions"
 
-#: src/raffle/RaffleDatePicker.jsx:29
-#~ msgid "April"
-#~ msgstr "April"
-
 #. placeholder {0}: user.name
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:141
 msgid "Are you sure you want to delete {0}?"
@@ -115,13 +179,11 @@ msgstr "Are you sure you want to delete {0}?"
 msgid "Are you sure you want to delete this message?"
 msgstr "Are you sure you want to delete this message?"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:112
-msgid "Are you sure you want to delete this track?"
-msgstr "Are you sure you want to delete this track?"
-
-#: src/usermanagement/UserManagementView.jsx:993
-#~ msgid "Are you sure?"
-#~ msgstr "Are you sure?"
+#: src/pages/WeekView/WeekView.tsx:340
+#: src/pages/MonthView/MonthView.tsx:468
+#: src/pages/MonthView/MonthView.tsx:600
+msgid "Arrival time unknown"
+msgstr "Arrival time unknown"
 
 #: src/profile/profilepages/supervisions.tsx:102
 msgid "Assigned officer"
@@ -137,7 +199,7 @@ msgstr "Assigned officer"
 msgid "Association"
 msgstr "Association"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:40
+#: src/lib/components/Navbar/DrawerMenu.tsx:41
 msgid "Association dashboard"
 msgstr "Association dashboard"
 
@@ -158,28 +220,43 @@ msgstr "Association's upcoming supervisions"
 msgid "Associations"
 msgstr "Associations"
 
-#: src/raffle/RaffleDatePicker.jsx:33
-#~ msgid "August"
-#~ msgstr "August"
+#: src/pages/SchedulesView/BookingForm.tsx:228
+msgid "Authority use takes the whole track: every section and lane."
+msgstr "Authority use takes the whole track: every section and lane."
+
+#: src/pages/DayView/DayView.tsx:286
+msgid "Awaiting range officer"
+msgstr "Awaiting range officer"
 
 #: src/pages/UserManagement/UserManagementView.tsx:72
 msgid "Back"
 msgstr "Back"
 
-#: src/trackview/Trackview.tsx:159
-msgid "Back to dayview"
-msgstr "Back to dayview"
+#: src/trackview/Trackview.tsx:215
+msgid "Back to day view"
+msgstr "Back to day view"
 
-#: src/pages/DayView/DayView.tsx:100
-msgid "Back to weekview"
-msgstr "Back to weekview"
+#: src/pages/SchedulesView/BookingForm.tsx:271
+msgid "Booked by"
+msgstr "Booked by"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:614
+#: src/pages/SchedulesView/TrackCard.tsx:277
+#: src/pages/SchedulesView/CopyPanel.tsx:222
+msgid "Bookings"
+msgstr "Bookings"
+
+#: src/upcomingsupervisions/LoggedIn.jsx:522
 #: src/profile/profilepages/officerform.jsx:84
 #: src/pages/UserManagement/components/dialogs/ChangePasswordSelfDialog.tsx:133
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:92
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:167
 #: src/pages/TabletView/components/OpenHoursSection.tsx:145
+#: src/pages/SchedulesView/TrackCard.tsx:508
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:165
+#: src/pages/SchedulesView/CopyPanel.tsx:272
+#: src/pages/SchedulesView/BookingForm.tsx:318
+#: src/pages/EditTracksView/TrackEditCard.tsx:535
+#: src/pages/EditTracksView/EditTracksView.tsx:229
 #: src/lib/components/Navbar/FeedbackWindow.tsx:45
 msgid "Cancel"
 msgstr "Cancel"
@@ -188,15 +265,16 @@ msgstr "Cancel"
 msgid "CC"
 msgstr "CC"
 
+#: src/pages/SchedulesView/BookingForm.tsx:172
+#: src/pages/SchedulesView/BookingForm.tsx:175
+msgid "Change booking"
+msgstr "Change booking"
+
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:60
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:65
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:79
 msgid "Change email address"
 msgstr "Change email address"
-
-#: src/usermanagement/UserManagementView.jsx:1251
-#~ msgid "Change Email for user:"
-#~ msgstr "Change Email for user:"
 
 #: src/profile/profilesettings.jsx:26
 #: src/profile/profilepages/changepassword.tsx:74
@@ -207,15 +285,7 @@ msgstr "Change email address"
 msgid "Change password"
 msgstr "Change password"
 
-#: src/usermanagement/UserManagementView.jsx:1176
-#~ msgid "Change password for"
-#~ msgstr "Change password for"
-
-#: src/usermanagement/UserManagementView.jsx:1298
-#~ msgid "Change role for user:"
-#~ msgstr "Change role for user:"
-
-#: src/pages/TabletView/TabletView.tsx:124
+#: src/pages/TabletView/TabletView.tsx:157
 msgid "Change track officer status by choosing color. Change number of track users with buttons"
 msgstr "Change track officer status by choosing color. Change number of track users with buttons"
 
@@ -227,8 +297,8 @@ msgstr "CHECK"
 msgid "Choose \"Yes\" to use SSL/TLS encryption from the start of the connection (typically with port 465). Choose \"No\" for unencrypted connections that may upgrade via STARTTLS (typically with port 587). This setting must match your email provider's requirements for the specified port, otherwise connection will fail."
 msgstr "Choose \"Yes\" to use SSL/TLS encryption from the start of the connection (typically with port 465). Choose \"No\" for unencrypted connections that may upgrade via STARTTLS (typically with port 587). This setting must match your email provider's requirements for the specified port, otherwise connection will fail."
 
-#: src/scheduling/Scheduling.jsx:1031
 #: src/pages/StatisticsView/StatisticsView.tsx:77
+#: src/pages/SchedulesView/SchedulesView.tsx:247
 msgid "Choose date"
 msgstr "Choose date"
 
@@ -236,25 +306,33 @@ msgstr "Choose date"
 msgid "Choose dates for the raffle"
 msgstr "Choose dates for the raffle"
 
-#: src/VisitorLogging/VisitorLogging.jsx:136
-#~ msgid "Close"
-#~ msgstr "Close"
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:124
+#: src/pages/SchedulesView/CopyPanel.tsx:232
+msgid "Chosen: {chosen}"
+msgstr "Chosen: {chosen}"
 
-#: src/scheduling/Scheduling.jsx:1227
-msgid "Close All"
-msgstr "Close All"
+#: src/pages/WeekView/WeekView.tsx:472
+msgid "Close"
+msgstr "Close"
 
-#: src/usermanagement/UserManagementView.jsx:1505
-#~ msgid "Close editing mode"
-#~ msgstr "Close editing mode"
-
-#: src/scheduling/Scheduling.jsx:963
-#: src/pages/TabletView/components/TrackCard.tsx:20
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:119
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:140
-#: src/pages/DayView/DayView.tsx:194
+#: src/trackview/Trackview.tsx:476
+#: src/pages/TabletView/components/TrackCard.tsx:21
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:109
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:126
+#: src/pages/SchedulesView/TrackCard.tsx:125
+#: src/pages/SchedulesView/TrackCard.tsx:438
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:97
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
+#: src/pages/SchedulesView/CopyPanel.tsx:87
+#: src/pages/SchedulesView/CopyPanel.tsx:191
+#: src/pages/DayView/DayView.tsx:263
 msgid "Closed"
 msgstr "Closed"
+
+#: src/pages/SchedulesView/RangeCard.tsx:271
+msgid "Closes"
+msgstr "Closes"
 
 #: src/EmailSettings/EmailSettings.tsx:297
 msgid "Compiled shift changes"
@@ -264,9 +342,9 @@ msgstr "Compiled shift changes"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:73
-#: src/upcomingsupervisions/LoggedIn.jsx:127
-#: src/upcomingsupervisions/LoggedIn.jsx:185
+#: src/upcomingsupervisions/LoggedIn.jsx:68
+#: src/upcomingsupervisions/LoggedIn.jsx:118
+#: src/upcomingsupervisions/LoggedIn.jsx:173
 msgid "Confirm date"
 msgstr "Confirm date"
 
@@ -280,26 +358,22 @@ msgstr "Confirm new password"
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:578
+#: src/upcomingsupervisions/LoggedIn.jsx:488
 #: src/profile/profilepages/supervisions.tsx:84
 msgid "Confirm supervisions"
 msgstr "Confirm supervisions"
-
-#: src/scheduling/Scheduling.jsx:1188
-msgid "Confirm time"
-msgstr "Confirm time"
 
 #: src/profile/profilepages/changepassword.tsx:27
 msgid "Confirmation doesn't match the new password"
 msgstr "Confirmation doesn't match the new password"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:79
-#: src/upcomingsupervisions/LoggedIn.jsx:134
-#: src/upcomingsupervisions/LoggedIn.jsx:188
-#: src/upcomingsupervisions/LoggedIn.jsx:196
-#: src/upcomingsupervisions/LoggedIn.jsx:230
-#: src/scheduling/Scheduling.jsx:1151
-#: src/profile/profilepages/supervisions.tsx:261
+#: src/upcomingsupervisions/LoggedIn.jsx:71
+#: src/upcomingsupervisions/LoggedIn.jsx:124
+#: src/upcomingsupervisions/LoggedIn.jsx:176
+#: src/upcomingsupervisions/LoggedIn.jsx:184
+#: src/upcomingsupervisions/LoggedIn.jsx:218
+#: src/profile/profilepages/supervisions.tsx:260
+#: src/pages/SchedulesView/RangeCard.tsx:350
 msgid "Confirmed"
 msgstr "Confirmed"
 
@@ -311,9 +385,26 @@ msgstr "Connection failed. Please check the server, port, and SSL settings."
 msgid "Connection timed out. Check network connectivity.!"
 msgstr "Connection timed out. Check network connectivity.!"
 
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:90
+#: src/pages/SchedulesView/CopyPanel.tsx:198
+msgid "Copy"
+msgstr "Copy"
+
+#: src/pages/SchedulesView/TrackCard.tsx:363
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:87
+#: src/pages/SchedulesView/RangeCard.tsx:414
+#: src/pages/SchedulesView/CopyPanel.tsx:178
+msgid "Copy to other days"
+msgstr "Copy to other days"
+
 #: src/raffle/raffle.tsx:77
 msgid "Could not load associations"
 msgstr "Could not load associations"
+
+#: src/pages/WeekView/WeekView.tsx:215
+#: src/pages/MonthView/MonthView.tsx:224
+msgid "Could not load the schedule. Please try again later."
+msgstr "Could not load the schedule. Please try again later."
 
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:93
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:103
@@ -333,14 +424,20 @@ msgstr "Current password"
 msgid "Date"
 msgstr "Date"
 
+#: src/trackview/Trackview.tsx:237
 #: src/pages/StatisticsView/StatisticsView.tsx:89
-#: src/lib/components/ViewChanger.jsx:39
+#: src/lib/components/ViewChanger.jsx:49
 msgid "Day"
 msgstr "Day"
 
-#: src/raffle/RaffleDatePicker.jsx:37
-#~ msgid "December"
-#~ msgstr "December"
+#: src/pages/MonthView/MonthView.tsx:630
+msgid "Day of the previous or next month"
+msgstr "Day of the previous or next month"
+
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:121
+#: src/pages/SchedulesView/CopyPanel.tsx:229
+msgid "Days"
+msgstr "Days"
 
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:28
 msgid "Define range officer status by choosing color"
@@ -348,32 +445,45 @@ msgstr "Define range officer status by choosing color"
 
 #: src/profile/profilepages/officerform.jsx:69
 #: src/profile/profilepages/officerform.jsx:92
-#: src/pages/EditTracksView/components/TrackRow.tsx:189
+#: src/pages/SchedulesView/TrackCard.tsx:498
+#: src/pages/SchedulesView/TrackCard.tsx:533
+#: src/pages/EditTracksView/TrackEditCard.tsx:528
 msgid "Delete"
 msgstr "Delete"
 
-#: src/usermanagement/UserManagementView.jsx:525
-#~ msgid "Delete profile"
-#~ msgstr "Delete profile"
+#. placeholder {2}: track.name
+#: src/pages/EditTracksView/TrackEditCard.tsx:505
+msgid "Delete {2}? This also deletes its sections, its bookings and its schedule history, and cannot be undone."
+msgstr "Delete {2}? This also deletes its sections, its bookings and its schedule history, and cannot be undone."
 
 #: src/profile/profilepages/officerform.jsx:81
 msgid "Delete range officer"
 msgstr "Delete range officer"
 
+#: src/pages/SchedulesView/TrackCard.tsx:489
+msgid "Delete this booking?"
+msgstr "Delete this booking?"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:544
+msgid "Delete track"
+msgstr "Delete track"
+
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:181
 msgid "Delete user"
 msgstr "Delete user"
 
-#: src/pages/EditTracksView/EditTracksView.tsx:70
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:92
+#: src/pages/EditTracksView/TrackEditCard.tsx:340
+#: src/pages/EditTracksView/TrackEditCard.tsx:445
+#: src/pages/EditTracksView/EditTracksView.tsx:193
 msgid "Description"
 msgstr "Description"
 
-#: src/scheduling/Scheduling.jsx:613
-msgid "Details"
-msgstr "Details"
+#: src/pages/SchedulesView/BookingForm.tsx:289
+msgid "Description (optional)"
+msgstr "Description (optional)"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:43
+#: src/pages/DayView/DayView.tsx:156
 msgid "Devices"
 msgstr "Devices"
 
@@ -392,24 +502,12 @@ msgstr "E-mail address is required!"
 
 #: src/pages/UserManagement/UserManagementView.tsx:137
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:45
-#: src/pages/EditTracksView/components/TrackRow.tsx:181
+#: src/pages/SchedulesView/TrackCard.tsx:518
 msgid "Edit"
 msgstr "Edit"
 
-#: src/usermanagement/UserManagementView.jsx:1423
-#~ msgid "Edit email address"
-#~ msgstr "Edit email address"
-
-#: src/scheduling/Scheduling.jsx:1134
-msgid "Edit range officer status by choosing color"
-msgstr "Edit range officer status by choosing color"
-
-#: src/usermanagement/UserManagementView.jsx:1439
-#: src/usermanagement/UserManagementView.jsx:1474
-#~ msgid "Edit role"
-#~ msgstr "Edit role"
-
-#: src/lib/components/Navbar/DrawerMenu.tsx:31
+#: src/pages/EditTracksView/EditTracksView.tsx:55
+#: src/lib/components/Navbar/DrawerMenu.tsx:32
 msgid "Edit tracks"
 msgstr "Edit tracks"
 
@@ -443,7 +541,7 @@ msgstr "Email messages"
 msgid "Email queue settings"
 msgstr "Email queue settings"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:33
+#: src/lib/components/Navbar/DrawerMenu.tsx:34
 #: src/EmailSettings/EmailSettings.tsx:236
 msgid "Email settings"
 msgstr "Email settings"
@@ -464,7 +562,6 @@ msgstr "Enable email sending, otherwise emails will not be sent. WARNING: This w
 msgid "Enable emails"
 msgstr "Enable emails"
 
-#: src/scheduling/Scheduling.jsx:1092
 #: src/pages/TabletView/components/OpenHoursSection.tsx:127
 msgid "End"
 msgstr "End"
@@ -473,23 +570,15 @@ msgstr "End"
 msgid "End date"
 msgstr "End date"
 
-#: src/scheduling/Scheduling.jsx:1273
-msgid "End repeat after"
-msgstr "End repeat after"
+#: src/pages/SchedulesView/BookingForm.tsx:191
+msgid "Ends"
+msgstr "Ends"
 
-#: src/trackview/Trackview.tsx:45
+#: src/trackview/Trackview.tsx:91
 msgid "Error"
 msgstr "Error"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:60
-msgid "Error adding track"
-msgstr "Error adding track"
-
-#: src/pages/EditTracksView/components/TrackRow.tsx:97
-msgid "Error deleting track"
-msgstr "Error deleting track"
-
-#: src/pages/EditTracksView/EditTracksView.tsx:49
+#: src/pages/EditTracksView/EditTracksView.tsx:69
 msgid "Error fetching tracks"
 msgstr "Error fetching tracks"
 
@@ -505,25 +594,24 @@ msgstr "Error loading email settings"
 msgid "Error sending message"
 msgstr "Error sending message"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:73
-msgid "Error updating track"
-msgstr "Error updating track"
-
 #: src/renewPW/RenewPassword.jsx:90
 msgid "Error verifying token!"
 msgstr "Error verifying token!"
 
-#: src/Devices/devices.jsx:64
-#~ msgid "Error: Device name cannot be empty"
-#~ msgstr "Error: Device name cannot be empty"
+#: src/pages/WeekView/WeekView.tsx:339
+#: src/pages/MonthView/MonthView.tsx:467
+msgid "Estimate {time}"
+msgstr "Estimate {time}"
 
-#: src/Devices/devices.jsx:69
-#~ msgid "Error: Device status must be either 'free' or 'reserved'"
-#~ msgstr "Error: Device status must be either 'free' or 'reserved'"
+#: src/trackview/Trackview.tsx:370
+#: src/pages/SchedulesView/RangeCard.tsx:177
+#: src/pages/SchedulesView/RangeCard.tsx:356
+msgid "Estimated arrival"
+msgstr "Estimated arrival"
 
-#: src/scheduling/Scheduling.jsx:416
-msgid "Estimated time of arrival updated"
-msgstr "Estimated time of arrival updated"
+#: src/pages/MonthView/MonthView.tsx:600
+msgid "Estimated arrival {time}"
+msgstr "Estimated arrival {time}"
 
 #: src/profile/profilepages/supervisions.tsx:104
 msgid "ETA"
@@ -533,15 +621,7 @@ msgstr "ETA"
 msgid "Failed to delete user, user might be range officer for reservation"
 msgstr "Failed to delete user, user might be range officer for reservation"
 
-#: src/scheduling/Scheduling.jsx:421
-msgid "Failed to update estimated time of arrival"
-msgstr "Failed to update estimated time of arrival"
-
-#: src/raffle/RaffleDatePicker.jsx:27
-#~ msgid "February"
-#~ msgstr "February"
-
-#: src/lib/components/Navbar/DrawerMenu.tsx:107
+#: src/lib/components/Navbar/DrawerMenu.tsx:109
 msgid "Feedback"
 msgstr "Feedback"
 
@@ -563,22 +643,23 @@ msgstr "Force all pending emails to be sent immediately."
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
-#: src/raffle/RaffleDatePicker.jsx:22
-#~ msgid "Fr"
-#~ msgstr "Fr"
+#: src/trackview/Trackview.tsx:764
+msgid "free"
+msgstr "free"
 
+#: src/trackview/Trackview.tsx:470
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusCard.tsx:11
-#: src/DeviceStatusList/DeviceStatusList.tsx:37
+#: src/DeviceStatusList/DeviceStatusList.tsx:52
 msgid "Free"
 msgstr "Free"
 
-#: src/pages/MonthView/MonthView.tsx:111
+#: src/pages/MonthView/MonthView.tsx:316
 msgid "Fri"
 msgstr "Fri"
 
-#: src/raffle/RaffleDatePicker.jsx:13
-#~ msgid "Friday"
-#~ msgstr "Friday"
+#: src/pages/MonthView/MonthView.tsx:316
+msgid "Friday"
+msgstr "Friday"
 
 #: src/lib/components/Navbar/FeedbackWindow.tsx:26
 msgid "Give feedback"
@@ -599,10 +680,6 @@ msgstr "Gun license owners"
 #: src/raffle/SupervisorsTable.jsx:52
 msgid "In raffle"
 msgstr "In raffle"
-
-#: src/trackview/Trackview.tsx:81
-msgid "Info"
-msgstr "Info"
 
 #: src/renewPW/RenewPassword.jsx:109
 msgid "Input new password"
@@ -628,17 +705,29 @@ msgstr "Invalid email address"
 msgid "Invalid time selected."
 msgstr "Invalid time selected."
 
-#: src/raffle/RaffleDatePicker.jsx:26
-#~ msgid "January"
-#~ msgstr "January"
+#: src/pages/SchedulesView/SchedulesView.tsx:139
+msgid "It is shown read-only; past days cannot be changed."
+msgstr "It is shown read-only; past days cannot be changed."
 
-#: src/raffle/RaffleDatePicker.jsx:32
-#~ msgid "July"
-#~ msgstr "July"
+#: src/trackview/Trackview.tsx:396
+#: src/trackview/Trackview.tsx:802
+#: src/pages/SchedulesView/TrackCard.tsx:221
+msgid "lanes"
+msgstr "lanes"
 
-#: src/raffle/RaffleDatePicker.jsx:31
-#~ msgid "June"
-#~ msgstr "June"
+#: src/pages/SchedulesView/BookingForm.tsx:250
+#: src/pages/EditTracksView/TrackEditCard.tsx:413
+#: src/pages/EditTracksView/EditTracksView.tsx:182
+msgid "Lanes"
+msgstr "Lanes"
+
+#: src/trackview/useTrackName.ts:33
+msgid "Leftmost"
+msgstr "Leftmost"
+
+#: src/pages/MonthView/MonthView.tsx:614
+msgid "Legend"
+msgstr "Legend"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:20
 msgid "Loading devices..."
@@ -652,7 +741,7 @@ msgstr "Loading email settings..."
 msgid "Loading user data..."
 msgstr "Loading user data..."
 
-#: src/trackview/Trackview.tsx:55
+#: src/trackview/Trackview.tsx:101
 msgid "Loading..."
 msgstr "Loading..."
 
@@ -660,25 +749,15 @@ msgstr "Loading..."
 msgid "Log in"
 msgstr "Log in"
 
-#: src/usermanagement/UserManagementView.jsx:930
-#: src/usermanagement/UserManagementView.jsx:1074
-#: src/usermanagement/UserManagementView.jsx:1197
-#~ msgid "lowercase letter"
-#~ msgstr "lowercase letter"
+#: src/trackview/useTrackName.ts:39
+msgid "Marked lanes"
+msgstr "Marked lanes"
 
-#: src/scheduling/Scheduling.jsx:1202
-msgid "Manage shooting tracks"
-msgstr "Manage shooting tracks"
+#: src/trackview/Trackview.tsx:418
+msgid "Members may not enter a track without a track officer."
+msgstr "Members may not enter a track without a track officer."
 
-#: src/raffle/RaffleDatePicker.jsx:28
-#~ msgid "March"
-#~ msgstr "March"
-
-#: src/raffle/RaffleDatePicker.jsx:30
-#~ msgid "May"
-#~ msgstr "May"
-
-#: src/lib/components/Navbar/DrawerMenu.tsx:73
+#: src/lib/components/Navbar/DrawerMenu.tsx:75
 msgid "Menu"
 msgstr "Menu"
 
@@ -686,17 +765,9 @@ msgstr "Menu"
 msgid "Message"
 msgstr "Message"
 
-#: src/usermanagement/UserManagementView.jsx:925
-#: src/usermanagement/UserManagementView.jsx:930
-#: src/usermanagement/UserManagementView.jsx:935
-#: src/usermanagement/UserManagementView.jsx:1069
-#: src/usermanagement/UserManagementView.jsx:1074
-#: src/usermanagement/UserManagementView.jsx:1079
-#: src/usermanagement/UserManagementView.jsx:1192
-#: src/usermanagement/UserManagementView.jsx:1197
-#: src/usermanagement/UserManagementView.jsx:1202
-#~ msgid "Minimum"
-#~ msgstr "Minimum"
+#: src/trackview/useTrackName.ts:35
+msgid "Middle"
+msgstr "Middle"
 
 #. placeholder {0}: 1
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:200
@@ -741,20 +812,17 @@ msgstr "Minimum {5} uppercase letter"
 msgid "Minimum length of password is 6 characters"
 msgstr "Minimum length of password is 6 characters"
 
-#: src/raffle/RaffleDatePicker.jsx:18
-#~ msgid "Mo"
-#~ msgstr "Mo"
-
-#: src/pages/MonthView/MonthView.tsx:107
+#: src/pages/MonthView/MonthView.tsx:312
 msgid "Mon"
 msgstr "Mon"
 
-#: src/raffle/RaffleDatePicker.jsx:9
-#~ msgid "Monday"
-#~ msgstr "Monday"
+#: src/pages/MonthView/MonthView.tsx:312
+msgid "Monday"
+msgstr "Monday"
 
+#: src/trackview/Trackview.tsx:235
 #: src/pages/StatisticsView/StatisticsView.tsx:99
-#: src/lib/components/ViewChanger.jsx:25
+#: src/lib/components/ViewChanger.jsx:35
 msgid "Month"
 msgstr "Month"
 
@@ -764,8 +832,8 @@ msgid "Monthly visitors per track"
 msgstr "Monthly visitors per track"
 
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:160
-#: src/pages/EditTracksView/EditTracksView.tsx:69
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:78
+#: src/pages/EditTracksView/TrackEditCard.tsx:311
+#: src/pages/EditTracksView/EditTracksView.tsx:160
 msgid "Name"
 msgstr "Name"
 
@@ -774,6 +842,11 @@ msgstr "Name"
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:102
 msgid "Name is required"
 msgstr "Name is required"
+
+#: src/pages/SchedulesView/BookingForm.tsx:172
+#: src/pages/SchedulesView/BookingForm.tsx:175
+msgid "New booking"
+msgstr "New booking"
 
 #: src/renewPW/RenewPassword.jsx:118
 #: src/renewPW/RenewPassword.jsx:120
@@ -787,73 +860,147 @@ msgstr "New password"
 msgid "New password is required"
 msgstr "New password is required"
 
-#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:103
+#: src/lib/components/DateHeader/DateHeader.tsx:82
+msgid "Next"
+msgstr "Next"
+
+#: src/trackview/Trackview.tsx:274
+#: src/pages/SchedulesView/SchedulesView.tsx:114
+msgid "Next day"
+msgstr "Next day"
+
+#: src/pages/SchedulesView/MonthCalendar.tsx:86
+msgid "Next month"
+msgstr "Next month"
+
+#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:106
 #: src/EmailSettings/components/ToggleFIeld.tsx:41
 msgid "No"
 msgstr "No"
 
-#: src/trackview/Trackview.tsx:130
-msgid "No defined track officer"
-msgstr "No defined track officer"
+#: src/pages/SchedulesView/BookingForm.tsx:277
+msgid "No association"
+msgstr "No association"
+
+#: src/pages/SchedulesView/TrackCard.tsx:280
+msgid "No bookings"
+msgstr "No bookings"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusPanel.tsx:36
 msgid "No devices found"
 msgstr "No devices found"
+
+#: src/pages/SchedulesView/TrackCard.tsx:270
+#: src/pages/SchedulesView/CopyPanel.tsx:213
+msgid "No notice"
+msgstr "No notice"
 
 #: src/EmailSettings/EmailSettings.tsx:124
 #: src/EmailSettings/EmailSettings.tsx:138
 msgid "No pending messages to send."
 msgstr "No pending messages to send."
 
-#: src/VisitorLogging/VisitorLogging.jsx:125
-#~ msgid "No reservations found. Set reservation in Schedules page"
-#~ msgstr "No reservations found. Set reservation in Schedules page"
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:115
+#: src/pages/SchedulesView/RangeCard.tsx:207
+#: src/pages/SchedulesView/RangeCard.tsx:310
+msgid "No range officer"
+msgstr "No range officer"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:156
-#: src/upcomingsupervisions/LoggedIn.jsx:213
+#: src/trackview/Trackview.tsx:333
+#: src/trackview/Trackview.tsx:688
+#: src/pages/DayView/DayView.tsx:293
+#: src/pages/DayView/DayView.tsx:407
+msgid "No range officer present"
+msgstr "No range officer present"
+
+#: src/upcomingsupervisions/LoggedIn.jsx:144
+#: src/upcomingsupervisions/LoggedIn.jsx:201
 msgid "No selection"
 msgstr "No selection"
 
-#: src/pages/TabletView/components/TrackCard.tsx:24
+#: src/trackview/Trackview.tsx:478
+msgid "No shooting"
+msgstr "No shooting"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:289
+msgid "No shooting in the dark"
+msgstr "No shooting in the dark"
+
+#: src/trackview/Trackview.tsx:433
+msgid "No shooting in the dark. In winter the track is open only while it is light."
+msgstr "No shooting in the dark. In winter the track is open only while it is light."
+
+#: src/trackview/Trackview.tsx:362
+msgid "No track can be used on this day."
+msgstr "No track can be used on this day."
+
+#: src/trackview/Trackview.tsx:366
+msgid "No track can be used until the range officer arrives."
+msgstr "No track can be used until the range officer arrives."
+
+#: src/pages/TabletView/components/TrackCard.tsx:25
 msgid "No track officer"
 msgstr "No track officer"
 
-#: src/pages/DayView/DayView.tsx:196
-msgid "No track officer available"
-msgstr "No track officer available"
+#: src/trackview/Trackview.tsx:415
+#: src/trackview/Trackview.tsx:687
+#: src/pages/DayView/DayView.tsx:300
+msgid "No track officer present"
+msgstr "No track officer present"
 
-#: src/scheduling/Scheduling.jsx:1143
-#: src/profile/profilepages/supervisions.tsx:259
+#: src/pages/SchedulesView/TrackCard.tsx:124
+#: src/pages/SchedulesView/CopyPanel.tsx:89
+msgid "Normal"
+msgstr "Normal"
+
+#: src/profile/profilepages/supervisions.tsx:258
 msgid "Not confirmed"
 msgstr "Not confirmed"
 
-#: src/profile/profilepages/supervisions.tsx:281
+#. placeholder {0}: formatDays(days)
+#: src/pages/EditTracksView/TrackEditCard.tsx:239
+msgid "Not removed: the section has bookings on {0}."
+msgstr "Not removed: the section has bookings on {0}."
+
+#. placeholder {1}: formatDays(days)
+#: src/pages/EditTracksView/TrackEditCard.tsx:243
+msgid "Not saved: the bookings need more lanes at once on {1}."
+msgstr "Not saved: the bookings need more lanes at once on {1}."
+
+#: src/profile/profilepages/supervisions.tsx:279
 msgid "Not selected"
 msgstr "Not selected"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:582
+#: src/upcomingsupervisions/LoggedIn.jsx:492
 msgid "Nothing to confirm"
 msgstr "Nothing to confirm"
 
-#: src/raffle/RaffleDatePicker.jsx:36
-#~ msgid "November"
-#~ msgstr "November"
+#: src/pages/SchedulesView/CopyPanel.tsx:154
+msgid "Nothing was copied: the bookings do not fit on {days}. Remove those days or change the bookings, then try again."
+msgstr "Nothing was copied: the bookings do not fit on {days}. Remove those days or change the bookings, then try again."
 
-#: src/usermanagement/UserManagementView.jsx:925
-#: src/usermanagement/UserManagementView.jsx:1069
-#: src/usermanagement/UserManagementView.jsx:1192
-#~ msgid "number"
-#~ msgstr "number"
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:70
+#: src/pages/SchedulesView/CopyPanel.tsx:157
+msgid "Nothing was copied: the copy could not be saved."
+msgstr "Nothing was copied: the copy could not be saved."
+
+#: src/trackview/Trackview.tsx:424
+#: src/pages/SchedulesView/TrackCard.tsx:256
+#: src/pages/SchedulesView/TrackCard.tsx:263
+#: src/pages/SchedulesView/CopyPanel.tsx:213
+msgid "Notice for the day"
+msgstr "Notice for the day"
+
+#: src/pages/WeekView/WeekView.tsx:407
+#: src/pages/WeekView/WeekView.tsx:455
+msgid "Notices for the day"
+msgstr "Notices for the day"
 
 #: src/pages/StatisticsView/components/VisitorsTodayChart.tsx:63
 #: src/pages/StatisticsView/components/MonthlyVisitorsByTrackChart.tsx:88
 #: src/pages/StatisticsView/components/CurrentDayStatistics.tsx:85
 msgid "Number of visitors"
 msgstr "Number of visitors"
-
-#: src/raffle/RaffleDatePicker.jsx:35
-#~ msgid "October"
-#~ msgstr "October"
 
 #: src/profile/profilepages/changepassword.tsx:53
 msgid "Old password"
@@ -871,27 +1018,49 @@ msgstr "Old password is required"
 msgid "Old password isn't valid"
 msgstr "Old password isn't valid"
 
-#: src/scheduling/Scheduling.jsx:1055
+#: src/pages/SchedulesView/BookingForm.tsx:142
+msgid "Only {free}/{total} lanes are free at that time."
+msgstr "Only {free}/{total} lanes are free at that time."
+
+#: src/trackview/Trackview.tsx:123
 #: src/pages/TabletView/components/OpenHoursSection.tsx:101
-#: src/pages/DayView/DayView.tsx:193
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:97
+#: src/pages/SchedulesView/RangeCard.tsx:197
+#: src/pages/SchedulesView/RangeCard.tsx:244
+#: src/pages/DayView/DayView.tsx:256
 msgid "Open"
 msgstr "Open"
 
-#: src/scheduling/Scheduling.jsx:1215
-msgid "Open All"
-msgstr "Open All"
+#: src/pages/MonthView/MonthView.tsx:604
+msgid "Open day view"
+msgstr "Open day view"
 
-#: src/scheduling/Scheduling.jsx:1065
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:106
+#: src/pages/SchedulesView/RangeCard.tsx:200
+#: src/pages/SchedulesView/RangeCard.tsx:253
 msgid "Opening hours"
 msgstr "Opening hours"
 
-#: src/pages/DayView/DayView.tsx:72
-msgid "Opening hours: {opensAt}-{closesAt}"
-msgstr "Opening hours: {opensAt}-{closesAt}"
+#: src/pages/DayView/DayView.tsx:429
+msgid "OPENING HOURS"
+msgstr "OPENING HOURS"
+
+#: src/pages/SchedulesView/RangeCard.tsx:256
+msgid "Opens"
+msgstr "Opens"
+
+#: src/pages/DayView/DayView.tsx:278
+msgid "Opens at {time}"
+msgstr "Opens at {time}"
 
 #: src/raffle/raffle.tsx:112
 msgid "Organization updated"
 msgstr "Organization updated"
+
+#: src/trackview/Trackview.tsx:597
+#: src/trackview/Trackview.tsx:757
+msgid "Partially available"
+msgstr "Partially available"
 
 #: src/signin/SignIn.jsx:93
 #: src/profile/profilepages/officerform.jsx:230
@@ -933,6 +1102,14 @@ msgstr "Passwords don't match"
 msgid "Passwords don't match!"
 msgstr "Passwords don't match!"
 
+#: src/pages/SchedulesView/SchedulesView.tsx:138
+msgid "Past day"
+msgstr "Past day"
+
+#: src/pages/SchedulesView/BookingForm.tsx:152
+msgid "Past days cannot be changed."
+msgstr "Past days cannot be changed."
+
 #: src/EmailSettings/EmailSettings.tsx:144
 msgid "Pending messages sent successfully!"
 msgstr "Pending messages sent successfully!"
@@ -941,12 +1118,38 @@ msgstr "Pending messages sent successfully!"
 msgid "Please give your new email address"
 msgstr "Please give your new email address"
 
-#: src/scheduling/Scheduling.jsx:1167
-#: src/profile/profilepages/supervisions.tsx:262
-#: src/pages/TabletView/components/TrackCard.tsx:16
+#: src/pages/SchedulesView/RangeCard.tsx:350
+msgid "Predefined"
+msgstr "Predefined"
+
+#: src/profile/profilepages/supervisions.tsx:261
+#: src/pages/TabletView/components/TrackCard.tsx:17
 #: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:99
 msgid "Present"
 msgstr "Present"
+
+#: src/lib/components/DateHeader/DateHeader.tsx:68
+msgid "Previous"
+msgstr "Previous"
+
+#: src/trackview/Trackview.tsx:270
+#: src/pages/SchedulesView/SchedulesView.tsx:100
+msgid "Previous day"
+msgstr "Previous day"
+
+#: src/pages/SchedulesView/MonthCalendar.tsx:73
+msgid "Previous month"
+msgstr "Previous month"
+
+#: src/trackview/Trackview.tsx:472
+#: src/pages/SchedulesView/TrackCard.tsx:126
+#: src/pages/SchedulesView/TrackCard.tsx:436
+#: src/pages/SchedulesView/CopyPanel.tsx:88
+#: src/pages/SchedulesView/CopyPanel.tsx:189
+#: src/pages/SchedulesView/BookingForm.tsx:219
+#: src/pages/DayView/DayView.tsx:270
+msgid "Private event"
+msgstr "Private event"
 
 #: src/raffle/raffle.tsx:230
 msgid "Raffle results"
@@ -957,25 +1160,24 @@ msgstr "Raffle results"
 msgid "Raffle supervisors"
 msgstr "Raffle supervisors"
 
-#: src/trackview/Trackview.tsx:132
-#: src/pages/DayView/DayView.tsx:181
-#: src/lib/components/TableLegends.tsx:39
+#: src/pages/SchedulesView/RangeCard.tsx:193
+#: src/pages/SchedulesView/RangeCard.tsx:228
+msgid "Range"
+msgstr "Range"
+
+#: src/trackview/Trackview.tsx:334
+#: src/pages/WeekView/WeekView.tsx:79
+#: src/pages/MonthView/MonthView.tsx:78
+#: src/pages/MonthView/MonthView.tsx:79
+#: src/pages/DayView/DayView.tsx:409
+#: src/lib/components/TableLegends.tsx:34
 msgid "Range closed"
 msgstr "Range closed"
 
-#: src/usermanagement/UserManagementView.jsx:559
-#~ msgid "Range master"
-#~ msgstr "Range master"
-
-#: src/scheduling/Scheduling.jsx:1104
 #: src/pages/UserManagement/UserManagementView.tsx:152
 #: src/pages/UserManagement/components/SelectRole.tsx:23
 msgid "Range officer"
 msgstr "Range officer"
-
-#: src/scheduling/Scheduling.jsx:458
-msgid "Range officer active with no selection"
-msgstr "Range officer active with no selection"
 
 #: src/profile/profilepages/officerform.jsx:165
 msgid "Range officer added successfully"
@@ -985,15 +1187,23 @@ msgstr "Range officer added successfully"
 msgid "Range officer addition failed"
 msgstr "Range officer addition failed"
 
-#: src/trackview/Trackview.tsx:115
-#: src/scheduling/Scheduling.jsx:363
-#: src/scheduling/Scheduling.jsx:368
-#: src/scheduling/Scheduling.jsx:966
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:144
-#: src/pages/DayView/DayView.tsx:175
+#. placeholder {0}: formatTime(arrivingAt)
+#: src/trackview/Trackview.tsx:681
+#: src/pages/DayView/DayView.tsx:421
+msgid "Range officer arriving at {0}"
+msgstr "Range officer arriving at {0}"
+
+#: src/trackview/Trackview.tsx:336
+#: src/trackview/Trackview.tsx:694
+#: src/pages/WeekView/WeekView.tsx:61
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:130
+#: src/pages/SchedulesView/RangeCard.tsx:106
+#: src/pages/MonthView/MonthView.tsx:60
+#: src/pages/DayView/DayView.tsx:403
 msgid "Range officer confirmed"
 msgstr "Range officer confirmed"
 
+#: src/pages/MonthView/MonthView.tsx:61
 #: src/lib/components/TableLegends.tsx:23
 msgid "Range officer confirmed, estimated time of arrival"
 msgstr "Range officer confirmed, estimated time of arrival"
@@ -1014,45 +1224,60 @@ msgstr "Range officer deletion failed"
 msgid "Range officer management"
 msgstr "Range officer management"
 
-#: src/trackview/Trackview.tsx:121
-msgid "Range officer not present"
-msgstr "Range officer not present"
-
-#: src/trackview/Trackview.tsx:117
-#: src/scheduling/Scheduling.jsx:348
-#: src/scheduling/Scheduling.jsx:353
-#: src/scheduling/Scheduling.jsx:969
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:148
-#: src/pages/DayView/DayView.tsx:177
+#: src/trackview/Trackview.tsx:338
+#: src/trackview/Trackview.tsx:696
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:134
+#: src/pages/SchedulesView/RangeCard.tsx:107
+#: src/pages/DayView/DayView.tsx:405
 msgid "Range officer predefined"
 msgstr "Range officer predefined"
 
+#: src/pages/WeekView/WeekView.tsx:67
+#: src/pages/MonthView/MonthView.tsx:66
+#: src/pages/MonthView/MonthView.tsx:67
 #: src/lib/components/TableLegends.tsx:17
 msgid "Range officer predefined, not confirmed"
 msgstr "Range officer predefined, not confirmed"
 
-#: src/trackview/Trackview.tsx:111
-#: src/scheduling/Scheduling.jsx:389
-#: src/scheduling/Scheduling.jsx:391
-#: src/scheduling/Scheduling.jsx:954
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:128
-#: src/pages/DayView/DayView.tsx:171
+#: src/trackview/Trackview.tsx:335
+#: src/pages/WeekView/WeekView.tsx:55
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:118
+#: src/pages/SchedulesView/RangeCard.tsx:105
+#: src/pages/MonthView/MonthView.tsx:54
+#: src/pages/MonthView/MonthView.tsx:55
+#: src/pages/DayView/DayView.tsx:400
 #: src/lib/components/TableLegends.tsx:14
 msgid "Range officer present"
 msgstr "Range officer present"
 
-#: src/trackview/Trackview.tsx:113
-#: src/scheduling/Scheduling.jsx:960
-#: src/scheduling/Scheduling.jsx:972
-#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:136
-#: src/pages/DayView/DayView.tsx:173
-#: src/lib/components/TableLegends.tsx:42
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:115
+#: src/pages/SchedulesView/RangeCard.tsx:206
+#: src/pages/SchedulesView/RangeCard.tsx:295
+msgid "Range officer shift"
+msgstr "Range officer shift"
+
+#: src/pages/SchedulesView/RangeCard.tsx:173
+#: src/pages/SchedulesView/RangeCard.tsx:331
+msgid "Range officer status"
+msgstr "Range officer status"
+
+#: src/pages/WeekView/WeekView.tsx:73
+#: src/pages/TabletView/components/RangeOfficerStatusSection.tsx:122
+#: src/pages/MonthView/MonthView.tsx:72
+#: src/pages/MonthView/MonthView.tsx:73
+#: src/lib/components/TableLegends.tsx:37
 msgid "Range officer undefined"
 msgstr "Range officer undefined"
 
 #: src/profile/profilepages/officerform.jsx:52
 msgid "Range officers"
 msgstr "Range officers"
+
+#: src/pages/SchedulesView/RangeCopyPanel.tsx:97
+#: src/pages/SchedulesView/RangeCard.tsx:196
+#: src/pages/SchedulesView/RangeCard.tsx:233
+msgid "Range today"
+msgstr "Range today"
 
 #: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:129
 msgid "Rangemaster"
@@ -1066,22 +1291,37 @@ msgstr "Rangeofficers"
 msgid "Recipients"
 msgstr "Recipients"
 
-#: src/scheduling/Scheduling.jsx:1240
-msgid "Repeat daily"
-msgstr "Repeat daily"
+#: src/pages/EditTracksView/TrackEditCard.tsx:441
+msgid "Remove"
+msgstr "Remove"
 
-#: src/scheduling/Scheduling.jsx:1262
-msgid "Repeat monthly"
-msgstr "Repeat monthly"
+#: src/pages/EditTracksView/TrackEditCard.tsx:388
+msgid "Removed on save, with its past bookings."
+msgstr "Removed on save, with its past bookings."
 
-#: src/scheduling/Scheduling.jsx:1251
-msgid "Repeat weekly"
-msgstr "Repeat weekly"
+#: src/pages/SchedulesView/TrackCard.tsx:525
+msgid "Repeat"
+msgstr "Repeat"
+
+#: src/pages/SchedulesView/CopyPanel.tsx:178
+msgid "Repeat booking"
+msgstr "Repeat booking"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:287
+msgid "Requires a range officer on site"
+msgstr "Requires a range officer on site"
 
 #: src/pages/TabletView/components/DeviceStatusPanel/DeviceStatusCard.tsx:15
-#: src/DeviceStatusList/DeviceStatusList.tsx:37
+#: src/DeviceStatusList/DeviceStatusList.tsx:52
 msgid "Reserved"
 msgstr "Reserved"
+
+#: src/trackview/Trackview.tsx:474
+#: src/pages/SchedulesView/TrackCard.tsx:437
+#: src/pages/SchedulesView/CopyPanel.tsx:190
+#: src/pages/SchedulesView/BookingForm.tsx:218
+msgid "Reserved for authority use"
+msgstr "Reserved for authority use"
 
 #: src/resetPW/ResetPasswordForm.jsx:74
 #: src/profile/profilepages/supervisions.tsx:233
@@ -1092,9 +1332,13 @@ msgstr "Reset"
 msgid "Results saved"
 msgstr "Results saved"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:583
+#: src/upcomingsupervisions/LoggedIn.jsx:493
 msgid "Retrieving information..."
 msgstr "Retrieving information..."
+
+#: src/trackview/useTrackName.ts:37
+msgid "Rightmost"
+msgstr "Rightmost"
 
 #: src/pages/UserManagement/UserManagementView.tsx:124
 #: src/pages/UserManagement/UserManagementView.tsx:166
@@ -1106,26 +1350,32 @@ msgstr "Role"
 msgid "Role is required"
 msgstr "Role is required"
 
-#: src/raffle/RaffleDatePicker.jsx:23
-#~ msgid "Sa"
-#~ msgstr "Sa"
+#: src/pages/EditTracksView/TrackEditCard.tsx:354
+msgid "Rules"
+msgstr "Rules"
 
-#: src/pages/MonthView/MonthView.tsx:112
+#: src/pages/MonthView/MonthView.tsx:317
 msgid "Sat"
 msgstr "Sat"
 
-#: src/raffle/RaffleDatePicker.jsx:14
-#~ msgid "Saturday"
-#~ msgstr "Saturday"
+#: src/pages/MonthView/MonthView.tsx:317
+msgid "Saturday"
+msgstr "Saturday"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:622
+#: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
 #: src/pages/TabletView/components/OpenHoursSection.tsx:151
+#: src/pages/SchedulesView/TrackCard.tsx:390
+#: src/pages/SchedulesView/RangeCard.tsx:440
+#: src/pages/EditTracksView/TrackEditCard.tsx:572
 msgid "Save"
 msgstr "Save"
 
-#: src/scheduling/Scheduling.jsx:1292
+#: src/pages/SchedulesView/BookingForm.tsx:311
+msgid "Save booking"
+msgstr "Save booking"
+
 #: src/pages/UserManagement/components/dialogs/ChangePasswordSelfDialog.tsx:141
 #: src/pages/UserManagement/components/dialogs/ChangeEmailSelfDialog.tsx:100
 #: src/pages/UserManagement/components/dialogs/AddUserDialog.tsx:175
@@ -1140,24 +1390,64 @@ msgstr "Save results"
 msgid "Save settings"
 msgstr "Save settings"
 
-#: src/scheduling/Scheduling.jsx:1009
-#: src/lib/components/Navbar/DrawerMenu.tsx:29
+#: src/pages/SchedulesView/TrackCard.tsx:161
+#: src/pages/SchedulesView/RangeCard.tsx:145
+#: src/pages/EditTracksView/TrackEditCard.tsx:278
+msgid "Saved"
+msgstr "Saved"
+
+#. placeholder {0}: nameOf(draft.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:323
+msgid "Saving asks {0} by email to confirm the shift."
+msgstr "Saving asks {0} by email to confirm the shift."
+
+#. placeholder {3}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:376
+msgid "Saving confirms the shift on behalf of {3}, who is told by email."
+msgstr "Saving confirms the shift on behalf of {3}, who is told by email."
+
+#. placeholder {4}: nameOf(stored.associationId)
+#: src/pages/SchedulesView/RangeCard.tsx:377
+msgid "Saving sets the shift back to predefined and asks {4} to confirm it."
+msgstr "Saving sets the shift back to predefined and asks {4} to confirm it."
+
+#: src/pages/SchedulesView/SchedulesView.tsx:89
+#: src/lib/components/Navbar/DrawerMenu.tsx:30
 msgid "Schedules"
 msgstr "Schedules"
+
+#: src/pages/SchedulesView/BookingForm.tsx:234
+msgid "Section"
+msgstr "Section"
+
+#: src/trackview/Trackview.tsx:446
+msgid "Section {number}"
+msgstr "Section {number}"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:402
+msgid "Section name"
+msgstr "Section name"
+
+#: src/trackview/Trackview.tsx:400
+msgid "sections"
+msgstr "sections"
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:372
+msgid "Sections"
+msgstr "Sections"
+
+#: src/pages/EditTracksView/EditTracksView.tsx:61
+msgid "Sections are the parts of a track that bookings take lanes from."
+msgstr "Sections are the parts of a track that bookings take lanes from."
 
 #: src/pages/UserManagement/components/SelectAssociation.tsx:10
 #: src/pages/UserManagement/components/SelectAssociation.tsx:14
 msgid "Select association"
 msgstr "Select association"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:87
+#: src/upcomingsupervisions/LoggedIn.jsx:79
 msgid "Select officer"
 msgstr "Select officer"
-
-#: src/scheduling/Scheduling.jsx:655
-#: src/scheduling/Scheduling.jsx:661
-msgid "Select range officer"
-msgstr "Select range officer"
 
 #: src/pages/UserManagement/components/SelectRole.tsx:14
 #: src/pages/UserManagement/components/SelectRole.tsx:18
@@ -1190,10 +1480,6 @@ msgstr "Sender email address"
 msgid "Sending pending messages failed!"
 msgstr "Sending pending messages failed!"
 
-#: src/raffle/RaffleDatePicker.jsx:34
-#~ msgid "September"
-#~ msgstr "September"
-
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"
 msgstr "Set"
@@ -1214,8 +1500,8 @@ msgstr "Shift declined"
 msgid "Shift updated"
 msgstr "Shift updated"
 
-#: src/pages/EditTracksView/EditTracksView.tsx:71
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:105
+#: src/pages/EditTracksView/TrackEditCard.tsx:323
+#: src/pages/EditTracksView/EditTracksView.tsx:170
 msgid "Short description"
 msgstr "Short description"
 
@@ -1224,7 +1510,7 @@ msgstr "Short description"
 msgid "Sign In"
 msgstr "Sign In"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:94
+#: src/lib/components/Navbar/DrawerMenu.tsx:96
 msgid "Sign Out"
 msgstr "Sign Out"
 
@@ -1232,39 +1518,19 @@ msgstr "Sign Out"
 msgid "SMTP settings"
 msgstr "SMTP settings"
 
-#: src/scheduling/Scheduling.jsx:462
 #: src/profile/profilepages/supervisions.tsx:163
 #: src/profile/profilepages/supervisions.tsx:179
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/usermanagement/UserManagementView.jsx:1267
-#~ msgid "Something went wrong, email not saved"
-#~ msgstr "Something went wrong, email not saved"
-
-#: src/usermanagement/UserManagementView.jsx:1094
-#: src/usermanagement/UserManagementView.jsx:1220
-#~ msgid "Something went wrong, remember that the password has to meet the listed requirements"
-#~ msgstr "Something went wrong, remember that the password has to meet the listed requirements"
-
-#: src/usermanagement/UserManagementView.jsx:961
-#: src/usermanagement/UserManagementView.jsx:1145
-#~ msgid "Something went wrong, remember that the password has to meet the listed requirements and the name needs to be unique"
-#~ msgstr "Something went wrong, remember that the password has to meet the listed requirements and the name needs to be unique"
-
-#: src/usermanagement/UserManagementView.jsx:1304
-#~ msgid "Something went wrong, role not saved"
-#~ msgstr "Something went wrong, role not saved"
-
 #: src/EmailSettings/EmailSettings.tsx:210
 msgid "Something went wrong!"
 msgstr "Something went wrong!"
 
-#: src/trackview/Trackview.tsx:46
+#: src/trackview/Trackview.tsx:92
 msgid "Something went wrong. Please try again later."
 msgstr "Something went wrong. Please try again later."
 
-#: src/scheduling/Scheduling.jsx:1075
 #: src/pages/TabletView/components/OpenHoursSection.tsx:118
 msgid "Start"
 msgstr "Start"
@@ -1273,21 +1539,17 @@ msgstr "Start"
 msgid "Start date"
 msgstr "Start date"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:34
+#: src/pages/SchedulesView/BookingForm.tsx:180
+msgid "Starts"
+msgstr "Starts"
+
+#: src/lib/components/Navbar/DrawerMenu.tsx:35
 msgid "Statistics"
 msgstr "Statistics"
 
 #: src/profile/profilepages/supervisions.tsx:100
 msgid "Status"
 msgstr "Status"
-
-#: src/Devices/devices.jsx:127
-#~ msgid "Status (free/reserved)"
-#~ msgstr "Status (free/reserved)"
-
-#: src/raffle/RaffleDatePicker.jsx:17
-#~ msgid "Su"
-#~ msgstr "Su"
 
 #: src/renewPW/RenewPassword.jsx:165
 msgid "Submit"
@@ -1297,22 +1559,23 @@ msgstr "Submit"
 msgid "Successfully updated!"
 msgstr "Successfully updated!"
 
-#: src/pages/MonthView/MonthView.tsx:113
+#: src/pages/MonthView/MonthView.tsx:318
 msgid "Sun"
 msgstr "Sun"
 
-#: src/raffle/RaffleDatePicker.jsx:8
-#~ msgid "Sunday"
-#~ msgstr "Sunday"
+#: src/pages/MonthView/MonthView.tsx:318
+msgid "Sunday"
+msgstr "Sunday"
+
+#: src/trackview/Trackview.tsx:132
+#: src/trackview/Trackview.tsx:737
+msgid "Sunset"
+msgstr "Sunset"
 
 #: src/pages/UserManagement/UserManagementView.tsx:154
 #: src/pages/UserManagement/components/SelectRole.tsx:25
 msgid "Superuser"
 msgstr "Superuser"
-
-#: src/profile/profilepages/supervisions.jsx:207
-#~ msgid "Supervision cleared for"
-#~ msgstr "Supervision cleared for"
 
 #: src/profile/profilepages/supervisions.tsx:160
 msgid "Supervision cleared for {formatedDate}"
@@ -1322,32 +1585,41 @@ msgstr "Supervision cleared for {formatedDate}"
 msgid "Supervision set for {formatedDate}"
 msgstr "Supervision set for {formatedDate}"
 
-#: src/profile/profilepages/supervisions.jsx:179
-#~ msgid "Supervision updated for"
-#~ msgstr "Supervision updated for"
-
 #: src/profile/profilesettings.jsx:34
-#: src/lib/components/Navbar/DrawerMenu.tsx:39
-#: src/lib/components/Navbar/DrawerMenu.tsx:43
+#: src/lib/components/Navbar/DrawerMenu.tsx:40
+#: src/lib/components/Navbar/DrawerMenu.tsx:44
 msgid "Supervisions"
 msgstr "Supervisions"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:35
+#: src/lib/components/Navbar/DrawerMenu.tsx:36
 msgid "Supervisor raffle"
 msgstr "Supervisor raffle"
 
-#: src/lib/components/Navbar/DrawerMenu.tsx:32
-#: src/lib/components/Navbar/DrawerMenu.tsx:46
+#: src/lib/components/Navbar/DrawerMenu.tsx:33
+#: src/lib/components/Navbar/DrawerMenu.tsx:47
 msgid "Tablet view"
 msgstr "Tablet view"
 
-#: src/weekview/Weekview.tsx:56
-#~ msgid "Test"
-#~ msgstr "Test"
+#: src/pages/SchedulesView/TrackCard.tsx:454
+msgid "The booking could not be deleted."
+msgstr "The booking could not be deleted."
 
-#: src/raffle/RaffleDatePicker.jsx:21
-#~ msgid "Th"
-#~ msgstr "Th"
+#: src/pages/SchedulesView/BookingForm.tsx:165
+msgid "The booking could not be saved."
+msgstr "The booking could not be saved."
+
+#: src/pages/SchedulesView/BookingForm.tsx:147
+msgid "The booking has been deleted."
+msgstr "The booking has been deleted."
+
+#: src/pages/SchedulesView/BookingForm.tsx:84
+#: src/pages/SchedulesView/BookingForm.tsx:156
+msgid "The booking must end after it starts."
+msgstr "The booking must end after it starts."
+
+#: src/pages/SchedulesView/SchedulesView.tsx:150
+msgid "The day could not be loaded."
+msgstr "The day could not be loaded."
 
 #: src/EmailSettings/EmailSettings.tsx:292
 msgid "The email address that will be used to send emails from the system."
@@ -1361,113 +1633,186 @@ msgstr "The execution of the raffle failed"
 msgid "The link is incorrect or it has expired. Please send a new reset link!"
 msgstr "The link is incorrect or it has expired. Please send a new reset link!"
 
+#: src/pages/SchedulesView/SchedulesView.tsx:92
+#: src/pages/EditTracksView/EditTracksView.tsx:58
+msgid "The page has unsaved changes. Leave without saving?"
+msgstr "The page has unsaved changes. Leave without saving?"
+
+#: src/pages/SchedulesView/RangeCard.tsx:148
+msgid "The range could not be saved."
+msgstr "The range could not be saved."
+
+#: src/pages/SchedulesView/RangeCard.tsx:288
+msgid "The range must close after it opens."
+msgstr "The range must close after it opens."
+
+#: src/pages/TabletView/TabletView.tsx:162
+#: src/pages/TabletView/components/TrackCard.tsx:34
+msgid "The range officer is not present, so the track officer cannot be marked present."
+msgstr "The range officer is not present, so the track officer cannot be marked present."
+
 #: src/raffle/raffle.tsx:169
 msgid "The saving of the results failed"
 msgstr "The saving of the results failed"
 
-#: src/usermanagement/UserManagementView.jsx:1000
-#~ msgid "This action will permanently remove user"
-#~ msgstr "This action will permanently remove user"
+#: src/pages/EditTracksView/TrackEditCard.tsx:246
+msgid "The section could not be saved."
+msgstr "The section could not be saved."
 
-#: src/pages/MonthView/MonthView.tsx:110
+#: src/pages/SchedulesView/BookingForm.tsx:162
+msgid "The section or the association no longer exists. Reload the page."
+msgstr "The section or the association no longer exists. Reload the page."
+
+#: src/trackview/Trackview.tsx:674
+msgid "The sun sets at {time}, before the track opens."
+msgstr "The sun sets at {time}, before the track opens."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:144
+msgid "The track could not be added."
+msgstr "The track could not be added."
+
+#: src/pages/EditTracksView/TrackEditCard.tsx:522
+msgid "The track could not be deleted."
+msgstr "The track could not be deleted."
+
+#: src/pages/SchedulesView/TrackCard.tsx:164
+#: src/pages/EditTracksView/TrackEditCard.tsx:276
+msgid "The track could not be saved."
+msgstr "The track could not be saved."
+
+#: src/pages/EditTracksView/EditTracksView.tsx:204
+msgid "The track gets one section with these lanes; add rules, translations and more sections on its card."
+msgstr "The track gets one section with these lanes; add rules, translations and more sections on its card."
+
+#: src/pages/SchedulesView/BookingForm.tsx:137
+msgid "The track is not free for authority use at that time."
+msgstr "The track is not free for authority use at that time."
+
+#: src/pages/TabletView/components/TrackCard.tsx:35
+msgid "The track status could not be saved."
+msgstr "The track status could not be saved."
+
+#: src/trackview/Trackview.tsx:110
+msgid "This track has no schedule for the selected day."
+msgstr "This track has no schedule for the selected day."
+
+#: src/pages/MonthView/MonthView.tsx:315
 msgid "Thu"
 msgstr "Thu"
 
-#: src/raffle/RaffleDatePicker.jsx:12
-#~ msgid "Thursday"
-#~ msgstr "Thursday"
+#: src/pages/MonthView/MonthView.tsx:315
+msgid "Thursday"
+msgstr "Thursday"
 
 #: src/EmailSettings/EmailSettings.tsx:349
 msgid "Time for sending emails"
 msgstr "Time for sending emails"
 
-#: src/utils/Utils.jsx:82
+#: src/utils/Utils.jsx:100
+#: src/pages/WeekView/WeekView.tsx:344
+#: src/pages/SchedulesView/SchedulesView.tsx:129
+#: src/pages/MonthView/MonthView.tsx:477
 msgid "Today"
 msgstr "Today"
 
-#: src/pages/EditTracksView/components/NewTrackRow.tsx:53
-msgid "Track added successfully"
-msgstr "Track added successfully"
+#: src/pages/WeekView/WeekView.tsx:302
+#: src/pages/MonthView/MonthView.tsx:499
+#: src/pages/MonthView/MonthView.tsx:523
+#: src/pages/MonthView/MonthView.tsx:587
+msgid "TODAY"
+msgstr "TODAY"
 
-#: src/trackview/Trackview.tsx:63
-msgid "Track cannot be found."
-msgstr "Track cannot be found."
+#: src/trackview/Trackview.tsx:242
+msgid "Track"
+msgstr "Track"
 
-#: src/scheduling/Scheduling.jsx:595
-msgid "Track closed"
-msgstr "Track closed"
+#: src/trackview/useTrackName.ts:17
+msgid "Track {number}"
+msgstr "Track {number}"
 
-#: src/edittracks/tracks.jsx:96
-#~ msgid "Track deleted"
-#~ msgstr "Track deleted"
-
-#: src/pages/EditTracksView/components/TrackRow.tsx:90
-msgid "Track deleted successfully"
-msgstr "Track deleted successfully"
-
-#: src/edittracks/tracks.jsx:99
-#~ msgid "Track deletion failed"
-#~ msgstr "Track deletion failed"
-
-#: src/pages/WeekView/WeekView.tsx:173
-#: src/pages/MonthView/MonthView.tsx:216
-#: src/pages/DayView/DayView.tsx:158
-#: src/pages/DayView/DayView.tsx:203
-#: src/pages/DayView/DayView.tsx:205
-#: src/lib/components/TableLegends.tsx:51
-#: src/lib/components/TableLegends.tsx:53
+#: src/pages/DayView/DayView.tsx:363
+#: src/lib/components/TableLegends.tsx:46
+#: src/lib/components/TableLegends.tsx:48
 msgid "Track has additional information"
 msgstr "Track has additional information"
 
-#: src/trackview/Trackview.tsx:128
+#: src/pages/DayView/DayView.tsx:349
+msgid "Track has bookings on this day"
+msgstr "Track has bookings on this day"
+
+#: src/trackview/Trackview.tsx:109
+msgid "Track not found"
+msgstr "Track not found"
+
+#: src/trackview/Trackview.tsx:414
+#: src/pages/SchedulesView/TrackCard.tsx:223
 msgid "Track officer present"
 msgstr "Track officer present"
 
-#: src/edittracks/tracks.jsx:86
-#~ msgid "Track update failed"
-#~ msgstr "Track update failed"
+#: src/pages/SchedulesView/SchedulesView.tsx:162
+msgid "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
+msgstr "Track officers are marked present on the tablet. Here you set each track's status, notice and bookings."
 
-#: src/edittracks/tracks.jsx:81
-#~ msgid "Track updated"
-#~ msgstr "Track updated"
+#: src/pages/SchedulesView/TrackCard.tsx:233
+#: src/pages/SchedulesView/CopyPanel.tsx:205
+msgid "Track status"
+msgstr "Track status"
 
-#: src/pages/EditTracksView/components/TrackRow.tsx:66
-msgid "Track updated successfully"
-msgstr "Track updated successfully"
-
-#: src/VisitorLogging/VisitorLogging.jsx:65
-#~ msgid "Track visitors successfully upded"
-#~ msgstr "Track visitors successfully upded"
-
-#: src/pages/EditTracksView/EditTracksView.tsx:64
+#: src/trackview/Trackview.tsx:296
+#: src/pages/SchedulesView/SchedulesView.tsx:160
+#: src/pages/DayView/DayView.tsx:139
 msgid "Tracks"
 msgstr "Tracks"
 
-#: src/raffle/RaffleDatePicker.jsx:19
-#~ msgid "Tu"
-#~ msgstr "Tu"
+#: src/trackview/Trackview.tsx:360
+msgid "Tracks can be used during opening hours."
+msgstr "Tracks can be used during opening hours."
 
-#: src/pages/MonthView/MonthView.tsx:108
+#: src/trackview/Trackview.tsx:361
+msgid "Tracks can be used once the range officer arrives."
+msgstr "Tracks can be used once the range officer arrives."
+
+#: src/pages/WeekView/WeekView.tsx:393
+msgid "Tracks have bookings on this day"
+msgstr "Tracks have bookings on this day"
+
+#: src/pages/WeekView/WeekView.tsx:224
+#: src/pages/MonthView/MonthView.tsx:233
+msgid "Try again"
+msgstr "Try again"
+
+#: src/pages/MonthView/MonthView.tsx:313
 msgid "Tue"
 msgstr "Tue"
 
-#: src/raffle/RaffleDatePicker.jsx:10
-#~ msgid "Tuesday"
-#~ msgstr "Tuesday"
+#: src/pages/MonthView/MonthView.tsx:313
+msgid "Tuesday"
+msgstr "Tuesday"
+
+#: src/pages/SchedulesView/BookingForm.tsx:202
+msgid "Type"
+msgstr "Type"
 
 #: src/EmailSettings/EmailSettings.tsx:313
 msgid "Unconfirmed shift reminder"
 msgstr "Unconfirmed shift reminder"
 
-#: src/scheduling/Scheduling.jsx:451
-msgid "Update successful"
-msgstr "Update successful"
+#: src/pages/SchedulesView/TrackCard.tsx:382
+#: src/pages/SchedulesView/RangeCard.tsx:432
+#: src/pages/EditTracksView/TrackEditCard.tsx:396
+#: src/pages/EditTracksView/TrackEditCard.tsx:564
+msgid "Undo"
+msgstr "Undo"
 
-#: src/usermanagement/UserManagementView.jsx:935
-#: src/usermanagement/UserManagementView.jsx:1079
-#: src/usermanagement/UserManagementView.jsx:1202
-#~ msgid "uppercase letter"
-#~ msgstr "uppercase letter"
+#: src/trackview/useTrackName.ts:41
+msgid "Unmarked lanes"
+msgstr "Unmarked lanes"
+
+#: src/pages/SchedulesView/TrackCard.tsx:370
+#: src/pages/SchedulesView/RangeCard.tsx:421
+#: src/pages/EditTracksView/TrackEditCard.tsx:551
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
 
 #: src/EmailSettings/EmailSettings.tsx:274
 msgid "Use SSL"
@@ -1478,14 +1823,9 @@ msgid "User"
 msgstr "User"
 
 #: src/pages/UserManagement/UserManagementView.tsx:75
-#: src/lib/components/Navbar/DrawerMenu.tsx:30
+#: src/lib/components/Navbar/DrawerMenu.tsx:31
 msgid "User management"
 msgstr "User management"
-
-#: src/usermanagement/UserManagementView.jsx:1356
-#: src/usermanagement/UserManagementView.jsx:1360
-#~ msgid "User profiles"
-#~ msgstr "User profiles"
 
 #: src/signin/SignIn.jsx:74
 #: src/signin/SignIn.jsx:75
@@ -1501,13 +1841,18 @@ msgstr "Username"
 msgid "Username is required"
 msgstr "Username is required"
 
-#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:88
+#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:91
 msgid "Users should not be reduced, Do you really want to reduce the number of users?"
 msgstr "Users should not be reduced, Do you really want to reduce the number of users?"
 
 #: src/raffle/raffle.tsx:97
 msgid "Values cannot be negative"
 msgstr "Values cannot be negative"
+
+#: src/trackview/Trackview.tsx:234
+#: src/lib/components/ViewChanger.jsx:29
+msgid "Views"
+msgstr "Views"
 
 #. placeholder {0}: monthQuery.data?.totalVisitorsForDay ?? 0
 #: src/pages/StatisticsView/StatisticsView.tsx:91
@@ -1529,31 +1874,33 @@ msgstr "Visitors per track"
 msgid "Visitors today"
 msgstr "Visitors today"
 
-#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:85
+#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:88
 msgid "Warning!"
 msgstr "Warning!"
 
-#: src/raffle/RaffleDatePicker.jsx:20
-#~ msgid "We"
-#~ msgstr "We"
-
-#: src/pages/MonthView/MonthView.tsx:109
+#: src/pages/MonthView/MonthView.tsx:314
 msgid "Wed"
 msgstr "Wed"
 
-#: src/raffle/RaffleDatePicker.jsx:11
-#~ msgid "Wednesday"
-#~ msgstr "Wednesday"
+#: src/pages/MonthView/MonthView.tsx:314
+msgid "Wednesday"
+msgstr "Wednesday"
 
-#: src/lib/components/ViewChanger.jsx:32
+#: src/trackview/Trackview.tsx:236
+#: src/pages/MonthView/MonthView.tsx:359
+#: src/lib/components/ViewChanger.jsx:42
 msgid "Week"
 msgstr "Week"
 
 #: src/lib/components/DateHeader/DateHeader.tsx:39
-msgid "Week {weekNumber} {year}"
-msgstr "Week {weekNumber} {year}"
+msgid "Week {weekNumber} · {year}"
+msgstr "Week {weekNumber} · {year}"
 
-#: src/pages/MonthView/MonthView.tsx:120
+#: src/pages/SchedulesView/TrackCard.tsx:287
+msgid "Whole track"
+msgstr "Whole track"
+
+#: src/pages/MonthView/MonthView.tsx:360
 msgid "Wk"
 msgstr "Wk"
 
@@ -1569,14 +1916,10 @@ msgstr "Wrong email or password!"
 msgid "Wrong username or password"
 msgstr "Wrong username or password"
 
-#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:96
+#: src/pages/TabletView/components/TrackStatistics/TrackStatistics.tsx:99
 #: src/EmailSettings/components/ToggleFIeld.tsx:41
 msgid "Yes"
 msgstr "Yes"
-
-#: src/usermanagement/UserManagementView.jsx:1330
-#~ msgid "You are logged in as"
-#~ msgstr "You are logged in as"
 
 #: src/pages/UserManagement/UserManagementView.tsx:101
 msgid "You are logged in as:"
@@ -1594,6 +1937,6 @@ msgstr "You will be redirected to the login page automatically in 5 seconds."
 msgid "Your association's free supervisions. If the status is confirmed, the association has set the shift for you"
 msgstr "Your association's free supervisions. If the status is confirmed, the association has set the shift for you"
 
-#: src/upcomingsupervisions/LoggedIn.jsx:139
+#: src/upcomingsupervisions/LoggedIn.jsx:128
 msgid "Your estimated time of arrival:"
 msgstr "Your estimated time of arrival:"

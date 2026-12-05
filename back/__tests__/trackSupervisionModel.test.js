@@ -5,11 +5,13 @@ jest.mock('../knex/knex', () => require('../tests/fakeKnex').createFakeKnex());
 const knex = require('../knex/knex');
 const model = require('../models/trackSupervision');
 
-// Fields allowed through the model's constraints.
+// Fields allowed through the model's constraints. track_supervisor uses
+// 'closed' because 'present' is gated by the range-officer-presence rule
+// (#464), which is not what these field-filtering tests are about.
 const supervision = {
   scheduled_range_supervision_id: 5,
   track_id: 2,
-  track_supervisor: 'present',
+  track_supervisor: 'closed',
   visitors: 8,
   notice: 'Shooting starts at noon',
 };
@@ -30,13 +32,13 @@ describe('models/trackSupervision', () => {
       await model.create({
         scheduled_range_supervision_id: 5,
         track_id: 2,
-        track_supervisor: 'present',
+        track_supervisor: 'closed',
       });
 
       expect(knex.queries().find((q) => q.op === 'insert').data).toEqual({
         scheduled_range_supervision_id: 5,
         track_id: 2,
-        track_supervisor: 'present',
+        track_supervisor: 'closed',
       });
     });
 
@@ -49,7 +51,7 @@ describe('models/trackSupervision', () => {
       await model.create({
         scheduled_range_supervision_id: 5,
         track_id: 2,
-        track_supervisor: 'present',
+        track_supervisor: 'closed',
         notice: value,
       });
 
