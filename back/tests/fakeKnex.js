@@ -4,14 +4,22 @@
  * exact data the models hand to insert()/update()/del().
  *
  * It supports the subset of knex the models use:
- *   knex('table').where(key).select(fields)   (with .join/.leftJoin/.orderBy recorded but ignored)
+ *   knex('table').where(keyOrCol, val).select(fields) (with .join/.leftJoin/.orderBy recorded but ignored)
+ *   knex.from('table').where(...).select(...)
  *   knex.transaction(trx => ...)
- *   trx('table').where(key).update(data) / .del()
+ *   trx('table').where(keyOrCol, val).update(data) / .del()
  *   trx.returning(cols).insert(data).into('table').then(...) / .catch(...)
  *
- * Key names are allowed to be qualified ('track.id', 'device.id'), matching
- * how the services call the models; the table prefix is stripped.
+ * Deviations from knex are avoided where it matters: an empty .update() or
+ * .insert() throws the same error knex would, queries execute exactly once
+ * per chain, and where() comparisons are loose (==) because Postgres
+ * compares values across types.
+ *
+ * Key names are allowed to be qualified ('track.id', 'members.user_id'),
+ * matching how the services call the models; the table prefix is stripped.
  */
+
+const _ = require('lodash');
 
 // Autoincrement column per table, mirroring the migrations.
 const ID_COLUMNS = {
@@ -25,8 +33,6 @@ const ID_COLUMNS = {
   track_supervision: 'scheduled_range_supervision_id',
 };
 
-const _ = require('lodash');
-
 // Strip the table qualifier from a key or field name ('track.id' -> 'id').
 function normalize(name) {
   return typeof name === 'string' && name.indexOf('.') !== -1
@@ -34,8 +40,10 @@ function normalize(name) {
     : name;
 }
 
+// Loose equality on purpose: Postgres compares values across types, and
+// route params arrive as strings ('1') while rows hold integers.
 function matches(row, where) {
-  return Object.keys(where).every((key) => row[normalize(key)] === where[key]);
+  return Object.keys(where).every((key) => row[normalize(key)] == where[key]);
 }
 
 function createFakeKnex() {
@@ -53,10 +61,27 @@ function createFakeKnex() {
     return counters[table];
   }
 
+  // Normalizes the where state into a plain object. Supports knex's
+  // where(object), where('col', value) and where('col', operator, value)
+  // forms; anything else is a programming error and must not pass silently.
+  function normalizeWhere(state) {
+    const where = state.where;
+    if (typeof where === 'string') {
+      return { [normalize(where)]: state.whereValue };
+    }
+    if (where === null || where === undefined) {
+      return {};
+    }
+    if (typeof where === 'object') {
+      return _.mapKeys(where, (_value, key) => normalize(key));
+    }
+    throw new Error('fakeKnex: unsupported where() arguments');
+  }
+
   // Executes the statement captured in a builder's state.
   function execute(state) {
     const table = state.table;
-    const where = state.where || {};
+    const where = normalizeWhere(state);
     const record = {
       table,
       op: state.op || 'select',
@@ -82,6 +107,9 @@ function createFakeKnex() {
     }
 
     if (state.op === 'insert') {
+      if (!state.data || typeof state.data !== 'object' || Object.keys(state.data).length === 0) {
+        return Promise.reject(new Error('Empty .insert() call detected!'));
+      }
       const row = { ...state.data };
       const idColumn = ID_COLUMNS[table];
       if (idColumn && row[idColumn] === undefined) {
@@ -96,43 +124,68 @@ function createFakeKnex() {
     }
 
     if (state.op === 'update') {
+      // Real knex throws at compile time on an empty update.
+      if (!state.data || typeof state.data !== 'object' || Object.keys(state.data).length === 0) {
+        return Promise.reject(new Error('Empty .update() call detected!'));
+      }
       const targets = rowsOf(table).filter((row) => matches(row, where));
       targets.forEach((row) => Object.assign(row, state.data));
       return Promise.resolve(targets.length);
     }
 
     if (state.op === 'delete') {
-      const table_ = rowsOf(table);
-      const removed = table_.filter((row) => matches(row, where));
-      tables[table] = table_.filter((row) => !matches(row, where));
+      const stored = rowsOf(table);
+      const removed = stored.filter((row) => matches(row, where));
+      tables[table] = stored.filter((row) => !matches(row, where));
       return Promise.resolve(removed.length);
     }
 
     return Promise.reject(new Error(`fakeKnex: unsupported op ${state.op}`));
   }
 
-  // A query builder: chainable, thenable, and callable with a table name to
-  // spawn a fresh builder. Chain methods mutate the builder's state so that
+  // A chainable, thenable query builder for a single statement. Chain
+  // methods mutate the builder's state and return it, so both
   // `.returning(...).insert(...).into(...).then(...)` and
-  // `.where(...).update(...)` both work, matching how the models call knex.
+  // `.where(...).update(...)` work like knex. The query runs exactly once:
+  // the execution promise is memoized on the first then()/catch().
   function makeBuilder(initialTable) {
     const state = {
       table: initialTable || null,
       op: null,
       data: null,
       where: null,
+      whereValue: null,
       returning: null,
       fields: null,
     };
 
-    const builder = function (table) {
-      return makeBuilder(table);
+    const builder = {
+      _state: state,
+      _promise: null,
     };
 
-    builder._state = state;
+    function run() {
+      if (!builder._promise) {
+        let promise;
+        try {
+          promise = Promise.resolve(execute(state));
+        } catch (err) {
+          promise = Promise.reject(err);
+        }
+        builder._promise = promise;
+      }
+      return builder._promise;
+    }
 
-    builder.where = (key) => {
-      state.where = { ...(state.where || {}), ...key };
+    // where(object), where('col', value) or where('col', operator, value);
+    // only equality is emulated.
+    builder.where = function (key, value, operator) {
+      if (value === undefined) {
+        state.where = key;
+      } else {
+        state.where = key;
+        state.whereValue = operator !== undefined ? operator : value;
+      }
       return builder;
     };
     builder.returning = (cols) => {
@@ -170,19 +223,39 @@ function createFakeKnex() {
       return builder;
     };
 
-    builder.then = (onFulfilled, onRejected) =>
-      execute(state).then(onFulfilled, onRejected);
-    builder.catch = (onRejected) => execute(state).catch(onRejected);
+    builder.then = (onFulfilled, onRejected) => run().then(onFulfilled, onRejected);
+    builder.catch = (onRejected) => run().catch(onRejected);
 
     return builder;
   }
 
-  // knex/trx is callable ('table') and exposes the builder methods, so both
-  // trx('track').where(...) and trx.returning(...).insert(...) work.
-  const knex = makeBuilder();
+  // knex/trx is callable ('table') and exposes the builder methods. Unlike a
+  // chain builder, every method call on the root spawns a fresh builder, so
+  // statements never share state (knex's root client behaves the same way).
+  function makeRoot() {
+    const root = function (table) {
+      return makeBuilder(table);
+    };
+
+    const methods = [
+      'from', 'where', 'returning', 'insert', 'update', 'del', 'into',
+      'select', 'join', 'leftJoin', 'orderBy',
+    ];
+    methods.forEach((method) => {
+      root[method] = (...args) => {
+        const builder = makeBuilder();
+        builder[method](...args);
+        return builder;
+      };
+    });
+
+    return root;
+  }
+
+  const knex = makeRoot();
 
   knex.transaction = (callback) => {
-    const trx = makeBuilder();
+    const trx = makeRoot();
     // Like knex: commit resolves the transaction with the given value,
     // rollback rejects it with the given error.
     trx.commit = (value) => value;

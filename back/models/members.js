@@ -4,15 +4,13 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
 
+// create must not write raffle; update may.
+const MEMBERS_FIELDS = ['user_id', 'members', 'associations'];
+const MEMBERS_UPDATE_FIELDS = [...MEMBERS_FIELDS, 'raffle'];
+
 const model = {
   create: async function ccreateMembers(membersInfo) {
-    const membersConstraints = {
-      user_id: {},
-      members: {},
-      associations: {}
-    };
-
-    const members = _.pick(membersInfo, Object.keys(membersConstraints));
+    const members = _.pick(membersInfo, MEMBERS_FIELDS);
 
     return await knex.transaction(trx => {
       return trx
@@ -35,14 +33,7 @@ const model = {
   },
 
   update: async function updateMembers(current, update) {
-    const membersConstraints = {
-      user_id: {},
-      members: {},
-      associations: {},
-      raffle: {},
-    };
-
-    const members = _.pick(update, Object.keys(membersConstraints));
+    const members = _.pick(update, MEMBERS_UPDATE_FIELDS);
 
     //exists
     const id = await model

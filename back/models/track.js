@@ -1,11 +1,10 @@
-/* TODO
- * Replace validations with validator.js
- */
 const _ = require('lodash');
 
 const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
+
+const TRACK_FIELDS = ['range_id', 'name', 'description', 'short_description'];
 
 const model = {
   /**
@@ -17,14 +16,7 @@ const model = {
    * model.create({ range_id: 1, name: 'Shooting track 1', description: '100m Kohdistusrata', short_description: '100m Kohdistus'})
    */
   create: async function createTrack(trackInfo) {
-    const trackConstraints = {
-      range_id: {},
-      name: {},
-      description: {},
-      short_description: {}
-    };
-
-    const track = _.pick(trackInfo, Object.keys(trackConstraints));
+    const track = _.pick(trackInfo, TRACK_FIELDS);
 
     return await knex.transaction(trx => {
       return trx
@@ -67,14 +59,7 @@ const model = {
    * exports.update({ 'track.id': 8 }, { description: '200m Kohdistusrata' })
    */
   update: async function updateTrack(current, update) {
-    const trackConstraints = {
-      range_id: {},
-      name: {},
-      description: {},
-      short_description: {}
-    };
-
-    const track = _.pick(update, Object.keys(trackConstraints));
+    const track = _.pick(update, TRACK_FIELDS);
 
     //exists
     const id = await model

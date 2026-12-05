@@ -61,12 +61,12 @@ describe('models/track', () => {
       });
     });
 
-    it('does not crash when the update contains no allowed fields', async () => {
+    it('rejects when the update contains no allowed fields, like knex', async () => {
       await model.create({ ...track });
 
-      await model.update({ 'track.id': 1 }, { role: 'admin' });
-
-      expect(knex.queries().find((q) => q.op === 'update').data).toEqual({});
+      await expect(model.update({ 'track.id': 1 }, { role: 'admin' })).rejects.toThrow(
+        'Empty .update() call detected!'
+      );
     });
   });
 });

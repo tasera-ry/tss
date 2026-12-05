@@ -1,6 +1,3 @@
-/* TODO
- * Replace validations with validator.js
- */
 const _ = require('lodash');
 
 const path = require('path');

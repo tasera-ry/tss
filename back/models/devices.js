@@ -1,8 +1,10 @@
-const _ = require('lodash');
-
 const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
+
+const _ = require('lodash');
+
+const DEVICE_FIELDS = ['device_name', 'status'];
 
 const model = {
   /**
@@ -15,12 +17,7 @@ const model = {
    * model.create({ device_name: 'Timer 1', status: 'free' })
    */
   create: async function createDevice(deviceInfo) {
-    const deviceConstraints = {
-      device_name: {},
-      status: {},
-    };
-
-    const device = _.pick(deviceInfo, Object.keys(deviceConstraints));
+    const device = _.pick(deviceInfo, DEVICE_FIELDS);
 
     return await knex.transaction((trx) => {
       return trx
@@ -58,12 +55,7 @@ const model = {
    * model.update({ 'device.id': 8 }, { status: 'reserved' })
    */
   update: async function updateDevice(current, update) {
-    const deviceConstraints = {
-      device_name: {},
-      status: {},
-    };
-
-    const device = _.pick(update, Object.keys(deviceConstraints));
+    const device = _.pick(update, DEVICE_FIELDS);
 
     const id = await model.read(current, ['id']).then((rows) => rows[0]);
 

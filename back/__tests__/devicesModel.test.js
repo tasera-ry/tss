@@ -43,7 +43,7 @@ describe('models/devices', () => {
       await model.create({ ...device });
 
       await model.update(
-        { 'device.id': 1 },
+        { id: 1 },
         { status: 'reserved', device_name: 'Timer 2', role: 'admin', digest: 'secret', unknown: 'x' }
       );
 
@@ -53,12 +53,12 @@ describe('models/devices', () => {
       });
     });
 
-    it('does not crash when the update contains no allowed fields', async () => {
+    it('rejects when the update contains no allowed fields, like knex', async () => {
       await model.create({ ...device });
 
-      await model.update({ 'device.id': 1 }, { role: 'admin' });
-
-      expect(knex.queries().find((q) => q.op === 'update').data).toEqual({});
+      await expect(model.update({ id: 1 }, { role: 'admin' })).rejects.toThrow(
+        'Empty .update() call detected!'
+      );
     });
   });
 });
