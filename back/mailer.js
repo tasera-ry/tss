@@ -148,7 +148,7 @@ const sendPending = async () => {
     }, {});
 
 
-    return await Promise.all(Object.keys(emailInfo).map(async (outerKey) => {
+    const results = await Promise.all(Object.keys(emailInfo).map(async (outerKey) => {
       const address = emailInfo[outerKey].email;
       const total = emailInfo[outerKey].total;
       const last = emailInfo[outerKey].last;
@@ -160,41 +160,33 @@ const sendPending = async () => {
           .map(date => date.format('D.M.YYYY'))
       )];
 
-      // Counts are stored under the message type names, so this is true when
-      // every pending message of the user has the same type
       const allSameType = emailInfo[outerKey][last] === total;
-
-      if (allSameType) {
-        await sendEmail(getText(last, { dates }, emailSettings), address, emailSettings);
-      } else {
-        await sendEmail(
-          getText(
-            'collage',
-            {
-              updateCount: emailInfo[outerKey].update ? emailInfo[outerKey].update.toString() : '0',
-              assignedCount: emailInfo[outerKey].assigned ? emailInfo[outerKey].assigned.toString() : '0',
-              cancelledCount: emailInfo[outerKey].cancelled ? emailInfo[outerKey].cancelled.toString() : '0'
-            },
-            emailSettings
-          ),
-          address,
+      const text = allSameType
+        ? getText(last, { dates }, emailSettings)
+        : getText(
+          'collage',
+          {
+            updateCount: emailInfo[outerKey].update ? emailInfo[outerKey].update.toString() : '0',
+            assignedCount: emailInfo[outerKey].assigned ? emailInfo[outerKey].assigned.toString() : '0',
+            cancelledCount: emailInfo[outerKey].cancelled ? emailInfo[outerKey].cancelled.toString() : '0'
+          },
           emailSettings
         );
+
+      const result = await sendEmail(text, address, emailSettings);
+      if (result && result.success) {
+        // Delete only this user's rows so successful deliveries are not resent if another user fails
+        await knex('pending_emails').where({ user_id: outerKey }).del();
+        return { success: true, email: address };
       }
+      return { success: false, email: address, error: result && result.error };
+    }));
 
-      return { success: true };
-    })).then(async (results) => {
-      await services.pendingEmails.clear();
-      return results;
-    });
-    // if (result && !result.success) {
-    //   errors.push({ email: address, error: result.error });
-    // }
-    // // If there were errors in sendEmail-functions, return them
-    // if (errors.length > 0) {
-    // return { success: false, errors: errors };
-    // }
-
+    const errors = results.filter(r => !r.success);
+    if (errors.length > 0) {
+      return { success: false, errors };
+    }
+    return results;
   } catch (error) {
     console.error('Error in sendPending:', error);
     return { success: false, error: error.message };
@@ -202,14 +194,14 @@ const sendPending = async () => {
 };
 
 // Adds the dates to the end of the message, one date per line.
-const addDates = (text, opts) => {
+const addDates = (text, opts, heading) => {
   if (!text) {
     return text;
   }
   if (!opts || !Array.isArray(opts.dates) || opts.dates.length === 0) {
     return text;
   }
-  return text + '\n' + opts.dates.join('\n');
+  return text + '\n\n' + heading + '\n' + opts.dates.join('\n');
 };
 
 const getText = (message, opts, emailSettings) => {
@@ -220,13 +212,13 @@ const getText = (message, opts, emailSettings) => {
   console.log("Mailer: getText message:", message)
   switch (message) {
     case 'assigned':
-      text = addDates(emailSettings.assignedMsg, options);
+      text = addDates(emailSettings.assignedMsg, options, 'Uudet vuorot:');
       break;
     case 'update':
-      text = addDates(emailSettings.updateMsg, options);
+      text = addDates(emailSettings.updateMsg, options, 'Muutetut vuorot:');
       break;
     case 'cancelled':
-      text = addDates(emailSettings.cancelledMsg, options);
+      text = addDates(emailSettings.cancelledMsg, options, 'Perutut vuorot:');
       break;
     case 'reminder':
       text = emailSettings.reminderMsg;

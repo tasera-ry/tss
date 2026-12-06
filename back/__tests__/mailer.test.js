@@ -41,6 +41,7 @@ describe('back/mailer.js', () => {
     where: jest.fn(),
     whereIn: jest.fn(),
     select: jest.fn(),
+    del: jest.fn(),
   };
 
   const mockEmailSettings = {
@@ -89,6 +90,7 @@ describe('back/mailer.js', () => {
     mockQuery.where.mockReturnValue(mockQuery);
     mockQuery.whereIn.mockReturnValue(mockQuery);
     mockQuery.select.mockResolvedValue([]);
+    mockQuery.del.mockResolvedValue(1);
     knex.mockReturnValue(mockQuery);
 
     services.emailSettings.read.mockResolvedValue(mockEmailSettings);
@@ -152,7 +154,7 @@ describe('back/mailer.js', () => {
 
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: 'You have been assigned a supervision shift.\n2.6.2026\n15.6.2026',
+          text: 'You have been assigned a supervision shift.\n\nUudet vuorot:\n2.6.2026\n15.6.2026',
         })
       );
     });
@@ -165,7 +167,7 @@ describe('back/mailer.js', () => {
 
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: 'Your supervision shift was cancelled.\n4.7.2026',
+          text: 'Your supervision shift was cancelled.\n\nPerutut vuorot:\n4.7.2026',
         })
       );
     });
@@ -315,7 +317,7 @@ describe('back/mailer.js', () => {
       expect(knex).not.toHaveBeenCalled();
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: 'You have been assigned a supervision shift.\n1.1.2027\n2.1.2027',
+          text: 'You have been assigned a supervision shift.\n\nUudet vuorot:\n1.1.2027\n2.1.2027',
         })
       );
     });
@@ -405,7 +407,7 @@ describe('back/mailer.js', () => {
 
       expect(result).toEqual({ success: false, message: 'No messages to send.' });
       expect(sendMailMock).not.toHaveBeenCalled();
-      expect(services.pendingEmails.clear).not.toHaveBeenCalled();
+      expect(mockQuery.del).not.toHaveBeenCalled();
     });
 
     test('sends the message of the pending type when user has only one pending email', async () => {
@@ -422,8 +424,10 @@ describe('back/mailer.js', () => {
           text: 'Your supervision shift was updated.',
         })
       );
-      expect(services.pendingEmails.clear).toHaveBeenCalledTimes(1);
-      expect(result).toEqual([{ success: true }]);
+      expect(knex).toHaveBeenCalledWith('pending_emails');
+      expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
+      expect(mockQuery.del).toHaveBeenCalledTimes(1);
+      expect(result).toEqual([{ success: true, email: 'single@example.com' }]);
     });
 
     test('sends collage email with counts when pending messages of different types exist for user', async () => {
@@ -442,8 +446,10 @@ describe('back/mailer.js', () => {
           text: 'Updates: 1, Assigned: 1, Cancelled: 1',
         })
       );
-      expect(services.pendingEmails.clear).toHaveBeenCalledTimes(1);
-      expect(result).toEqual([{ success: true }]);
+      expect(knex).toHaveBeenCalledWith('pending_emails');
+      expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
+      expect(mockQuery.del).toHaveBeenCalledTimes(1);
+      expect(result).toEqual([{ success: true, email: 'multi@example.com' }]);
     });
 
     test('sends update message with sorted dates when all pending messages are updates', async () => {
@@ -458,7 +464,7 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
           to: 'multi@example.com',
-          text: 'Your supervision shift was updated.\n10.8.2026\n20.8.2026',
+          text: 'Your supervision shift was updated.\n\nMuutetut vuorot:\n10.8.2026\n20.8.2026',
         })
       );
     });
@@ -475,7 +481,7 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
           to: 'multi@example.com',
-          text: 'You have been assigned a supervision shift.\n1.9.2026\n5.9.2026',
+          text: 'You have been assigned a supervision shift.\n\nUudet vuorot:\n1.9.2026\n5.9.2026',
         })
       );
     });
@@ -493,16 +499,25 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(expect.objectContaining({ to: 'two@example.com' }));
     });
 
-    test('handles sendMail failure gracefully without crashing', async () => {
-      sendMailMock.mockRejectedValueOnce(new Error('SMTP connection refused'));
+    test('deletes pending emails only for users whose email succeeded when one user fails', async () => {
+      sendMailMock
+        .mockResolvedValueOnce({ messageId: 'ok-1' })
+        .mockRejectedValueOnce(new Error('SMTP connection refused'));
       services.pendingEmails.read.mockResolvedValueOnce([
-        { user_id: 'user-123', email: 'recipient@example.com', message_type: 'assigned' },
+        { user_id: 'user-1', email: 'ok@example.com', message_type: 'assigned' },
+        { user_id: 'user-2', email: 'fail@example.com', message_type: 'assigned' },
       ]);
 
-      await expect(mailer.sendPending()).resolves.toBeDefined();
+      const result = await mailer.sendPending();
 
-      expect(sendMailMock).toHaveBeenCalledTimes(1);
-      expect(consoleErrorSpy).toHaveBeenCalledWith('Error in sendEmail:', expect.any(Error));
+      expect(sendMailMock).toHaveBeenCalledTimes(2);
+      expect(mockQuery.where).toHaveBeenCalledTimes(1);
+      expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
+      expect(mockQuery.del).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({
+        success: false,
+        errors: [{ success: false, email: 'fail@example.com', error: 'SMTP connection refused' }],
+      });
     });
 
     test('returns success:false and the error message when reading pending emails fails', async () => {
@@ -528,10 +543,11 @@ describe('back/mailer.js', () => {
       expect(sendMailMock).toHaveBeenCalledWith(
         expect.objectContaining({
           to: 'multi@example.com',
-          text: 'Your supervision shift was updated.\n10.8.2026\n20.8.2026',
+          text: 'Your supervision shift was updated.\n\nMuutetut vuorot:\n10.8.2026\n20.8.2026',
         })
       );
-      expect(services.pendingEmails.clear).toHaveBeenCalledTimes(1);
+      expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
+      expect(mockQuery.del).toHaveBeenCalledTimes(1);
     });
 
     test('defaults missing message type counts to 0 in collage email', async () => {
@@ -569,7 +585,6 @@ describe('back/mailer.js', () => {
       );
     });
 
-    test.todo('does not clear pending emails when sending failed');
     test.todo('does not send pending emails when shouldSend is not "true"');
   });
 
@@ -666,12 +681,12 @@ describe('back/mailer.js', () => {
       });
 
       test('logs error when reading settings fails during reminder setup', async () => {
-      services.emailSettings.read.mockRejectedValueOnce(new Error('reminder init failed'));
+        services.emailSettings.read.mockRejectedValueOnce(new Error('reminder init failed'));
 
-      await expect(mailer.scheduleEmailReminder()).resolves.toBeUndefined();
+        await expect(mailer.scheduleEmailReminder()).resolves.toBeUndefined();
 
-      expect(consoleErrorSpy).toHaveBeenCalledWith(expect.any(Error));
-    });
+        expect(consoleErrorSpy).toHaveBeenCalledWith(expect.any(Error));
+      });
     });
   });
 });
