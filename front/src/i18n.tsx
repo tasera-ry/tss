@@ -15,7 +15,7 @@ export type Language = (typeof LANGUAGES)[number];
 
 const languageContext = createContext<
   [Language, React.Dispatch<React.SetStateAction<Language>>]
->(['fi', () => { }]);
+>(['fi', () => {}]);
 
 export function useLanguageContext() {
   const [lang, setLang] = useContext(languageContext);
