@@ -6,7 +6,7 @@ const { email } = require('../mailer.js');
 
 // Send one "assigned" email to each association that got shifts in the raffle,
 // and one "cancelled" email to each association that lost an existing shift.
-async function sendAssignedEmails(assignedSupervisions) {
+function sendAssignedEmails(assignedSupervisions) {
   // Nothing to send, for example if the raffle returned no results
   if (!Array.isArray(assignedSupervisions)) {
     return;
@@ -50,40 +50,35 @@ async function sendAssignedEmails(assignedSupervisions) {
   }
 
   for (const [associationId, group] of byAssociation) {
-    try {
-      // Dates are sorted first (YYYY-MM-DD sorts correctly), then formatted
-      // Invalid dates are left out so the email never says "Invalid date".
-      const dates = group.dates
+    // Dates are sorted first (YYYY-MM-DD sorts correctly), then formatted.
+    // Invalid dates are left out so the email never says "Invalid date".
+    const dates = [...new Set(
+      group.dates
         .sort()
         .map((date) => moment(date))
         .filter((date) => date.isValid())
-        .map((date) => date.format('D.M.YYYY'));
-      await email('assigned', associationId, {
-        scheduleId: group.scheduleIds[0],
-        scheduleIds: group.scheduleIds,
-        dates,
-      });
-    } catch (error) {
-      // A failed email must not make the raffle fail
-      console.error(error);
-    }
+        .map((date) => date.format('D.M.YYYY'))
+    )];
+    email('assigned', associationId, {
+      scheduleId: group.scheduleIds[0],
+      scheduleIds: group.scheduleIds,
+      dates,
+    }).catch(console.error);
   }
 
   for (const [associationId, group] of cancelledByAssociation) {
-    try {
-      const dates = group.dates
+    const dates = [...new Set(
+      group.dates
         .sort()
         .map((date) => moment(date))
         .filter((date) => date.isValid())
-        .map((date) => date.format('D.M.YYYY'));
-      await email('cancelled', associationId, {
-        scheduleId: group.scheduleIds[0],
-        scheduleIds: group.scheduleIds,
-        dates,
-      });
-    } catch (error) {
-      console.error(error);
-    }
+        .map((date) => date.format('D.M.YYYY'))
+    )];
+    email('cancelled', associationId, {
+      scheduleId: group.scheduleIds[0],
+      scheduleIds: group.scheduleIds,
+      dates,
+    }).catch(console.error);
   }
 }
 
@@ -97,7 +92,7 @@ const controller = {
       const assignedSupervisions = await services.raffleSupervisors.set(raffleResults);
 
       try {
-        await sendAssignedEmails(assignedSupervisions);
+        sendAssignedEmails(assignedSupervisions);
       } catch (error) {
         console.error('Error when sending the raffle emails:', error);
       }
