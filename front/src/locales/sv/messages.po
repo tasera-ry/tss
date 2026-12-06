@@ -1490,6 +1490,10 @@ msgstr "Ställ in öppettider"
 msgid "Shift assigned"
 msgstr "Skift tilldelat"
 
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Skift inställt"
+
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"
 msgstr "Skift avvisat"

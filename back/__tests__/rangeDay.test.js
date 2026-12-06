@@ -184,8 +184,10 @@ describe('PUT /api/range-day', () => {
   });
 
   describe('emails to the associations', () => {
-    const day = changes => ({ date: FUTURE, scheduleId: 7, from: null, to: null,
-      changed: true, assigned: false, ...changes });
+    const day = changes => ({
+      date: FUTURE, scheduleId: 7, from: null, to: null,
+      changed: true, assigned: false, ...changes
+    });
 
     it('asks a new holder to confirm and tells the previous one', async () => {
       rangeDayModel.answerNextWrite([day({ from: 12, to: 13, assigned: true })]);
@@ -193,7 +195,7 @@ describe('PUT /api/range-day', () => {
 
       expect(email.mock.calls).toEqual([
         ['assigned', 13, { scheduleIds: [7] }],
-        ['update', 12, { scheduleIds: [7] }],
+        ['cancelled', 12, { scheduleIds: [7] }],
       ]);
     });
 
@@ -210,7 +212,7 @@ describe('PUT /api/range-day', () => {
       rangeDayModel.answerNextWrite([day({ from: 12, to: null })]);
       await write({ dates: [FUTURE], association_id: null });
 
-      expect(email.mock.calls).toEqual([['update', 12, { scheduleIds: [7] }]]);
+      expect(email.mock.calls).toEqual([['cancelled', 12, { scheduleIds: [7] }]]);
     });
 
     it('gathers a copy\'s days into one email per association and kind', async () => {
@@ -225,7 +227,7 @@ describe('PUT /api/range-day', () => {
       expect(email.mock.calls).toEqual([
         ['assigned', 12, { scheduleIds: [7, 8] }],
         ['update', 12, { scheduleIds: [9] }],
-        ['update', 13, { scheduleIds: [8] }],
+        ['cancelled', 13, { scheduleIds: [8] }],
       ]);
     });
   });

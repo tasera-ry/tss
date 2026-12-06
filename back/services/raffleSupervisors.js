@@ -1,5 +1,4 @@
 const path = require('path');
-
 const root = path.join(__dirname, '..');
 const models = require(path.join(root, 'models'));
 const reservationModel = models.reservation;
@@ -7,9 +6,9 @@ const scheduleModel = models.schedule;
 const rangeSupervisionModel = models.rangeSupervision;
 const rangeModel = models.range;
 
-const DEFAULT_OPENING_HOURS = { 
-  weekend : { open: '10:00', close : '16:00' },
-  weekdays : { open: '17:00', close : '20:00'}
+const DEFAULT_OPENING_HOURS = {
+  weekend: { open: '10:00', close: '16:00' },
+  weekdays: { open: '17:00', close: '20:00' }
 };
 const DEFAULT_RANGE_SUPERVISOR_STATE = 'not confirmed';
 const DEFAULT_RANGE_AVAILABE = true;
@@ -18,18 +17,25 @@ const DEFAULT_RANGE_AVAILABE = true;
 async function setSupervisors(raffleResults) {
   const setSingleSupervisor = async (rangeId, associationId, date) => {
     const rangeReservationId = await updateOrCreateRangeReservation(date, rangeId);
-    const scheduledRangeSupervisionId = await updateOrCreateScheduledRangeSupervision(
-      rangeReservationId, date, associationId
-    );
-    await updateOrCreateRangeSupervision(scheduledRangeSupervisionId);  
+    const { scheduleId, previousAssociationId } =
+      await updateOrCreateScheduledRangeSupervision(
+        rangeReservationId,
+        date,
+        associationId
+      );
+    await updateOrCreateRangeSupervision(scheduleId);
+
+    // Return what is needed for sending the "assigned" and "cancelled" emails
+    return { associationId, previousAssociationId, scheduleId, date };
   };
-  
-  const range_id = await getRangeId(); 
-  await Promise.all(raffleResults.map(async result => {
-    const { association_id, date  } = result;
-    await setSingleSupervisor(range_id, association_id, date);
-  })
-  );
+
+  const range_id = await getRangeId();
+  const assignedSupervisions = await Promise.all(raffleResults.map(async result => {
+    const { association_id, date } = result;
+    return await setSingleSupervisor(range_id, association_id, date);
+  }));
+
+  return assignedSupervisions;
 }
 
 const service = {
@@ -46,12 +52,12 @@ const getRangeId = async () => {
 };
 
 const getRangeReservationId = async (date, rangeId) => {
-  const fields = [ 'id' ];
+  const fields = ['id'];
   const searchKey = { date, range_id: rangeId };
 
   const rangeReservation = await reservationModel.read(searchKey, fields);
-  if(rangeReservation.length === 0) return undefined;
-  
+  if (rangeReservation.length === 0) return undefined;
+
   const { id } = rangeReservation[0];
   return id;
 };
@@ -67,15 +73,15 @@ const updateOrCreateRangeReservation = async (date, rangeId) => {
     return id;
   }
 
-  await reservationModel.update({id: rangeReservationId}, {available: 'true'});
+  await reservationModel.update({ id: rangeReservationId }, { available: 'true' });
   return rangeReservationId;
 };
 
 const getScheduledRangeSupervisionId = async (rangeReservationId) => {
-  const fields = [ 'id' ];
+  const fields = ['id'];
   const searchKey = { range_reservation_id: rangeReservationId };
   const scheduledRangeSupervision = await models.schedule.read(searchKey, fields);
-  if(scheduledRangeSupervision.length === 0) return undefined;
+  if (scheduledRangeSupervision.length === 0) return undefined;
   const { id } = scheduledRangeSupervision[0];
 
   return id;
@@ -95,10 +101,10 @@ const getOpeningHours = (weekday) => {
 const updateOrCreateScheduledRangeSupervision = async (
   rangeReservationId,
   date,
-  associationId) =>
-{
-  const scheduledRangeSupervisionId =
-    await getScheduledRangeSupervisionId(rangeReservationId);
+  associationId) => {
+  const existingSupervisions = await scheduleModel.read({ range_reservation_id: rangeReservationId });
+  const existing = existingSupervisions[0];
+
   const weekday = new Date(date).getDay();
   const openingHours = getOpeningHours(weekday);
 
@@ -108,36 +114,42 @@ const updateOrCreateScheduledRangeSupervision = async (
     range_reservation_id: rangeReservationId
   };
 
-  if (!scheduledRangeSupervisionId) {
+  if (!existing) {
     const { id } = (await scheduleModel.create(scheduledRangeSupervision))[0];
-    return id;
+    return {
+      scheduleId: id,
+      previousAssociationId: null
+    }
   }
-  
+
   await scheduleModel.update(
-    {id: scheduledRangeSupervisionId},
+    { id: existing.id },
     scheduledRangeSupervision
   );
 
-  return scheduledRangeSupervisionId;
+  return {
+    scheduleId: existing.id,
+    previousAssociationId: existing.association_id
+  }
 };
-   
+
 const updateOrCreateRangeSupervision = async (scheduledRangeSupervisionId) => {
   const rangeSupervision = {
     scheduled_range_supervision_id: scheduledRangeSupervisionId,
-    range_supervisor: DEFAULT_RANGE_SUPERVISOR_STATE 
+    range_supervisor: DEFAULT_RANGE_SUPERVISOR_STATE
   };
-  
+
   const rangeSupervisionDoesntExist =
     (await rangeSupervisionModel
-      .read({scheduled_range_supervision_id: scheduledRangeSupervisionId}, []))
+      .read({ scheduled_range_supervision_id: scheduledRangeSupervisionId }, []))
       .length === 0;
   if (rangeSupervisionDoesntExist) {
     await rangeSupervisionModel.create(rangeSupervision);
     return;
   }
-  
+
   await rangeSupervisionModel.update(
-    {scheduled_range_supervision_id: scheduledRangeSupervisionId},
+    { scheduled_range_supervision_id: scheduledRangeSupervisionId },
     rangeSupervision
   );
   return;

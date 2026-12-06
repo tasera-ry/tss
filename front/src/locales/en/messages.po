@@ -1492,6 +1492,10 @@ msgstr "Set opening hours"
 msgid "Shift assigned"
 msgstr "Shift assigned"
 
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Shift cancelled"
+
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"
 msgstr "Shift declined"

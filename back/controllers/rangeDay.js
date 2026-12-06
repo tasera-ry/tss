@@ -10,17 +10,16 @@ const { email } = require('../mailer');
 function notify(days) {
   const shifts = new Map();
   const add = (association, kind, scheduleId) => {
-    if (!shifts.has(association)) shifts.set(association, { assigned: [], update: [] });
+    if (!shifts.has(association)) shifts.set(association, { assigned: [], cancelled: [], update: [] });
     shifts.get(association)[kind].push(scheduleId);
   };
   for (const { scheduleId, from, to, changed, assigned } of days) {
     if (assigned) add(to, 'assigned', scheduleId);
     else if (to !== null && changed) add(to, 'update', scheduleId);
-    // TODO(#500): 'cancelled' for the previous holder once #500 is merged.
-    if (from !== null && from !== to) add(from, 'update', scheduleId);
+    if (from !== null && from !== to) add(from, 'cancelled', scheduleId);
   }
   for (const [association, kinds] of shifts) {
-    for (const kind of ['assigned', 'update']) {
+    for (const kind of ['assigned', 'cancelled', 'update']) {
       if (kinds[kind].length > 0) {
         email(kind, association, { scheduleIds: kinds[kind] }).catch(console.error);
       }
