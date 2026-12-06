@@ -54,6 +54,16 @@ const model = {
                 phone: association.phone,
               })
               .into('association')
+              .then(() =>
+                // New associations need a row in the members table to
+                // participate in the supervisor raffle
+                trx('members').insert({
+                  user_id: id,
+                  members: 0,
+                  associations: 0,
+                  raffle: true,
+                })
+              )
               .then(() => id);
           }
   
@@ -171,6 +181,23 @@ const model = {
                   return trx('association').insert({ user_id: id.id });
                 }
                 // Phone number is not currently used for anything, no need to update existing association
+              })
+              .then(function () {
+                // Users becoming associations need a row in the members table
+                // to participate in the supervisor raffle
+                return trx('members')
+                  .select()
+                  .where('user_id', id.id)
+                  .then(function (rows) {
+                    if (rows.length === 0) {
+                      return trx('members').insert({
+                        user_id: id.id,
+                        members: 0,
+                        associations: 0,
+                        raffle: true,
+                      });
+                    }
+                  });
               });
           }
           return updates;
