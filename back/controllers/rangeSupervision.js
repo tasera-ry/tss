@@ -81,47 +81,14 @@ const controller = {
   },
 
   create: async function createSupervision(request, response) {
-    try {
-      const created = Array.isArray(response.locals.queryResult)
-        ? response.locals.queryResult[0]
-        : response.locals.queryResult;
-
-      const scheduleId =
-        (created && created.scheduled_range_supervision_id) ||
-        (request.body && request.body.scheduled_range_supervision_id);
-      const association = request.body && request.body.association;
-      const supervisor =
-        (created && created.range_supervisor) ||
-        (request.body && request.body.range_supervisor);
-
-      if (
-        request.body &&
-        request.body.isNewReservation &&
-        association &&
-        supervisor === 'not confirmed' &&
-        scheduleId
-      ) {
-        email('assigned', association, { scheduleId });
-      }
-    } catch (error) {
-      console.error(error);
-    }
-
     return response
       .status(201)
       .send(response.locals.queryResult);
   },
 
   update: async function updateSupervision(request, response) {
-    //updates.range_supervisor returns "absent" if association has not been assigned. it returns "not confirmed" is association is assigned.
-    //if - checks if association is assigned and only sends email if it is set. otherwise it would send email aswell when association is taken off.
     try {
-
       const scheduleId = response.locals.id.scheduled_range_supervision_id;
-      // Association was assigned supervision
-      // if (response.locals.updates && response.locals.updates.range_supervisor === 'not confirmed' && response.locals.updates.association){
-      // email('assigned', response.locals.updates.association, { scheduleId: scheduleId });
-      // }
 
       if (response.locals.updates.range_supervisor === 'absent' && response.locals.user.name && response.locals.user.role !== 'superuser') {
         const superusers = response.locals.superusers;
