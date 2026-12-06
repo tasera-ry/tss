@@ -10,10 +10,10 @@
  *   trx('table').where(keyOrCol, val).update(data) / .del()
  *   trx.returning(cols).insert(data).into('table').then(...) / .catch(...)
  *
- * Deviations from knex are avoided where it matters: an empty .update() or
- * .insert() throws the same error knex would, queries execute exactly once
- * per chain, and where() comparisons are loose (==) because Postgres
- * compares values across types.
+ * Deviations from knex are avoided where it matters: an empty .update()
+ * throws the same error knex would, queries execute exactly once per chain,
+ * and where() comparisons are loose (==) because Postgres compares values
+ * across types.
  *
  * Key names are allowed to be qualified ('track.id', 'members.user_id'),
  * matching how the services call the models; the table prefix is stripped.
@@ -107,9 +107,9 @@ function createFakeKnex() {
     }
 
     if (state.op === 'insert') {
-      if (!state.data || typeof state.data !== 'object' || Object.keys(state.data).length === 0) {
-        return Promise.reject(new Error('Empty .insert() call detected!'));
-      }
+      // knex compiles an empty insert to `default values`; the fake stores
+      // an empty row and assigns the autoincrement column, like Postgres
+      // would with its column defaults.
       const row = { ...state.data };
       const idColumn = ID_COLUMNS[table];
       if (idColumn && row[idColumn] === undefined) {
