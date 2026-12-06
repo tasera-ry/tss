@@ -1,8 +1,4 @@
-/* TODO
- * Replace validations with validator.js
- */
 const _ = require('lodash');
-const validate = require('validate.js');
 
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -75,7 +71,7 @@ const model = {
       throw err;
     }
 
-    const general = validate.cleanAttributes(supVis, supervisionConstraints);
+    const general = _.pick(supVis, Object.keys(supervisionConstraints));
 
     if (general.track_supervisor === 'present') {
       await assertRangeOfficerPresent(
