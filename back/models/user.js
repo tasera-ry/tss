@@ -54,6 +54,17 @@ const model = {
                 phone: association.phone,
               })
               .into('association')
+              .then(() =>
+                // New associations need a row in the members table so they
+                // show up on the supervisor raffle page. Raffle stays off
+                // until a superuser has set the club's counts.
+                trx('members').insert({
+                  user_id: id,
+                  members: 0,
+                  associations: 0,
+                  raffle: false,
+                })
+              )
               .then(() => id);
           }
   
@@ -171,7 +182,27 @@ const model = {
                   return trx('association').insert({ user_id: id.id });
                 }
                 // Phone number is not currently used for anything, no need to update existing association
+              })
+              .then(function () {
+                // Users becoming associations need a row in the members table
+                // so they show up on the supervisor raffle page. Existing
+                // counts are kept if the user has been an association before.
+                return trx('members')
+                  .insert({
+                    user_id: id.id,
+                    members: 0,
+                    associations: 0,
+                    raffle: false,
+                  })
+                  .onConflict('user_id')
+                  .ignore();
               });
+          }
+          // The raffle does not check the user role, so a user that is no
+          // longer an association should not keep its members row. Updates
+          // that do not change the role leave the row alone.
+          if (_.has(update, 'role')) {
+            return trx('members').where('user_id', id.id).del();
           }
           return updates;
         })
