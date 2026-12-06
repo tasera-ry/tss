@@ -55,13 +55,14 @@ const model = {
               })
               .into('association')
               .then(() =>
-                // New associations need a row in the members table to
-                // participate in the supervisor raffle
+                // New associations need a row in the members table so they
+                // show up on the supervisor raffle page. Raffle stays off
+                // until a superuser has set the club's counts.
                 trx('members').insert({
                   user_id: id,
                   members: 0,
                   associations: 0,
-                  raffle: true,
+                  raffle: false,
                 })
               )
               .then(() => id);
@@ -184,21 +185,24 @@ const model = {
               })
               .then(function () {
                 // Users becoming associations need a row in the members table
-                // to participate in the supervisor raffle
+                // so they show up on the supervisor raffle page. Existing
+                // counts are kept if the user has been an association before.
                 return trx('members')
-                  .select()
-                  .where('user_id', id.id)
-                  .then(function (rows) {
-                    if (rows.length === 0) {
-                      return trx('members').insert({
-                        user_id: id.id,
-                        members: 0,
-                        associations: 0,
-                        raffle: true,
-                      });
-                    }
-                  });
+                  .insert({
+                    user_id: id.id,
+                    members: 0,
+                    associations: 0,
+                    raffle: false,
+                  })
+                  .onConflict('user_id')
+                  .ignore();
               });
+          }
+          // The raffle does not check the user role, so a user that is no
+          // longer an association should not keep its members row. Updates
+          // that do not change the role leave the row alone.
+          if (_.has(update, 'role')) {
+            return trx('members').where('user_id', id.id).del();
           }
           return updates;
         })
