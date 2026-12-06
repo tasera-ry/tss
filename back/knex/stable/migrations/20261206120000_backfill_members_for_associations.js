@@ -12,10 +12,8 @@ const BACKFILL = `
 
 exports.up = (knex) => knex.raw(BACKFILL);
 
-// Removes the rows that are still in their backfilled default state.
-// Rows with other values were configured by a superuser and are kept.
-exports.down = (knex) =>
-  knex('members')
-    .where({ members: 0, associations: 0, raffle: true })
-    .whereIn('user_id', knex('user').where({ role: 'association' }).select('id'))
-    .del();
+// No-op on purpose. The backfilled rows cannot be told apart from rows a
+// superuser configured by hand, so deleting anything here could wipe real
+// data. Leaving the default rows in place is harmless: they are the state
+// the fix intends anyway.
+exports.down = async function () {};
