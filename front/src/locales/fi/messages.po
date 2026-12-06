@@ -1490,6 +1490,10 @@ msgstr "Aseta aukioloaika"
 msgid "Shift assigned"
 msgstr "Vuoro määrittetty"
 
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Vuoro peruttu"
+
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"
 msgstr "Vuoro hylätty"

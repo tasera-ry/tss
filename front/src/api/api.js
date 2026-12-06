@@ -154,7 +154,6 @@ const addRangeSupervision = (
   scheduledRangeSupervisionId,
   rangeSupervisor,
   association,
-  isNewReservation = false,
 ) => {
   return axios.post('/api/range-supervision', {
     scheduled_range_supervision_id:
@@ -162,7 +161,6 @@ const addRangeSupervision = (
       scheduledRangeSupervisionId,
     range_supervisor: rangeSupervisor,
     association,
-    isNewReservation,
   });
 };
 
