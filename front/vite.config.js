@@ -39,6 +39,9 @@ export default ({ mode }) => {
       setupFiles: './src/setupTests.ts',
       server: {
         deps: {
+          // @lingui/react imports "react/jsx-runtime" without a file extension.
+          // React 17 has no "exports" map, so Node's own ESM loader cannot resolve it.
+          // Inlining lets Vite resolve the import.
           inline: ['@lingui/react'],
         },
       },
@@ -54,7 +57,6 @@ export default ({ mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
-        'react/jsx-runtime': 'react/jsx-runtime.js',
       },
     },
   });
