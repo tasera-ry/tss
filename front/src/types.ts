@@ -11,7 +11,7 @@ export interface DaySchedule {
   rangeSupervisorId: null;
   reservationId: null;
   scheduleId: null;
-  arriving_at: null;
+  arriving_at: string | null;
   tracks: Track[];
 }
 
@@ -19,14 +19,14 @@ export interface Track {
   description: null;
   id: null;
   name: null;
-  notice: null;
+  notice: string | null;
   short_description: null;
   trackSupervision: null;
   scheduled: {
     visitors: null;
-    notice: null;
+    notice: string | null;
     scheduled_range_supervision_id: null;
-    arriving_at: null;
+    arriving_at: string | null;
     track_id: null;
     track_supervisor: null;
     updated_at: null;

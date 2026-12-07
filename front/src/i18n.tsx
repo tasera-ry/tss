@@ -53,7 +53,10 @@ export function LinguiProvider({
       i18n.activate(lang);
       moment.locale(lang);
 
-      document.documentElement.lang = lang;
+      // Guard for test environments where document may not be initialized yet.
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = lang;
+      }
       setIsReady(true);
     })();
   }, [lang]);

@@ -245,8 +245,8 @@ describe('Weekview', () => {
     vi.mocked(getSchedulingWeek).mockReturnValue(new Promise(() => {}));
     await renderAt('2026-10-14');
 
-    expect(screen.getByText('12.10.2026')).toBeInTheDocument();
-    expect(screen.getByText('18.10.2026')).toBeInTheDocument();
+    expect(await screen.findByText('12.10.2026')).toBeInTheDocument();
+    expect(await screen.findByText('18.10.2026')).toBeInTheDocument();
     expect(screen.queryAllByRole('link', { name: /2026/ })).toHaveLength(0);
     expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(
