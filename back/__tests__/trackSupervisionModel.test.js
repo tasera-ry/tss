@@ -57,5 +57,17 @@ describe('models/trackSupervision', () => {
 
       expect(knex.queries().find((q) => q.op === 'insert').data.notice).toBe(value);
     });
+
+    it('reports an existing supervision by its key, even when other fields differ', async () => {
+      await model.create({ ...supervision });
+
+      // The composite key (scheduled_range_supervision_id, track_id)
+      // decides, so extra unknown fields must not reach the read (real
+      // Postgres: "column does not exist") and a different notice must
+      // not turn the insert into a duplicate-key error.
+      await expect(
+        model.create({ ...supervision, notice: 'Moved to the evening', role: 'supervisor', unknown: 'x' })
+      ).rejects.toThrow('already exists');
+    });
   });
 });

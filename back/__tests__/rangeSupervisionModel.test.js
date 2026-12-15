@@ -47,5 +47,17 @@ describe('models/rangeSupervision', () => {
 
       expect(knex.queries().find((q) => q.op === 'insert').data.notice).toBe(value);
     });
+
+    it('reports an existing supervision by its key, even when other fields differ', async () => {
+      await model.create({ ...supervision });
+
+      // The key column (scheduled_range_supervision_id) decides, so
+      // extra unknown fields must not reach the read (real Postgres:
+      // "column does not exist") and a different status or notice must
+      // not turn the insert into a duplicate-key error.
+      await expect(
+        model.create({ ...supervision, range_supervisor: 'absent', notice: 'Moved to the evening', unknown: 'x' })
+      ).rejects.toThrow('already exists');
+    });
   });
 });

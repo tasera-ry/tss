@@ -60,9 +60,14 @@ const model = {
       notice: {}
     };
 
-    //check if already exists
+    //check if already exists. Only the primary key columns may be used:
+    // the whole input can carry fields that don't exist in the table
+    // (Postgres: "column does not exist"), and matching on every field
+    // would miss an existing row that differs in a non-key column.
+    const key = _.pick(supVis, 'scheduled_range_supervision_id', 'track_id');
+
     const id = await model
-      .read(supVis, ['scheduled_range_supervision_id', 'track_id'])
+      .read(key, ['scheduled_range_supervision_id', 'track_id'])
       .then(rows => rows[0]);
 
     if(id) {

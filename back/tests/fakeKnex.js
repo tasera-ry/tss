@@ -5,15 +5,18 @@
  *
  * It supports the subset of knex the models use:
  *   knex('table').where(keyOrCol, val).select(fields) (with .join/.leftJoin/.orderBy recorded but ignored)
- *   knex.from('table').where(...).select(...)
+ *   knex.from('table').where(...).select('col' | ['col', ...]) / .first(...cols) / .pluck('col')
  *   knex.transaction(trx => ...)
  *   trx('table').where(keyOrCol, val).update(data) / .del()
- *   trx.returning(cols).insert(data).into('table').then(...) / .catch(...)
+ *   trx.returning(cols).insert(rowOrRows).into('table').then(...) / .catch(...)
  *
  * Deviations from knex are avoided where it matters: an empty .update()
- * throws the same error knex would, queries execute exactly once per chain,
- * and where() comparisons are loose (==) because Postgres compares values
- * across types.
+ * throws the same error knex would, an undefined where() binding throws
+ * "Undefined binding(s) detected" instead of matching rows, queries
+ * execute exactly once per chain, and where() comparisons are loose (==)
+ * because Postgres compares values across types. Only real serial columns
+ * (see ID_COLUMNS) get an id on insert; required foreign keys don't, so
+ * an insert the database would reject fails in the fake too.
  *
  * Key names are allowed to be qualified ('track.id', 'members.user_id'),
  * matching how the services call the models; the table prefix is stripped.
@@ -21,16 +24,24 @@
 
 const _ = require('lodash');
 
-// Autoincrement column per table, mirroring the migrations.
+// Real autoincrement columns, mirroring the migrations' increments().
+// Key columns that are required foreign keys (members.user_id,
+// range_supervision.scheduled_range_supervision_id, ...) are
+// deliberately NOT here: the real database rejects an insert that
+// omits them instead of generating a value, and the fake must not
+// make such an insert pass.
 const ID_COLUMNS = {
   devices: 'id',
-  user: 'id',
-  association: 'user_id',
-  association_rangeofficers: 'rangeofficer_id',
+  info_messages: 'id',
+  range: 'id',
+  range_reservation: 'id',
+  range_supervision_history: 'id',
+  scheduled_range_supervision: 'id',
   track: 'id',
-  members: 'user_id',
-  range_supervision: 'scheduled_range_supervision_id',
-  track_supervision: 'scheduled_range_supervision_id',
+  track_reservation: 'id',
+  track_section: 'id',
+  track_supervision_history: 'id',
+  user: 'id',
 };
 
 // Strip the table qualifier from a key or field name ('track.id' -> 'id').
@@ -47,35 +58,49 @@ function matches(row, where) {
 }
 
 function createFakeKnex() {
-  const tables = {};   // { tableName: [row, ...] }
-  const counters = {}; // { tableName: lastAssignedId }
-  const queries = [];  // log of every executed statement
+  const tables = {};  // { tableName: [row, ...] }
+  const queries = []; // log of every executed statement
 
   function rowsOf(table) {
     if (!tables[table]) tables[table] = [];
     return tables[table];
   }
 
+  // Postgres assigns serial ids above every id already stored in the
+  // table, including ids that were inserted explicitly.
   function nextId(table) {
-    counters[table] = (counters[table] || 0) + 1;
-    return counters[table];
+    const idColumn = ID_COLUMNS[table];
+    const max = rowsOf(table).reduce(
+      (highest, row) => Math.max(highest, Number(row[idColumn]) || 0),
+      0
+    );
+    return max + 1;
   }
 
   // Normalizes the where state into a plain object. Supports knex's
   // where(object), where('col', value) and where('col', operator, value)
   // forms; anything else is a programming error and must not pass silently.
+  // Like knex, an undefined binding is rejected instead of matching rows.
   function normalizeWhere(state) {
     const where = state.where;
+    let normalized;
     if (typeof where === 'string') {
-      return { [normalize(where)]: state.whereValue };
+      normalized = { [normalize(where)]: state.whereValue };
+    } else if (where === null || where === undefined) {
+      normalized = {};
+    } else if (typeof where === 'object') {
+      normalized = _.mapKeys(where, (_value, key) => normalize(key));
+    } else {
+      throw new Error('fakeKnex: unsupported where() arguments');
     }
-    if (where === null || where === undefined) {
-      return {};
-    }
-    if (typeof where === 'object') {
-      return _.mapKeys(where, (_value, key) => normalize(key));
-    }
-    throw new Error('fakeKnex: unsupported where() arguments');
+
+    Object.keys(normalized).forEach((key) => {
+      if (normalized[key] === undefined) {
+        throw new Error(`Undefined binding(s) detected: undefined value in where("${key}")`);
+      }
+    });
+
+    return normalized;
   }
 
   // Executes the statement captured in a builder's state.
@@ -93,7 +118,8 @@ function createFakeKnex() {
 
     if (!state.op || state.op === 'select') {
       let rows = rowsOf(table).filter((row) => matches(row, where));
-      if (Array.isArray(state.fields)) {
+      // An empty column list means '*' in knex.
+      if (state.fields && state.fields.length > 0) {
         rows = rows.map((row) => {
           const out = {};
           state.fields.forEach((field) => {
@@ -103,24 +129,37 @@ function createFakeKnex() {
           return out;
         });
       }
-      return Promise.resolve(rows.map((row) => ({ ...row })));
+      let result = rows.map((row) => ({ ...row }));
+      if (state.pluck) {
+        const name = normalize(state.pluck);
+        result = result.map((row) => row[name]);
+      }
+      // first() resolves to the first row (or undefined), like knex.
+      if (state.first) {
+        result = result[0];
+      }
+      return Promise.resolve(result);
     }
 
     if (state.op === 'insert') {
-      // knex compiles an empty insert to `default values`; the fake stores
-      // an empty row and assigns the autoincrement column, like Postgres
-      // would with its column defaults.
-      const row = { ...state.data };
-      const idColumn = ID_COLUMNS[table];
-      if (idColumn && row[idColumn] === undefined) {
-        row[idColumn] = nextId(table);
-      }
-      rowsOf(table).push(row);
+      // knex accepts a single row or an array of rows. An empty object
+      // compiles to `default values`; the fake stores an empty row and
+      // lets Postgres' column defaults stand in, so only real serial
+      // columns get an id.
+      const rows = (Array.isArray(state.data) ? state.data : [state.data]).map((data) => {
+        const row = { ...data };
+        const idColumn = ID_COLUMNS[table];
+        if (idColumn && row[idColumn] === undefined) {
+          row[idColumn] = nextId(table);
+        }
+        rowsOf(table).push(row);
+        return row;
+      });
       if (state.returning) {
         const cols = Array.isArray(state.returning) ? state.returning : [state.returning];
-        return Promise.resolve([_.pick(row, cols.map(normalize))]);
+        return Promise.resolve(rows.map((row) => _.pick(row, cols.map(normalize))));
       }
-      return Promise.resolve([row]);
+      return Promise.resolve(rows);
     }
 
     if (state.op === 'update') {
@@ -157,6 +196,8 @@ function createFakeKnex() {
       whereValue: null,
       returning: null,
       fields: null,
+      pluck: null,
+      first: false,
     };
 
     const builder = {
@@ -177,15 +218,12 @@ function createFakeKnex() {
       return builder._promise;
     }
 
-    // where(object), where('col', value) or where('col', operator, value);
-    // only equality is emulated.
-    builder.where = function (key, value, operator) {
-      if (value === undefined) {
-        state.where = key;
-      } else {
-        state.where = key;
-        state.whereValue = operator !== undefined ? operator : value;
-      }
+    // where(object), where(column, value) or where(column, operator, value);
+    // only equality is emulated, so an operator is dropped and the compared
+    // value is always the last argument.
+    builder.where = function (column, ...args) {
+      state.where = column;
+      state.whereValue = args.length === 0 ? undefined : args[args.length - 1];
       return builder;
     };
     builder.returning = (cols) => {
@@ -210,8 +248,22 @@ function createFakeKnex() {
       state.table = table;
       return builder;
     };
-    builder.select = (fields) => {
-      state.fields = fields;
+    // select('a', 'b'), select(['a', 'b']) or select('a'); no arguments
+    // or an empty list mean '*'.
+    builder.select = function (...columns) {
+      const list = columns.length === 1 ? columns[0] : columns;
+      state.fields = list === undefined ? null : Array.isArray(list) ? list : [list];
+      return builder;
+    };
+    builder.first = function (...columns) {
+      state.first = true;
+      if (columns.length) {
+        builder.select(...columns);
+      }
+      return builder;
+    };
+    builder.pluck = (column) => {
+      state.pluck = column;
       return builder;
     };
     // Recorded but not emulated; reads are filtered on the flat merged row.
@@ -239,7 +291,7 @@ function createFakeKnex() {
 
     const methods = [
       'from', 'where', 'returning', 'insert', 'update', 'del', 'into',
-      'select', 'join', 'leftJoin', 'orderBy',
+      'select', 'join', 'leftJoin', 'orderBy', 'first', 'pluck',
     ];
     methods.forEach((method) => {
       root[method] = (...args) => {
@@ -270,7 +322,6 @@ function createFakeKnex() {
   knex.queries = () => queries.map((q) => ({ ...q }));
   knex.clear = () => {
     Object.keys(tables).forEach((t) => delete tables[t]);
-    Object.keys(counters).forEach((t) => delete counters[t]);
     queries.length = 0;
   };
 
