@@ -1,130 +1,137 @@
 /* eslint-env jest */
-
-// The unit test suite runs without a database, so the user model is
-// exercised against a minimal chainable knex mock that records every
-// statement issued to each table. The mock returns fixed results:
-// inserts into user resolve to id 11, model.read resolves the user
-// to id 7 and selects inside the transaction resolve to no rows.
-function mockKnexFactory() {
-  const ops = [];
-
-  const builderFor = (table) => {
-    const builder = {};
-    for (const method of [
-      'returning',
-      'insert',
-      'into',
-      'where',
-      'select',
-      'update',
-      'del',
-      'leftJoin',
-      'onConflict',
-      'ignore',
-      'orderBy',
-    ]) {
-      builder[method] = (...args) => {
-        ops.push({ table, method, args });
-        return builder;
-      };
-    }
-    builder.then = (onFulfilled, onRejected) => {
-      let result = [];
-      const last = ops[ops.length - 1];
-      const into = [...ops].reverse().find((op) => op.method === 'into');
-      if (into && into.args[0] === 'user') {
-        result = [{ id: 11 }];
-      } else if (last && last.method === 'update') {
-        result = 1;
-      } else if (last && last.method === 'select' && last.args.length > 0) {
-        result = [{ id: 7 }];
-      }
-      return Promise.resolve(result).then(onFulfilled, onRejected);
-    };
-    return builder;
-  };
-
-  const knex = (table) => builderFor(table);
-  Object.assign(knex, builderFor(null));
-  knex.transaction = (callback) => callback(knex);
-  knex.ops = ops;
-  return knex;
-}
-
-jest.mock('../knex/knex', () => mockKnexFactory());
+// Mock the knex connection so the model can be exercised without a database.
+jest.mock('../knex/knex', () => require('../tests/fakeKnex').createFakeKnex());
 
 const knex = require('../knex/knex');
-const userModel = require('../models/user');
+const model = require('../models/user');
 
-const membersOps = () => knex.ops.filter((op) => op.table === 'members');
+// Fields allowed through the model's user constraint list.
+const user = {
+  name: 'Mark',
+  digest: 'password_digest',
+  role: 'superuser',
+  email: 'mark@email.com',
+};
 
-describe('user model members rows for the supervisor raffle', () => {
+// A user the update tests operate on, seeded into the fake database.
+const seededUser = {
+  id: 7,
+  name: 'Club',
+  digest: 'd',
+  role: 'association',
+  email: 'club@email.com',
+};
+
+const seedUser = () => knex('user').insert(seededUser);
+
+// Statements issued against the members table (the supervisor raffle rows).
+const membersQueries = () => knex.queries().filter((q) => q.table === 'members');
+
+describe('models/user', () => {
   beforeEach(() => {
-    knex.ops.length = 0;
+    knex.clear();
   });
 
   describe('create', () => {
-    it('Creating an association also inserts a members row with raffle off', async () => {
-      await userModel.create({
-        name: 'New club',
-        digest: 'd',
-        role: 'association',
-        email: 'club@email.com',
+    it('saves the allowed user fields with their values and drops extra fields', async () => {
+      await model.create({
+        ...user,
+        phone: '+358 40 1234567',
+        associationId: 3,
+        reset_token: 'token',
+        reset_token_expire: new Date(0),
+        unknown: 'x',
       });
 
-      const insert = membersOps().find((op) => op.method === 'insert');
-      expect(insert.args[0]).toEqual({
-        user_id: 11,
+      expect(knex.queries().find((q) => q.op === 'insert' && q.table === 'user').data).toEqual(user);
+    });
+
+    it('does not crash on missing fields', async () => {
+      await model.create({ name: 'Mark' });
+
+      expect(knex.queries().find((q) => q.op === 'insert').data).toEqual({ name: 'Mark' });
+    });
+
+    it.each([
+      ['null', null],
+      ['an array', [1, 2]],
+      ['a date', new Date(0)],
+      ['an object', { nested: true }],
+    ])('keeps non-plain values (%s) as-is', async (_name, value) => {
+      await model.create({ name: value, digest: 'password_digest', role: 'superuser' });
+
+      expect(knex.queries().find((q) => q.op === 'insert').data.name).toBe(value);
+    });
+
+    // The association constraint list ({ phone }) is used when role is 'association'.
+    it('with role association, also inserts the phone from the association field list', async () => {
+      await model.create({ ...user, role: 'association', phone: '+358 40 1234567', associationId: 3 });
+
+      const inserts = knex.queries().filter((q) => q.op === 'insert');
+      // Creating an association also inserts its members row (#521).
+      expect(inserts.map((q) => q.table)).toEqual(['user', 'association', 'members']);
+      expect(inserts[0].data).toEqual({ ...user, role: 'association' });
+      expect(inserts[1].data).toEqual({ user_id: 1, phone: '+358 40 1234567' });
+    });
+
+    // The officer constraint list ({ associationId }) is used when role is 'rangeofficer'.
+    it('with role rangeofficer, also inserts the associationId from the officer field list', async () => {
+      await model.create({ ...user, role: 'rangeofficer', phone: '+358 40 1234567', associationId: 3 });
+
+      const inserts = knex.queries().filter((q) => q.op === 'insert');
+      expect(inserts.map((q) => q.table)).toEqual(['user', 'association_rangeofficers']);
+      expect(inserts[1].data).toEqual({ rangeofficer_id: 1, association_id: 3 });
+    });
+
+    it('with role association, inserts a members row so the club shows up on the raffle page', async () => {
+      await model.create({ ...user, role: 'association' });
+
+      const insert = membersQueries().find((q) => q.op === 'insert');
+      expect(insert.data).toEqual({
+        user_id: 1,
         members: 0,
         associations: 0,
         raffle: false,
       });
     });
 
-    it('Creating other roles does not insert a members row', async () => {
-      await userModel.create({
-        name: 'Admin',
-        digest: 'd',
-        role: 'superuser',
-        email: 'admin@email.com',
-      });
+    it('with other roles, does not insert a members row', async () => {
+      await model.create(user);
 
-      expect(membersOps()).toEqual([]);
+      expect(membersQueries()).toEqual([]);
     });
   });
 
   describe('update', () => {
-    it('Changing a role to association inserts a members row with raffle off', async () => {
-      await userModel.update({ id: 7 }, { name: 'Club', role: 'association' });
+    beforeEach(() => seedUser());
 
-      const insert = membersOps().find((op) => op.method === 'insert');
-      expect(insert.args[0]).toEqual({
+    it('changing the role to association inserts a members row with raffle off', async () => {
+      await model.update({ id: 7 }, { name: 'Club', role: 'association' });
+
+      const insert = membersQueries().find((q) => q.op === 'insert');
+      expect(insert.data).toEqual({
         user_id: 7,
         members: 0,
         associations: 0,
         raffle: false,
       });
-      // user_id is the primary key, so the insert ignores existing rows
-      expect(membersOps().map((op) => op.method)).toEqual([
-        'insert',
-        'onConflict',
-        'ignore',
-      ]);
+      // user_id is the primary key, so an existing members row is kept as-is
+      expect(insert.onConflict).toBe('user_id');
+      expect(insert.onConflictAction).toBe('ignore');
     });
 
-    it('Changing away from association removes the members row', async () => {
-      await userModel.update({ id: 7 }, { role: 'superuser' });
+    it('changing away from association removes the members row', async () => {
+      await model.update({ id: 7 }, { role: 'superuser' });
 
-      const del = membersOps().find((op) => op.method === 'del');
+      const del = membersQueries().find((q) => q.op === 'delete');
       expect(del).toBeDefined();
-      const where = membersOps().find((op) => op.method === 'where');
-      expect(where.args).toEqual(['user_id', 7]);
+      expect(del.where).toEqual({ user_id: 7 });
     });
 
-    it('Updates without a role leave the members row alone', async () => {
-      await userModel.update({ id: 7 }, { name: 'Just renamed' });
+    it('updates without a role leave the members row alone', async () => {
+      await model.update({ id: 7 }, { name: 'Just renamed' });
 
-      expect(membersOps()).toEqual([]);
+      expect(membersQueries()).toEqual([]);
     });
   });
 });
