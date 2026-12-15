@@ -2,7 +2,6 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
 const _ = require('lodash');
-const validate = require('validate.js');
 
 const model = {
   /**
@@ -21,8 +20,13 @@ const model = {
       notice: {},
     };
 
-    //check if already exists
-    const id = await model.read(supVis, ['scheduled_range_supervision_id']).then((rows) => rows[0]);
+    //check if already exists. Only the primary key column may be used:
+    // the whole input can carry fields that don't exist in the table
+    // (Postgres: "column does not exist"), and matching on every field
+    // would miss an existing row that differs in a non-key column.
+    const key = _.pick(supVis, 'scheduled_range_supervision_id');
+
+    const id = await model.read(key, ['scheduled_range_supervision_id']).then((rows) => rows[0]);
 
     if (id) {
       const err = Error('Supervision event already exists');
@@ -30,7 +34,7 @@ const model = {
       throw err;
     }
 
-    const general = validate.cleanAttributes(supVis, supervisionConstraints);
+    const general = _.pick(supVis, Object.keys(supervisionConstraints));
 
     return await knex.transaction((trx) => {
       return trx
@@ -135,7 +139,7 @@ const model = {
       .then((rows) => rows[0]);
 
     if (!id) {
-      const err = Error("Didn't identify supervision(s) to update");
+      const err = Error('Didn\'t identify supervision(s) to update');
       err.name = 'Unknown supervision';
       throw err;
     }

@@ -1,11 +1,22 @@
-/* TODO
- * Replace validations with validator.js
- */
-const validate = require('validate.js');
-
 const path = require('path');
 const root = path.join(__dirname, '..');
 const knex = require(path.join(root, 'knex', 'knex'));
+
+const _ = require('lodash');
+
+const TRACK_FIELDS = [
+  'range_id',
+  'name',
+  'description',
+  'short_description',
+  'requires_range_officer',
+  'only_22lr',
+  'daylight_only',
+  'description_sv',
+  'description_en',
+  'short_description_sv',
+  'short_description_en',
+];
 
 const model = {
   /**
@@ -17,21 +28,7 @@ const model = {
    * model.create({ range_id: 1, name: 'Shooting track 1', description: '100m Kohdistusrata', short_description: '100m Kohdistus', lane_count: 4 })
    */
   create: async function createTrack(trackInfo) {
-    const trackConstraints = {
-      range_id: {},
-      name: {},
-      description: {},
-      short_description: {},
-      requires_range_officer: {},
-      only_22lr: {},
-      daylight_only: {},
-      description_sv: {},
-      description_en: {},
-      short_description_sv: {},
-      short_description_en: {}
-    };
-
-    const track = validate.cleanAttributes(trackInfo, trackConstraints);
+    const track = _.pick(trackInfo, TRACK_FIELDS);
 
     // Every track has at least one section (#462): a new track gets one,
     // named after it, in the same transaction.
@@ -78,21 +75,7 @@ const model = {
    * exports.update({ 'track.id': 8 }, { description: '200m Kohdistusrata' })
    */
   update: async function updateTrack(current, update) {
-    const trackConstraints = {
-      range_id: {},
-      name: {},
-      description: {},
-      short_description: {},
-      requires_range_officer: {},
-      only_22lr: {},
-      daylight_only: {},
-      description_sv: {},
-      description_en: {},
-      short_description_sv: {},
-      short_description_en: {}
-    };
-
-    const track = validate.cleanAttributes(update, trackConstraints);
+    const track = _.pick(update, TRACK_FIELDS);
 
     //exists
     const id = await model
