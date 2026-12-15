@@ -120,12 +120,45 @@ describe('models/user', () => {
       expect(insert.onConflictAction).toBe('ignore');
     });
 
-    it('changing away from association removes the members row', async () => {
+    it('changing away from association turns the raffle off instead of deleting the members row', async () => {
+      await knex('members').insert({ user_id: 7, members: 5, associations: 2, raffle: true });
+
       await model.update({ id: 7 }, { role: 'superuser' });
 
-      const del = membersQueries().find((q) => q.op === 'delete');
-      expect(del).toBeDefined();
-      expect(del.where).toEqual({ user_id: 7 });
+      const update = membersQueries().find((q) => q.op === 'update');
+      expect(update.where).toEqual({ user_id: 7 });
+      expect(update.data).toEqual({ raffle: false });
+      expect(membersQueries().find((q) => q.op === 'delete')).toBeUndefined();
+      // The counts survive so they are not lost if the role is changed back
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 5, associations: 2, raffle: false },
+      ]);
+    });
+
+    it('changing an association to rangeofficer also turns the raffle off', async () => {
+      await knex('members').insert({ user_id: 7, members: 5, associations: 2, raffle: true });
+
+      await model.update({ id: 7 }, { role: 'rangeofficer', associationId: 3 });
+
+      // The rangeofficer association is stored...
+      const officerInsert = knex.queries()
+        .find((q) => q.op === 'insert' && q.table === 'association_rangeofficers');
+      expect(officerInsert.data).toEqual({ rangeofficer_id: 7, association_id: 3 });
+      // ...and the members row is kept out of the raffle
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 5, associations: 2, raffle: false },
+      ]);
+    });
+
+    it('keeps the counts when the role is changed away and back', async () => {
+      await knex('members').insert({ user_id: 7, members: 5, associations: 2, raffle: true });
+
+      await model.update({ id: 7 }, { role: 'superuser' });
+      await model.update({ id: 7 }, { role: 'association' });
+
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 5, associations: 2, raffle: false },
+      ]);
     });
 
     it('updates without a role leave the members row alone', async () => {

@@ -153,32 +153,41 @@ const model = {
         .where(id)
         .update(user)
         .then((updates) => {
+          // Every step is chained so the members row bookkeeping below
+          // always runs, whichever role branch is taken.
+          let chain = Promise.resolve();
+
           // Rangeofficers need association
           if (_.isEmpty(rangeofficer) === false) {
-            return trx('association_rangeofficers')
-              .select()
-              .where('rangeofficer_id', id.id)
-              .then(function (rows) {
-                if (rows.length === 0) {
-                  // Rangeofficer id not yet in table, insert
-                  return trx('association_rangeofficers').insert({ rangeofficer_id: id.id, association_id: rangeofficer.associationId });
-                } else {
-                  // Duplicate id found, update
-                  return trx('association_rangeofficers').where('rangeofficer_id', id.id).update({ association_id: rangeofficer.associationId });
-                }
-              });
+            chain = chain
+              .then(() => trx('association_rangeofficers')
+                .select()
+                .where('rangeofficer_id', id.id)
+                .then(function (rows) {
+                  if (rows.length === 0) {
+                    // Rangeofficer id not yet in table, insert
+                    return trx('association_rangeofficers').insert({ rangeofficer_id: id.id, association_id: rangeofficer.associationId });
+                  } else {
+                    // Duplicate id found, update
+                    return trx('association_rangeofficers').where('rangeofficer_id', id.id).update({ association_id: rangeofficer.associationId });
+                  }
+                })
+              );
           }
+
           if (association) {
-            return trx('association')
-              .select()
-              .where('user_id', id.id)
-              .then(function (rows) {
-                if (rows.length === 0) {
-                  // Association id not yet in table, insert
-                  return trx('association').insert({ user_id: id.id });
-                }
-                // Phone number is not currently used for anything, no need to update existing association
-              })
+            chain = chain
+              .then(() => trx('association')
+                .select()
+                .where('user_id', id.id)
+                .then(function (rows) {
+                  if (rows.length === 0) {
+                    // Association id not yet in table, insert
+                    return trx('association').insert({ user_id: id.id });
+                  }
+                  // Phone number is not currently used for anything, no need to update existing association
+                })
+              )
               .then(function () {
                 // Users becoming associations need a row in the members table
                 // so they show up on the supervisor raffle page. Existing
@@ -194,13 +203,23 @@ const model = {
                   .ignore();
               });
           }
+
           // The raffle does not check the user role, so a user that is no
-          // longer an association should not keep its members row. Updates
-          // that do not change the role leave the row alone.
-          if (_.has(update, 'role')) {
-            return trx('members').where('user_id', id.id).del();
+          // longer an association must be kept out of it. The members row
+          // itself is kept: the counts survive if the role is changed back,
+          // and a superuser re-enables the raffle on the raffle page.
+          // Updates that do not change the role leave the row alone.
+          if (_.has(update, 'role') && association === false) {
+            chain = chain
+              .then(() => trx('members')
+                .where('user_id', id.id)
+                .update({ raffle: false })
+              );
           }
-          return updates;
+
+          return chain.then(function () {
+            return updates;
+          });
         })
         .then(trx.commit)
         .catch(trx.rollback);
@@ -217,6 +236,8 @@ const model = {
    * exports.del({ name: 'Mark })
    */
   delete: async function deleteUser(user) {
+    // No members row cleanup is needed here: members.user_id cascades on
+    // user deletion (see the clubmembers table migration).
     return await knex.transaction((trx) => {
       return trx('user').where(user).del().then(trx.commit).catch(trx.rollback);
     });

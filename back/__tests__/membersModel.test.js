@@ -27,6 +27,23 @@ describe('models/members', () => {
       expect(knex.queries().find((q) => q.op === 'insert').data).toEqual({ user_id: 7 });
     });
 
+    it('upserts when the row already exists, updating the counts but not raffle', async () => {
+      // Associations get their members row on creation already (#521), so
+      // a plain insert would hit the user_id primary key. The upsert must
+      // update the counts and leave the raffle flag alone.
+      await knex('members').insert({ user_id: 7, members: 10, associations: 2, raffle: true });
+
+      const ids = await model.create({ ...members });
+
+      const upsert = knex.queries().find((q) => q.op === 'insert' && q.table === 'members' && q.onConflict);
+      expect(upsert.onConflict).toBe('user_id');
+      expect(upsert.onConflictAction).toBe('merge');
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 42, associations: 3, raffle: true },
+      ]);
+      expect(ids).toEqual([{ user_id: 7 }]);
+    });
+
     it.each([
       ['null', null],
       ['an array', [1, 2]],
