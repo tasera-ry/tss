@@ -17,6 +17,12 @@ const model = {
         .returning('user_id')
         .insert(members)
         .into('members')
+        // Associations get their members row already when they are
+        // created, so an insert here would hit the primary key. Turn it
+        // into an upsert that updates the counts of the existing row.
+        // raffle is not in MEMBERS_FIELDS, so the flag is never touched.
+        .onConflict('user_id')
+        .merge()
         .then(ids => {
           return ids;
         }).then(trx.commit)

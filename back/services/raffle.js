@@ -62,6 +62,18 @@ const service = {
 
     let members = await models.members.read({ raffle: true }, ['user_id', 'name', 'members', 'associations', 'raffle']);
 
+    // The supervisions are divided by a club's member counts, so a club
+    // without any cannot be placed in the raffle: the ratios would be
+    // NaN or Infinity and break the sorting. Skip such clubs instead.
+    members = members.filter(function(m) {
+      return (m.members + m.associations) > 0;
+    });
+    if (members.length === 0) {
+      // Nothing can be raffled; an empty result keeps the callers
+      // working instead of failing on a missing supervision.
+      return {raffle: []};
+    }
+
     const n_weekendsupervisions = weekends.length;
     const n_weekdaysupervisions = weekdays.length;
     // Count the number of associations and set supervisions to 0

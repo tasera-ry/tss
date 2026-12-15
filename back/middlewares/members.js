@@ -6,15 +6,19 @@ const _ = require('lodash');
 
 const serviceCalls = {
   create: async function createMembers(request, response, next) {
-    const query = response.locals.query;
-    let user_id;
+    // The validator stores the user_id (a query parameter) and the
+    // counts (the request body) in separate locals.
+    const info = { ...response.locals.user_id, ...response.locals.updates };
+    let stored;
 
     try {
-      user_id = await services.members.create(query);
+      stored = await services.members.create(info);
     }
     catch(e) {
       return next(e);
     }
+
+    const user_id = stored.user_id;
 
     try {
       response.locals.queryResult = await services.members.read({'user_id': user_id});
@@ -42,6 +46,25 @@ const serviceCalls = {
     const user_id = response.locals.user_id;
     const updates = response.locals.updates;
     try {
+      // The raffle divides the supervisions by a club's member counts, so
+      // a club cannot take part before a superuser has set them. Block
+      // turning the raffle on while the counts are still zero, counting
+      // in both what this request provides and what is already stored.
+      if (updates.raffle === true) {
+        const current = (await services.members.read(user_id))[0];
+        if (current) {
+          const members = updates.members ?? current.members ?? 0;
+          const associations = updates.associations ?? current.associations ?? 0;
+          if (members + associations <= 0) {
+            return response
+              .status(400)
+              .send({
+                error: 'Raffle cannot be enabled before member counts are set'
+              });
+          }
+        }
+      }
+
       response.locals.queryResult = await services.members.update(user_id, updates);
     } catch(e) {
       if(e.name === 'Unknown id') {

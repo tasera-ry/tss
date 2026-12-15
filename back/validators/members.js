@@ -78,7 +78,8 @@ module.exports = {
     fields.associations(body, 'exists'),
     handleValidationErrors,
     function storeUpdateRequest(request, response, next) {
-      response.locals.user_id = matchedData(request, { locations: ['params'] });
+      // user_id arrives as a query parameter, the counts in the body
+      response.locals.user_id = matchedData(request, { locations: ['query'] });
       response.locals.updates = matchedData(request, { locations: ['body'] });
       return next();
     }

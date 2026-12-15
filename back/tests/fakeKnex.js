@@ -9,6 +9,7 @@
  *   knex.transaction(trx => ...)
  *   trx('table').where(keyOrCol, val).update(data) / .del()
  *   trx.returning(cols).insert(rowOrRows).into('table').then(...) / .catch(...)
+ *   insert(row).onConflict(col).ignore() / .merge(), turning it into an upsert
  *
  * Deviations from knex are avoided where it matters: an empty .update()
  * throws the same error knex would, an undefined where() binding throws
@@ -113,6 +114,8 @@ function createFakeKnex() {
       where,
       data: state.data,
       returning: state.returning,
+      onConflict: state.onConflict,
+      onConflictAction: state.onConflictAction,
     };
     queries.push(record);
 
@@ -147,6 +150,32 @@ function createFakeKnex() {
       // lets Postgres' column defaults stand in, so only real serial
       // columns get an id.
       const rows = (Array.isArray(state.data) ? state.data : [state.data]).map((data) => {
+        // onConflict(column) turns the insert into an upsert. Like knex,
+        // it must be terminated with an action.
+        if (state.onConflict && !state.onConflictAction) {
+          throw new Error('fakeKnex: onConflict() without a terminating ignore()/merge()');
+        }
+        const conflictKeys = state.onConflict
+          ? (Array.isArray(state.onConflict) ? state.onConflict : [state.onConflict]).map(normalize)
+          : [];
+        const existing = state.onConflict
+          ? rowsOf(table).find((stored) =>
+              conflictKeys.every((key) => stored[key] == data[key]))
+          : undefined;
+        if (existing) {
+          if (state.onConflictAction === 'ignore') {
+            // ON CONFLICT DO NOTHING: the row is not stored and, like
+            // Postgres, produces no row for .returning().
+            return null;
+          }
+          // ON CONFLICT DO UPDATE: the proposed row (or the columns given
+          // to merge()) is merged into the stored row.
+          const mergeData = Array.isArray(state.mergeData)
+            ? _.pick(data, state.mergeData.map(normalize))
+            : (state.mergeData || data);
+          Object.assign(existing, mergeData);
+          return existing;
+        }
         const row = { ...data };
         const idColumn = ID_COLUMNS[table];
         if (idColumn && row[idColumn] === undefined) {
@@ -154,7 +183,7 @@ function createFakeKnex() {
         }
         rowsOf(table).push(row);
         return row;
-      });
+      }).filter((row) => row !== null);
       if (state.returning) {
         const cols = Array.isArray(state.returning) ? state.returning : [state.returning];
         return Promise.resolve(rows.map((row) => _.pick(row, cols.map(normalize))));
@@ -198,6 +227,9 @@ function createFakeKnex() {
       fields: null,
       pluck: null,
       first: false,
+      onConflict: null,
+      onConflictAction: null,
+      mergeData: null,
     };
 
     const builder = {
@@ -233,6 +265,22 @@ function createFakeKnex() {
     builder.insert = (data) => {
       state.op = 'insert';
       state.data = data;
+      return builder;
+    };
+    // onConflict(column) must be terminated with ignore() or merge(),
+    // like knex; the conflict is resolved against the stored rows when
+    // the insert executes.
+    builder.onConflict = (columns) => {
+      state.onConflict = columns;
+      return builder;
+    };
+    builder.ignore = () => {
+      state.onConflictAction = 'ignore';
+      return builder;
+    };
+    builder.merge = (columns) => {
+      state.onConflictAction = 'merge';
+      state.mergeData = columns || null;
       return builder;
     };
     builder.update = (data) => {

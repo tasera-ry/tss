@@ -55,4 +55,10 @@ jobs:
           wait-on-timeout: 120
           record: false
           publish-summary: true
+        env:
+          # The backend counts days by Europe/Helsinki (back/services/rangeDay.js);
+          # the browser must agree, or between 22:00 and 24:00 UTC the backend
+          # answers "Past days are read-only" to every save of "today" and the
+          # scheduling tests fail.
+          TZ: Europe/Helsinki
 
