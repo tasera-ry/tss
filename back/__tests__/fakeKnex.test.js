@@ -49,6 +49,18 @@ describe('tests/fakeKnex', () => {
       ]);
     });
 
+    it('merge(["col"]) updates only the listed columns, like knex', async () => {
+      await knex('members').insert({ user_id: 7, members: 42, associations: 3 });
+      await knex('members')
+        .insert({ user_id: 7, members: 50, associations: 4 })
+        .onConflict('user_id')
+        .merge(['members']);
+
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 50, associations: 3 },
+      ]);
+    });
+
     it('keeps the stored row with onConflict().ignore() and returns no row for it', async () => {
       await knex('members').insert({ user_id: 7, members: 42, associations: 3, raffle: true });
       const ids = await knex('members')

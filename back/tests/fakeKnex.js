@@ -170,7 +170,10 @@ function createFakeKnex() {
           }
           // ON CONFLICT DO UPDATE: the proposed row (or the columns given
           // to merge()) is merged into the stored row.
-          Object.assign(existing, state.mergeData || data);
+          const mergeData = Array.isArray(state.mergeData)
+            ? _.pick(data, state.mergeData.map(normalize))
+            : (state.mergeData || data);
+          Object.assign(existing, mergeData);
           return existing;
         }
         const row = { ...data };

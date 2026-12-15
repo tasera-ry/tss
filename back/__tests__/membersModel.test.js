@@ -72,6 +72,12 @@ describe('models/members', () => {
       });
     });
 
+    it('rejects when the row does not exist, like the API 404', async () => {
+      await expect(
+        model.update({ user_id: 99 }, { members: 50 })
+      ).rejects.toThrow('Didn\'t identify id(s) to update');
+    });
+
     it('rejects when the update contains no allowed fields, like knex', async () => {
       await model.create({ ...members });
 

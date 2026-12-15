@@ -31,6 +31,52 @@ describe(`${endpoint}`, () => {
     await userModel.create(superuser);
   });
 
+  describe('GET', () => {
+    it('returns 404 when there are no members rows', async () => {
+      const res = await request
+        .get(endpoint)
+        .set('Cookie', [`token=${token()}`]);
+
+      expect(res.status).toBe(404);
+      expect(res.body.error).toBe('Unknown club');
+    });
+
+    it('returns every members row', async () => {
+      await membersModel.create({ user_id: 7, members: 5, associations: 2, raffle: true });
+      await membersModel.create({ user_id: 8, members: 0, associations: 0, raffle: false });
+
+      const res = await request
+        .get(endpoint)
+        .set('Cookie', [`token=${token()}`]);
+
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual([
+        { user_id: 7, members: 5, associations: 2, raffle: true },
+        { user_id: 8, members: 0, associations: 0, raffle: false },
+      ]);
+    });
+
+    it('returns the row of the requested user_id', async () => {
+      await membersModel.create({ user_id: 7, members: 5, associations: 2, raffle: true });
+
+      const res = await request
+        .get(`${endpoint}/7`)
+        .set('Cookie', [`token=${token()}`]);
+
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual([{ user_id: 7, members: 5, associations: 2, raffle: true }]);
+    });
+
+    it('returns 404 for an unknown user_id', async () => {
+      const res = await request
+        .get(`${endpoint}/99`)
+        .set('Cookie', [`token=${token()}`]);
+
+      expect(res.status).toBe(404);
+      expect(res.body.error).toBe('Unknown club');
+    });
+  });
+
   describe('PUT /:user_id', () => {
     it('rejects turning the raffle on while the member counts are still zero', async () => {
       await membersModel.create({ user_id: 7, members: 0, associations: 0, raffle: false });
@@ -45,6 +91,17 @@ describe(`${endpoint}`, () => {
       expect(await membersModel.read({ user_id: 7 })).toEqual([
         { user_id: 7, members: 0, associations: 0, raffle: false },
       ]);
+    });
+
+    it('rejects turning the raffle on when the stored counts are null', async () => {
+      await membersModel.create({ user_id: 7, members: null, associations: null, raffle: false });
+
+      const res = await request
+        .put(`${endpoint}/7`)
+        .set('Cookie', [`token=${token()}`])
+        .send({ raffle: true });
+
+      expect(res.status).toBe(400);
     });
 
     it('allows turning the raffle on when the same request sets the counts', async () => {
