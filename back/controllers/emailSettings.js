@@ -27,20 +27,24 @@ const controller = {
     if (!result) {
       return response.status(500).send({ success: false, error: 'Failed to send pending emails.' });
     }
-    if (!Array.isArray(result)) {
-      if (result.message === 'No messages to send.') {
-        return response.status(404).send({ success: false, error: result.message });
-      }
+    if (result.message === 'No messages to send.') {
+      return response.status(404).send({ success: false, error: result.message });
+    }
+    if (!result.success) {
       const errMsg = result.error || (result.errors && result.errors.map(e => e.error).join(', ')) || 'Failed to send pending emails.';
       console.error('sendPendingEmails error:', result.error || result.errors);
-      return response.status(500).send({ success: false, error: errMsg });
+      return response.status(500).send({
+        success: false,
+        sentCount: result.sentCount || 0,
+        failedCount: result.failedCount || 0,
+        error: errMsg,
+      });
     }
-    const failed = result.filter(r => !r.success);
-    if (failed.length > 0) {
-      console.error('sendPendingEmails error:', failed);
-      return response.status(500).send({ success: false, error: failed.map(f => f.error).join(', ') });
-    }
-    return response.status(200).send({ success: true });
+    return response.status(200).send({
+      success: true,
+      sentCount: result.sentCount || 0,
+      failedCount: 0,
+    });
   }
 };
 

@@ -427,7 +427,12 @@ describe('back/mailer.js', () => {
       expect(knex).toHaveBeenCalledWith('pending_emails');
       expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
       expect(mockQuery.del).toHaveBeenCalledTimes(1);
-      expect(result).toEqual([{ success: true, email: 'single@example.com' }]);
+      expect(result).toEqual({
+        success: true,
+        sentCount: 1,
+        failedCount: 0,
+        results: [{ success: true, email: 'single@example.com' }],
+      });
     });
 
     test('sends collage email with counts when pending messages of different types exist for user', async () => {
@@ -449,7 +454,12 @@ describe('back/mailer.js', () => {
       expect(knex).toHaveBeenCalledWith('pending_emails');
       expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
       expect(mockQuery.del).toHaveBeenCalledTimes(1);
-      expect(result).toEqual([{ success: true, email: 'multi@example.com' }]);
+      expect(result).toEqual({
+        success: true,
+        sentCount: 1,
+        failedCount: 0,
+        results: [{ success: true, email: 'multi@example.com' }],
+      });
     });
 
     test('sends update message with sorted dates when all pending messages are updates', async () => {
@@ -516,6 +526,8 @@ describe('back/mailer.js', () => {
       expect(mockQuery.del).toHaveBeenCalledTimes(1);
       expect(result).toEqual({
         success: false,
+        sentCount: 1,
+        failedCount: 1,
         errors: [{ success: false, email: 'fail@example.com', error: 'SMTP connection refused' }],
       });
     });
@@ -525,7 +537,12 @@ describe('back/mailer.js', () => {
 
       const result = await mailer.sendPending();
 
-      expect(result).toEqual({ success: false, error: 'db error' });
+      expect(result).toEqual({
+        success: false,
+        sentCount: 0,
+        failedCount: 0,
+        error: 'db error',
+      });
       expect(consoleErrorSpy).toHaveBeenCalledWith('Error in sendPending:', expect.any(Error));
       expect(sendMailMock).not.toHaveBeenCalled();
     });

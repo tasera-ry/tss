@@ -126,10 +126,15 @@ const EmailSettings = ({ emailSettings }) => {
           type: 'success',
         });
       } else if (res.status !== 200) {
+        const sentCount = Number(result?.sentCount || 0);
+        const failedCount = Number(result?.failedCount || 0);
         setNotification({
           open: true,
-          message: t`Sending pending messages failed!`,
-          type: 'error',
+          message:
+            sentCount > 0
+              ? t`Sent ${sentCount} messages, but ${failedCount} failed!`
+              : t`Sending pending messages failed!`,
+          type: sentCount > 0 ? 'warning' : 'error',
         });
       }
       // Sending pending emails was successful
@@ -298,7 +303,7 @@ const EmailSettings = ({ emailSettings }) => {
           label={t`Compiled shift changes`}
           field="collageMsg"
           form={form}
-          helperText={t`Allowed dynamic values:\n{assigned} - The number of assigned shifts\n{update} - The number of updated shifts`}
+          helperText={t`Allowed dynamic values:\n{assigned} - The number of assigned shifts\n{update} - The number of updated shifts\n{cancelled} - The number of cancelled shifts`}
         />
         <CollapsibleTextField
           label={t`Shift assigned`}

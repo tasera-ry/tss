@@ -182,14 +182,25 @@ const sendPending = async () => {
       return { success: false, email: address, error: result && result.error };
     }));
 
+    const sentCount = results.filter(r => r.success).length;
     const errors = results.filter(r => !r.success);
     if (errors.length > 0) {
-      return { success: false, errors };
+      return {
+        success: false,
+        sentCount,
+        failedCount: errors.length,
+        errors,
+      };
     }
-    return results;
+    return {
+      success: true,
+      sentCount,
+      failedCount: 0,
+      results,
+    };
   } catch (error) {
     console.error('Error in sendPending:', error);
-    return { success: false, error: error.message };
+    return { success: false, sentCount: 0, failedCount: 0, error: error.message };
   }
 };
 
@@ -210,6 +221,8 @@ const getText = (message, opts, emailSettings) => {
   // opts can be null (for example when the email is sent from the pending emails)
   const options = opts || {};
   console.log("Mailer: getText message:", message)
+  // the headings are hard-coded in the messages for now, because we didn't
+  // have time to implement the migrations
   switch (message) {
     case 'assigned':
       text = addDates(emailSettings.assignedMsg, options, 'Uudet vuorot:');

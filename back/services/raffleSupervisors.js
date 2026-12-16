@@ -30,19 +30,28 @@ async function setSupervisors(raffleResults) {
   };
 
   const range_id = await getRangeId();
-  const assignedSupervisions = await Promise.all(raffleResults.map(async result => {
+  const settledResults = await Promise.allSettled(raffleResults.map(async result => {
     const { association_id, date } = result;
     return await setSingleSupervisor(range_id, association_id, date);
   }));
 
+  const assignedSupervisions = [];
+  const errors = [];
+  
+  for (const settled of settledResults) {
+    if (settled.status === 'fulfilled') {
+      assignedSupervisions.push(settled.value);
+    } else {
+      console.error('Failed to set raffled supervisor:', settled.reason);
+      errors.push(settled.reason);
+    }
+  }
+  if (raffleResults.length > 0 && assignedSupervisions.length === 0) {
+    throw errors[0];
+  }
+
   return assignedSupervisions;
 }
-
-const service = {
-  set: setSupervisors
-};
-
-module.exports = service;
 
 // Helper functions
 
@@ -154,3 +163,10 @@ const updateOrCreateRangeSupervision = async (scheduledRangeSupervisionId) => {
   );
   return;
 };
+
+const service = {
+  set: setSupervisors,
+  updateOrCreateScheduledRangeSupervision
+};
+
+module.exports = service;

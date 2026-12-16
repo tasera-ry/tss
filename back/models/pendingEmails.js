@@ -22,6 +22,20 @@ const model = {
     return await knex('pending_emails').truncate();
   },
   add: async function queueEmail(message, key, scheduleId) {
+    const existing = await knex('pending_emails')
+      .where({ user_id: key, schedule_id: scheduleId })
+      .first();
+
+    if (existing) {
+      if (existing.message_type === 'assigned' && message === 'update') {
+        return;
+      }
+      if (existing.message_type === 'assigned' && message === 'cancelled') {
+        await knex('pending_emails').del().where({ user_id: key, schedule_id: scheduleId });
+        return;
+      }
+    }
+
     await knex('pending_emails').del().where({ user_id: key, schedule_id: scheduleId });
     await knex('pending_emails').insert({ user_id: key, message_type: message, schedule_id: scheduleId });
   }

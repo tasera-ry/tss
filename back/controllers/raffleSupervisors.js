@@ -101,7 +101,8 @@ const controller = {
       console.log(e);
       res.send(500);
     }
-  }
+  },
+  sendAssignedEmails,
 };
 
 module.exports = controller;
