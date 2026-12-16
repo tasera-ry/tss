@@ -130,11 +130,13 @@ msgstr "All lanes"
 msgid ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
-"{update} - The number of updated shifts"
+"{update} - The number of updated shifts\n"
+"{cancelled} - The number cancelled shifts"
 msgstr ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
-"{update} - The number of updated shifts"
+"{update} - The number of updated shifts\n"
+"{cancelled} - The number cancelled shifts"
 
 #: src/EmailSettings/EmailSettings.tsx:333
 msgid ""
@@ -1491,6 +1493,10 @@ msgstr "Set opening hours"
 #: src/EmailSettings/EmailSettings.tsx:303
 msgid "Shift assigned"
 msgstr "Shift assigned"
+
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Shift cancelled"
 
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"
