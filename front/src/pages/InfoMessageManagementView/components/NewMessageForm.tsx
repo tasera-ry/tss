@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useCookies } from 'react-cookie';
 
 import api from '@/api/api';
@@ -18,8 +18,8 @@ import { z } from 'zod';
 
 export const newMessageSchema = z.object({
   message: z.string().min(1),
-  start: z.string().date(),
-  end: z.string().date(),
+  start: z.iso.date(),
+  end: z.iso.date(),
   recipients: z.string().min(1),
   // Not implemented yet
   // show_weekly: z.boolean(),
@@ -34,8 +34,19 @@ export function NewMessageForm() {
 
   const queryClient = useQueryClient();
 
+  const localizedSchema = useMemo(
+    () =>
+      z.object({
+        message: z.string().min(1, { message: t`Message is required` }),
+        start: z.iso.date({ message: t`Invalid start date` }),
+        end: z.iso.date({ message: t`Invalid end date` }),
+        recipients: z.string().min(1, { message: t`Recipient is required` }),
+      }),
+    [t],
+  );
+
   const form = useForm<NewMessage>({
-    resolver: zodResolver(newMessageSchema),
+    resolver: zodResolver(localizedSchema),
     defaultValues: {
       message: '',
       start: moment().format('YYYY-MM-DD'),

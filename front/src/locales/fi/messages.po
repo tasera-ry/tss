@@ -588,6 +588,22 @@ msgstr "Virhe ladattaessa laitteita"
 msgid "Error loading email settings"
 msgstr "Virhe ladattaessa sähköpostiasetuksia"
 
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:40
+msgid "Message is required"
+msgstr "Viesti on pakollinen"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:41
+msgid "Invalid start date"
+msgstr "Virheellinen aloituspäivä"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:42
+msgid "Invalid end date"
+msgstr "Virheellinen päättymispäivä"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:43
+msgid "Recipient is required"
+msgstr "Vastaanottaja on pakollinen"
+
 #: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:66
 msgid "Error sending message"
 msgstr "Viestin lähetys epäonnistui"

@@ -590,6 +590,22 @@ msgstr "Error loading devices"
 msgid "Error loading email settings"
 msgstr "Error loading email settings"
 
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:40
+msgid "Message is required"
+msgstr "Message is required"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:41
+msgid "Invalid start date"
+msgstr "Invalid start date"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:42
+msgid "Invalid end date"
+msgstr "Invalid end date"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:43
+msgid "Recipient is required"
+msgstr "Recipient is required"
+
 #: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:66
 msgid "Error sending message"
 msgstr "Error sending message"
