@@ -68,11 +68,11 @@ describe('testing rangeofficer', () => {
 
   it('should render track officer status', async () => {
     await act(async () => render(<TabletView />, { wrapper: TestProviders }));
-    testUtils.schedule.tracks.forEach((track) => {
+    for (const track of testUtils.schedule.tracks) {
       expect(
-        screen.getByTestId(`trackSupervisorButton-${track.id}`),
+        await screen.findByTestId(`trackSupervisorButton-${track.id}`),
       ).toBeInTheDocument();
-    });
+    }
   });
   describe('marking a track officer present (B10, #464)', () => {
     const renderWith = async (overrides: object) => {

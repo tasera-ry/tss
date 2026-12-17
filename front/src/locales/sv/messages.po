@@ -588,6 +588,22 @@ msgstr "Fel vid laddning av enheter"
 msgid "Error loading email settings"
 msgstr "Fel vid laddning av e-postinställningar"
 
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:40
+msgid "Message is required"
+msgstr "Meddelande krävs"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:41
+msgid "Invalid start date"
+msgstr "Ogiltigt startdatum"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:42
+msgid "Invalid end date"
+msgstr "Ogiltigt slutdatum"
+
+#: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:43
+msgid "Recipient is required"
+msgstr "Mottagare krävs"
+
 #: src/pages/InfoMessageManagementView/components/NewMessageForm.tsx:66
 msgid "Error sending message"
 msgstr "Fel vid att skicka meddelande"
