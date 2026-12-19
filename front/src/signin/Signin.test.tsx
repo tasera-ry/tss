@@ -21,9 +21,10 @@ describe('testing SignIn component', () => {
 
   it('should render SignIn', async () => {
     render(<SignIn />, { wrapper: TestProviders });
-    await waitFor(() =>
-      expect(screen.getByText('Sign In')).toBeInTheDocument(),
-    );
+    // LinguiProvider loads the catalog asynchronously; under coverage load this can exceed 1s.
+    expect(
+      await screen.findByText('Sign In', {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
   });
 
   it('should give error on wrong credentials', async () => {

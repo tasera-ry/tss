@@ -1,5 +1,5 @@
 import { TestProviders } from '@/_TestUtils/TestProvides';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import api from '../api/api';
 import { DeviceStatusList } from './DeviceStatusList';
 
@@ -14,9 +14,7 @@ describe('ButtonComponent', () => {
     vi.mocked(api.getAllDevices).mockResolvedValue(mockDevices);
 
     render(<DeviceStatusList />, { wrapper: TestProviders });
-    await waitFor(() => {
-      expect(screen.getByText('Device 1')).toBeInTheDocument();
-      expect(screen.getByText('Device 2')).toBeInTheDocument();
-    });
+    expect(await screen.findByText('Device 1')).toBeInTheDocument();
+    expect(await screen.findByText('Device 2')).toBeInTheDocument();
   });
 });
