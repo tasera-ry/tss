@@ -131,12 +131,12 @@ msgid ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
 "{update} - The number of updated shifts\n"
-"{cancelled} - The number cancelled shifts"
+"{cancelled} - The number of cancelled shifts"
 msgstr ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
 "{update} - The number of updated shifts\n"
-"{cancelled} - The number cancelled shifts"
+"{cancelled} - The number of cancelled shifts"
 
 #: src/EmailSettings/EmailSettings.tsx:333
 msgid ""
@@ -1364,6 +1364,10 @@ msgstr "Sat"
 msgid "Saturday"
 msgstr "Saturday"
 
+#: src/raffle/raffle.tsx:172
+msgid "Saving failed for these dates: {failedDates}"
+msgstr "Saving failed for these dates: {failedDates}"
+
 #: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
@@ -1481,6 +1485,10 @@ msgstr "Sender email address"
 #: src/EmailSettings/EmailSettings.tsx:153
 msgid "Sending pending messages failed!"
 msgstr "Sending pending messages failed!"
+
+#: src/EmailSettings/EmailSettings.tsx:135
+msgid "Sent {sentCount} messages, but {failedCount} failed!"
+msgstr "Sent {sentCount} messages, but {failedCount} failed!"
 
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"

@@ -34,6 +34,12 @@ const model = {
         await knex('pending_emails').del().where({ user_id: key, schedule_id: scheduleId });
         return;
       }
+      // The user already knew about this shift, lost it and got it back before
+      // the queue was sent. 'update' keeps track of that, so that a later
+      // 'cancelled' is still sent instead of being dropped as never announced.
+      if (existing.message_type === 'cancelled' && message === 'assigned') {
+        message = 'update';
+      }
     }
 
     await knex('pending_emails').del().where({ user_id: key, schedule_id: scheduleId });

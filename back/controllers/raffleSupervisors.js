@@ -89,14 +89,15 @@ const controller = {
       if (!Array.isArray(raffleResults)) {
         return res.sendStatus(400);
       }
-      const assignedSupervisions = await services.raffleSupervisors.set(raffleResults);
+      const { assignedSupervisions, failedDates } = await services.raffleSupervisors.set(raffleResults);
 
       try {
         sendAssignedEmails(assignedSupervisions);
       } catch (error) {
         console.error('Error when sending the raffle emails:', error);
       }
-      res.sendStatus(200);
+      // Some dates may have failed even though the others were saved
+      res.status(200).send({ failedDates });
     } catch (e) {
       console.log(e);
       res.send(500);

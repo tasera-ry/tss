@@ -38,19 +38,22 @@ async function setSupervisors(raffleResults) {
   const assignedSupervisions = [];
   const errors = [];
   
-  for (const settled of settledResults) {
+  const failedDates = [];
+
+  settledResults.forEach((settled, index) => {
     if (settled.status === 'fulfilled') {
       assignedSupervisions.push(settled.value);
     } else {
       console.error('Failed to set raffled supervisor:', settled.reason);
       errors.push(settled.reason);
+      failedDates.push(raffleResults[index].date);
     }
-  }
+  });
   if (raffleResults.length > 0 && assignedSupervisions.length === 0) {
     throw errors[0];
   }
 
-  return assignedSupervisions;
+  return { assignedSupervisions, failedDates };
 }
 
 // Helper functions

@@ -532,6 +532,22 @@ describe('back/mailer.js', () => {
       });
     });
 
+    test('deletes only the rows that were read, not ones queued during sending', async () => {
+      services.pendingEmails.read.mockResolvedValueOnce([
+        { user_id: 'user-1', email: 'one@example.com', message_type: 'assigned', schedule_id: 7 },
+        { user_id: 'user-1', email: 'one@example.com', message_type: 'cancelled', schedule_id: 8 },
+      ]);
+
+      await mailer.sendPending();
+
+      expect(mockQuery.where).toHaveBeenCalledWith({ user_id: 'user-1' });
+      expect(mockQuery.whereIn).toHaveBeenCalledWith(
+        ['schedule_id', 'message_type'],
+        [[7, 'assigned'], [8, 'cancelled']]
+      );
+      expect(mockQuery.del).toHaveBeenCalledTimes(1);
+    });
+
     test('returns success:false and the error message when reading pending emails fails', async () => {
       services.pendingEmails.read.mockRejectedValueOnce(new Error('db error'));
 

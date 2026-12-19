@@ -1362,6 +1362,10 @@ msgstr "Lör"
 msgid "Saturday"
 msgstr "lördag"
 
+#: src/raffle/raffle.tsx:172
+msgid "Saving failed for these dates: {failedDates}"
+msgstr "Det gick inte att spara dessa datum: {failedDates}"
+
 #: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
@@ -1479,6 +1483,10 @@ msgstr "Skickarens e-postadress"
 #: src/EmailSettings/EmailSettings.tsx:153
 msgid "Sending pending messages failed!"
 msgstr "Skickning av väntande meddelanden misslyckades!"
+
+#: src/EmailSettings/EmailSettings.tsx:135
+msgid "Sent {sentCount} messages, but {failedCount} failed!"
+msgstr "{sentCount} meddelanden skickades, men {failedCount} misslyckades!"
 
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"

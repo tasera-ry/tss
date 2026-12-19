@@ -130,8 +130,9 @@ const sendPending = async () => {
 
     const emailInfo = pending.reduce((acc, val) => {
       if (acc[val.user_id] === undefined) {
-        acc[val.user_id] = { email: val.email, total: 0, last: null, dates: [] };
+        acc[val.user_id] = { email: val.email, total: 0, last: null, dates: [], rows: [] };
       }
+      acc[val.user_id].rows.push([val.schedule_id, val.message_type]);
       // The date of the shift (null if the shift no longer exists)
       if (val.date) {
         acc[val.user_id].dates.push(moment(val.date));
@@ -175,8 +176,12 @@ const sendPending = async () => {
 
       const result = await sendEmail(text, address, emailSettings);
       if (result && result.success) {
-        // Delete only this user's rows so successful deliveries are not resent if another user fails
-        await knex('pending_emails').where({ user_id: outerKey }).del();
+        // Delete only the rows that were in this email: another user's email may fail,
+        // and new rows may have been queued for this user while the email was being sent
+        await knex('pending_emails')
+          .where({ user_id: outerKey })
+          .whereIn(['schedule_id', 'message_type'], emailInfo[outerKey].rows)
+          .del();
         return { success: true, email: address };
       }
       return { success: false, email: address, error: result && result.error };

@@ -174,14 +174,17 @@ describe('raffleSupervisors', () => {
                 { association_id: 20, date: '2026-06-11' },
             ]);
 
-            expect(result).toEqual([
-                {
-                    associationId: 20,
-                    previousAssociationId: null,
-                    scheduleId: 77,
-                    date: '2026-06-11',
-                },
-            ]);
+            expect(result).toEqual({
+                assignedSupervisions: [
+                    {
+                        associationId: 20,
+                        previousAssociationId: null,
+                        scheduleId: 77,
+                        date: '2026-06-11',
+                    },
+                ],
+                failedDates: ['2026-06-10'],
+            });
         });
 
         test('updates existing reservation/supervision and uses weekend hours on Sunday', async () => {
@@ -209,14 +212,17 @@ describe('raffleSupervisors', () => {
                 range_reservation_id: 9,
             });
             expect(models.rangeSupervision.update).toHaveBeenCalled();
-            expect(result).toEqual([
-                {
-                    associationId: 10,
-                    previousAssociationId: null,
-                    scheduleId: 88,
-                    date: '2026-06-14',
-                },
-            ]);
+            expect(result).toEqual({
+                assignedSupervisions: [
+                    {
+                        associationId: 10,
+                        previousAssociationId: null,
+                        scheduleId: 88,
+                        date: '2026-06-14',
+                    },
+                ],
+                failedDates: [],
+            });
         });
 
         test('throws error when all raffle dates fail', async () => {

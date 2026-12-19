@@ -1362,6 +1362,10 @@ msgstr "La"
 msgid "Saturday"
 msgstr "lauantai"
 
+#: src/raffle/raffle.tsx:172
+msgid "Saving failed for these dates: {failedDates}"
+msgstr "Tallennus epäonnistui näille päiville: {failedDates}"
+
 #: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
@@ -1479,6 +1483,10 @@ msgstr "Lähettäjän sähköpostiosoite"
 #: src/EmailSettings/EmailSettings.tsx:153
 msgid "Sending pending messages failed!"
 msgstr "Jonon viestien lähetys epäonnistui!"
+
+#: src/EmailSettings/EmailSettings.tsx:135
+msgid "Sent {sentCount} messages, but {failedCount} failed!"
+msgstr "{sentCount} viestiä lähetettiin, mutta {failedCount} epäonnistui!"
 
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"
