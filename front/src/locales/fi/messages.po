@@ -128,11 +128,13 @@ msgstr "Kaikki paikat"
 msgid ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
-"{update} - The number of updated shifts"
+"{update} - The number of updated shifts\n"
+"{cancelled} - The number of cancelled shifts"
 msgstr ""
 "Sallitut dynaamiset arvot:\n"
 "{assigned} - Määritettyjen vuorojen määrä\n"
-"{update} - Päivitysten määrä"
+"{update} - Päivitysten määrä\n"
+"{cancelled} - Peruttujen vuorojen määrä"
 
 #: src/EmailSettings/EmailSettings.tsx:333
 msgid ""
@@ -1376,6 +1378,10 @@ msgstr "La"
 msgid "Saturday"
 msgstr "lauantai"
 
+#: src/raffle/raffle.tsx:172
+msgid "Saving failed for these dates: {failedDates}"
+msgstr "Tallennus epäonnistui näille päiville: {failedDates}"
+
 #: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
@@ -1494,6 +1500,10 @@ msgstr "Lähettäjän sähköpostiosoite"
 msgid "Sending pending messages failed!"
 msgstr "Jonon viestien lähetys epäonnistui!"
 
+#: src/EmailSettings/EmailSettings.tsx:135
+msgid "Sent {sentCount} messages, but {failedCount} failed!"
+msgstr "{sentCount} viestiä lähetettiin, mutta {failedCount} epäonnistui!"
+
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"
 msgstr "Aseta"
@@ -1505,6 +1515,10 @@ msgstr "Aseta aukioloaika"
 #: src/EmailSettings/EmailSettings.tsx:303
 msgid "Shift assigned"
 msgstr "Vuoro määrittetty"
+
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Vuoro peruttu"
 
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"

@@ -128,11 +128,13 @@ msgstr "Alla platser"
 msgid ""
 "Allowed dynamic values:\n"
 "{assigned} - The number of assigned shifts\n"
-"{update} - The number of updated shifts"
+"{update} - The number of updated shifts\n"
+"{cancelled} - The number of cancelled shifts"
 msgstr ""
 "Tillåtna dynamiska värden:\n"
 "{assigned} - Antalet tilldelade skift\n"
-"{update} - Antalet uppdaterade skift"
+"{update} - Antalet uppdaterade skift\n"
+"{cancelled} - Antalet inställda skift"
 
 #: src/EmailSettings/EmailSettings.tsx:333
 msgid ""
@@ -1376,6 +1378,10 @@ msgstr "Lör"
 msgid "Saturday"
 msgstr "lördag"
 
+#: src/raffle/raffle.tsx:172
+msgid "Saving failed for these dates: {failedDates}"
+msgstr "Det gick inte att spara dessa datum: {failedDates}"
+
 #: src/upcomingsupervisions/LoggedIn.jsx:530
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:184
 #: src/pages/UserManagement/components/dialogs/EditUserDialog.tsx:264
@@ -1494,6 +1500,10 @@ msgstr "Skickarens e-postadress"
 msgid "Sending pending messages failed!"
 msgstr "Skickning av väntande meddelanden misslyckades!"
 
+#: src/EmailSettings/EmailSettings.tsx:135
+msgid "Sent {sentCount} messages, but {failedCount} failed!"
+msgstr "{sentCount} meddelanden skickades, men {failedCount} misslyckades!"
+
 #: src/profile/profilepages/supervisions.tsx:221
 msgid "Set"
 msgstr "Spara"
@@ -1505,6 +1515,10 @@ msgstr "Ställ in öppettider"
 #: src/EmailSettings/EmailSettings.tsx:303
 msgid "Shift assigned"
 msgstr "Skift tilldelat"
+
+#: src/EmailSettings/EmailSettings.tsx:313
+msgid "Shift cancelled"
+msgstr "Skift inställt"
 
 #: src/EmailSettings/EmailSettings.tsx:318
 msgid "Shift declined"

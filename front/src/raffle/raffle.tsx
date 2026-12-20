@@ -13,6 +13,7 @@ import { StyledEngineProvider } from '@mui/material/styles';
 
 import { TableLegends } from '@/lib/components/TableLegends';
 import { useLingui } from '@lingui/react/macro';
+import moment from 'moment';
 import { useQuery, useQueryClient } from 'react-query';
 import { dateToString } from '../utils/dateUtils';
 import RaffleDatePicker from './RaffleDatePicker';
@@ -153,7 +154,25 @@ export default function Raffle() {
       date,
     }));
     try {
-      await api.saveRaffledSupervisors(results);
+      const { data } = await api.saveRaffledSupervisors(results);
+      queryClient.invalidateQueries('schedulingFreeform');
+
+      const failed = data?.failedDates ?? [];
+      if (failed.length > 0) {
+        // Keep the failed dates in the table so that they can be saved again
+        setRaffleResults(
+          raffleResults.filter(({ date }) => failed.includes(date)),
+        );
+        const failedDates = failed
+          .map((date) => moment(date).format('D.M.YYYY'))
+          .join(', ');
+        setToast({
+          open: true,
+          msg: t`Saving failed for these dates: ${failedDates}`,
+          severity: 'warning',
+        });
+        return;
+      }
 
       setToast({
         open: true,
@@ -162,7 +181,6 @@ export default function Raffle() {
       });
       setSelectedDays([]);
       setRaffleResults([]);
-      queryClient.invalidateQueries('schedulingFreeform');
     } catch (err) {
       setToast({
         open: true,
