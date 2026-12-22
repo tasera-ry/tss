@@ -27,6 +27,23 @@ describe('models/members', () => {
       expect(knex.queries().find((q) => q.op === 'insert').data).toEqual({ user_id: 7 });
     });
 
+    it('upserts when the row already exists, updating the counts but not raffle', async () => {
+      // Associations get their members row on creation already (#521), so
+      // a plain insert would hit the user_id primary key. The upsert must
+      // update the counts and leave the raffle flag alone.
+      await knex('members').insert({ user_id: 7, members: 10, associations: 2, raffle: true });
+
+      const ids = await model.create({ ...members });
+
+      const upsert = knex.queries().find((q) => q.op === 'insert' && q.table === 'members' && q.onConflict);
+      expect(upsert.onConflict).toBe('user_id');
+      expect(upsert.onConflictAction).toBe('merge');
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 42, associations: 3, raffle: true },
+      ]);
+      expect(ids).toEqual([{ user_id: 7 }]);
+    });
+
     it.each([
       ['null', null],
       ['an array', [1, 2]],
@@ -53,6 +70,12 @@ describe('models/members', () => {
         members: 50,
         raffle: false,
       });
+    });
+
+    it('rejects when the row does not exist, like the API 404', async () => {
+      await expect(
+        model.update({ user_id: 99 }, { members: 50 })
+      ).rejects.toThrow('Didn\'t identify id(s) to update');
     });
 
     it('rejects when the update contains no allowed fields, like knex', async () => {

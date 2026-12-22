@@ -36,6 +36,53 @@ describe('tests/fakeKnex', () => {
         [2, 'Sara'],
       ]);
     });
+
+    it('upserts with onConflict().merge(), updating the stored row', async () => {
+      await knex('members').insert({ user_id: 7, members: 42, associations: 3, raffle: true });
+      await knex('members')
+        .insert({ user_id: 7, members: 50, associations: 4 })
+        .onConflict('user_id')
+        .merge();
+
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 50, associations: 4, raffle: true },
+      ]);
+    });
+
+    it('merge(["col"]) updates only the listed columns, like knex', async () => {
+      await knex('members').insert({ user_id: 7, members: 42, associations: 3 });
+      await knex('members')
+        .insert({ user_id: 7, members: 50, associations: 4 })
+        .onConflict('user_id')
+        .merge(['members']);
+
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 50, associations: 3 },
+      ]);
+    });
+
+    it('keeps the stored row with onConflict().ignore() and returns no row for it', async () => {
+      await knex('members').insert({ user_id: 7, members: 42, associations: 3, raffle: true });
+      const ids = await knex('members')
+        .returning('user_id')
+        .insert({ user_id: 7, members: 50, associations: 4 })
+        .into('members')
+        .onConflict('user_id')
+        .ignore();
+
+      expect(knex.rows('members')).toEqual([
+        { user_id: 7, members: 42, associations: 3, raffle: true },
+      ]);
+      expect(ids).toEqual([]);
+    });
+
+    it('rejects onConflict() without a terminating action, like knex', async () => {
+      await knex('members').insert({ user_id: 7 });
+
+      await expect(
+        knex('members').insert({ user_id: 7 }).onConflict('user_id')
+      ).rejects.toThrow('fakeKnex: onConflict() without a terminating ignore()/merge()');
+    });
   });
 
   describe('where', () => {
